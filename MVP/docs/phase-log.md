@@ -12,3 +12,4 @@
 | B – agent + Create (text) | 2026-12-05 15:08:23 | 2026-12-05 15:19:09 | agent agent_9601m938jrj7frw8j6fyrg3gaj5z (claude-haiku-5-5, voice Brian); tool calls clean in 4 smoke stories; 68-sketch library + keyword matcher; Create text mode end to end; Dimi path OK |
 | C – voice + polish | 2026-12-05 15:19:09 | 2026-12-05 15:31:46 | voice over WebRTC (tested with fake mic), cards wait for speech to end, thinking scribbles, page turns, book view; Dimi path OK |
 | post-freeze (freeze mock 17:30, run early) | 2026-12-05 15:19:09 | 2026-12-05 15:31:46 | demo seed run twice live; rehearsal = storyteller text + TTS audio (6 clips); offline replay verified with ElevenLabs blocked; counter of live images + agent minutes |
+| D – motion, taps, seed style | 2026-12-05 15:31:46 | 2026-12-05 15:53:24 | 4 parallel builders + me; effects/actions, faster sketching, thinking state, tap reactions, photo/drawing seed with book style; Dimi path OK |

@@ -18,6 +18,14 @@
 - Demo: `src/create/demo.ts` holds MOCK values (freeze 17:30, seed "a shy dinosaur who is afraid of the dark"). A live run of the demo seed saves a rehearsal (storyteller text + TTS audio in `server/cache/rehearsal`, gitignored). If the network drops, Create replays it automatically ("replay rehearsal (offline)" on the seed screen too). Only the demo seed is ever rehearsed; family ideas and microphone audio are never stored.
 - Checks: `scripts/agent-smoke.mjs` (one live story over WebSocket, checks the tool contract).
 
+## Create mode, round 2
+- Sketches draw in 1-10 s (setting 4.5 s, hero 2.6 s, objects ~2 s) instead of the whole reading; a pencil "storyteller is thinking…" scribble shows until the reply lands.
+- Agent tools `animate` (hop, tremble, dance, sleep…) and `effect` (rain, snow, stars, wind, night, fireflies, music…); the app also reads cues from the story text (`src/create/effects-cues.ts`, test `scripts/effects.test.ts`). Pencil weather overlays and CSS actions in `src/create/effects.tsx`.
+- Tap a drawing: it boings, hearts/sparkles burst, and the storyteller gets a silent note ("The child tapped the hero").
+- Seed picture (optional): a drawing or a photo, picked or taken with the camera, traced in the browser and never uploaded. A drawing seed sets the style of the whole book (crayon or felt-tip, measured from its line weight, `src/create/style.ts`); a photo becomes the hero in pencil (`tracePhoto`, test `scripts/photo.test.ts`). The source picture is shown on page 1 and in the book.
+- Library: 92 sketches (24 new: rain cloud, puddle, snowman, frog, squirrel…), all drawn as SVG by Claude agents to `docs/ART-BRIEF.md` (original, not traced or downloaded).
+- Voice: George (premade, warm British storyteller).
+
 ## Deferred
 - Live images: needs a Pro plan; then set `IMAGE_MODE=live`, run the Phase A bench in `/?lab` (5 runs per model) and test the tracer on real PNGs.
 - Dimi phase 2 (generated art + TTS voices with timestamps for the Dimi story).

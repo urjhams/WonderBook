@@ -13,6 +13,14 @@
         <feDisplacementMap in="SourceGraphic" scale="9" />
         <feGaussianBlur stdDeviation="1.6" />
       </filter>
+      <!-- crayon: waxy, wobbly, grainy lines -->
+      <filter id="crayon" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="5" result="d" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="9" result="g" />
+        <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.25" result="grain" />
+        <feComposite in="d" in2="grain" operator="in" />
+      </filter>
       <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" /><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.28  0 0 0 0.09 0" /></filter>
     </svg>
     <div id="root"></div>
