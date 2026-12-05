@@ -366,3 +366,6 @@ main.create-seed ~ .music, main.drawpad ~ .music, main.describe-scene ~ .music, 
 .say-choice .record { width: clamp(64px, 8vw, 88px); }
 .record-dock.say-choice .record-label { font-size: 1rem; max-width: 16rem; text-align: left; }
 .say-choice q { font-style: italic; }
+/* Create: start from a picture */
+.describe-scene .source-photo { z-index: 3; }
+.picture-hero-toggle { position: fixed; left: max(1.6rem, env(safe-area-inset-left)); bottom: max(1.6rem, env(safe-area-inset-bottom)); z-index: 15; font-size: 1rem; background: #fffdf6; padding: .4rem .8rem; border-radius: 1rem; box-shadow: 0 2px 0 #2b272422; }

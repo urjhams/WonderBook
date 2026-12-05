@@ -242,18 +242,37 @@ function Studio({ onExit }: { onExit: () => void }) {
 
   if (book) return <div className={styleClass(bookStyle)} style={styleVars(bookStyle)}><CreateBook pages={pages} photo={photo?.url} again={onExit} /></div>;
 
+  /** Start from a picture: a photo becomes the hero, a child's drawing sets the book style (or the hero). Traced on this device, never uploaded. */
+  async function pickPicture(f?: File) {
+    if (!f) return;
+    if (photo) URL.revokeObjectURL(photo.url);
+    const url = URL.createObjectURL(f);
+    setPhoto({ url, svg: null }); setHeroSvg(null); setError(''); setStep('describe');
+    try {
+      const drawing = await isDrawing(url);
+      const { svg } = drawing ? await traceImage(url) : await tracePhoto(url);
+      setPhoto({ url, svg, kind: drawing ? 'drawing' : 'photo' });
+      setBookStyle(drawing ? styleOf(svg) : PENCIL); // a drawing seed sets the style of the whole book
+    } catch (err) { setError(String(err)); setPhoto(null); setStep('choose'); }
+  }
+  const pictureHero = photo?.svg && (photo.kind === 'photo' || drawingIsHero) ? photo.svg : null;
+
   if (!pages.length && step === 'draw') return <DrawPad onBack={() => setStep('choose')} onDone={svg => { setHeroSvg(svg); setStep('describe'); }} />;
 
   const busy = conv.status !== 'disconnected';
 
   if (!pages.length && step === 'describe') return (
-    <main className="describe-scene">
+    <main className={'describe-scene ' + styleClass(bookStyle)} style={styleVars(bookStyle)}>
       <BackButton onClick={() => { if (conv.status === 'connected') conv.endSession(); setStep('choose'); }} />
       <div className="setting-page">
         <Drawing id="wunderbuch-setting" duration={2600} className="layer setting" />
         {heroSvg && <Drawing id="my-hero" source={heroSvg} duration={1400} delay={1800} className="layer hero" />}
-        <h1 className="scene-title">{heroSvg ? 'Where does it happen?' : 'Describe your setting'}</h1>
+        {!heroSvg && pictureHero && <Drawing key={pictureHero.length} id="picture-hero" source={pictureHero} duration={1800} delay={600} className="layer hero" />}
+        {photo && !photo.svg && <div className="layer hero"><Thinking /></div>}
+        {photo && <img className="source-photo" src={photo.url} alt="your picture" />}
+        <h1 className="scene-title">{heroSvg || pictureHero ? 'Where does it happen?' : photo?.kind === 'drawing' ? 'Your drawing sets the style. Where does it happen?' : 'Describe your setting'}</h1>
       </div>
+      {photo?.kind === 'drawing' && <label className="note picture-hero-toggle"><input type="checkbox" checked={drawingIsHero} onChange={e => setDrawingIsHero(e.target.checked)} /> use my drawing as the hero too</label>}
       {typing && (
         <form className="type-bar" onSubmit={e => { e.preventDefault(); if (idea.trim()) begin('text', idea.trim()); }}>
           <input className="idea" value={idea} onChange={e => setIdea(e.target.value)} placeholder={heroSvg ? 'Where does your character live?' : DEMO.seed} aria-label="Story idea" autoFocus />
@@ -294,6 +313,14 @@ function Studio({ onExit }: { onExit: () => void }) {
           </svg></div>
           <strong>Describe your setting</strong><small>Tell me where it happens</small>
         </button>
+        <label className="mode start-choice">
+          <div className="choice-icon picture"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="#2b2724" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="14" y="26" width="92" height="72" rx="8" fill="#fffaf0" /><circle cx="42" cy="50" r="9" fill="#f2d27a" />
+            <path d="M14 86 L44 62 L62 78 L80 60 L106 84" fill="#b9d39a" /><path d="M46 26 L52 16 H68 L74 26" />
+          </svg></div>
+          <strong>Start from a picture</strong><small>A photo or a drawing</small>
+          <input type="file" accept="image/*" capture="environment" hidden onChange={e => { pickPicture(e.target.files?.[0]); e.target.value = ''; }} />
+        </label>
       </div>
       {error && <p className="error">{error}</p>}
       <Counter />
