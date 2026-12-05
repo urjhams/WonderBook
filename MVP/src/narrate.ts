@@ -44,9 +44,11 @@ function playBaked(b: Baked, onWord: (i: number) => void, signal: AbortSignal): 
     const finish = (ok: boolean) => { if (done) return; done = true; timers.forEach(clearTimeout); signal.removeEventListener('abort', abort); a.pause(); if (current === a) current = null; resolve(ok); };
     const abort = () => finish(true);
     signal.addEventListener('abort', abort);
-    a.onplaying = () => { if (timers.length) return; const t0 = a.currentTime * 1000; b.words.forEach((at, i) => timers.push(window.setTimeout(() => !done && onWord(i), Math.max(0, at - t0) / SPEED))); };
+    let scheduled = false;
+    a.onplaying = () => { if (scheduled) return; scheduled = true; const t0 = a.currentTime * 1000; b.words.forEach((at, i) => timers.push(window.setTimeout(() => !done && onWord(i), Math.max(0, at - t0) / SPEED))); };
     a.onended = () => { onWord(b.words.length); window.setTimeout(() => finish(true), 250 / SPEED); };
-    a.onpause = () => { if (!done && !a.ended) finish(true); }; // sound switched off mid-line: move on
+    // sound switched off mid-line: finish the line silently on its own word timings
+    a.onpause = () => { if (done || a.ended) return; const left = Math.max(0, b.ms - a.currentTime * 1000) / SPEED; timers.push(window.setTimeout(() => { onWord(b.words.length); finish(true); }, left + 250 / SPEED)); };
     a.onerror = () => finish(false);
     a.play().catch(() => finish(false));
     timers.push(window.setTimeout(() => finish(true), (b.ms * 2 + 4000) / SPEED)); // safety net
