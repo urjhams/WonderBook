@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 
 // Background music: plays public/music/background.mp3 if it exists, otherwise a soft generated music-box lullaby.
-const FILE = '/music/background.mp3';
+const FILE = import.meta.env.BASE_URL + 'music/background.mp3';
+const LITE = !!import.meta.env.VITE_LITE; // lite build ships no audio file: generated lullaby only
 const VOL = 0.22;
 
 type Player = { stop: () => void };
@@ -54,6 +55,7 @@ export function Music() {
   const toggle = () => {
     if (on) { player.current?.stop(); player.current = null; setOn(false); return; }
     setOn(true);
+    if (LITE) { player.current = musicBox(); return; }
     let failed = false;
     const p = filePlayer(() => { if (failed || player.current !== p) return; failed = true; p.stop(); player.current = musicBox(); });
     player.current = p;

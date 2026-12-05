@@ -1,0 +1,6 @@
+/* self-hosted fonts for the full app (the lite build loads Google Fonts instead) */
+@font-face { font-family: 'Butterfly Kids'; src: url('/fonts/butterfly-kids.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Fredoka'; src: url('/fonts/fredoka.woff2') format('woff2'); font-weight: 500 700; font-display: swap; }
+@font-face { font-family: 'Skrapbook'; src: url('/fonts/skrapbook.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Chewy'; src: url('/fonts/chewy.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Henny Penny'; src: url('/fonts/henny-penny.woff2') format('woff2'); font-display: swap; }

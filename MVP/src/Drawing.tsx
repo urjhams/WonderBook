@@ -4,7 +4,7 @@ const cache = new Map<string, Promise<string>>();
 const fallback = (id: string) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><g class="wash"><path d="M120 200a80 80 0 1 0 160 0a80 80 0 1 0-160 0" fill="#c9ccd6" opacity=".6"/></g><g class="ink" fill="none" stroke="#2b2724" stroke-width="3.5" stroke-linecap="round"><path d="M118 205c-6-50 40-88 86-84s82 40 76 86-46 76-90 72-66-30-72-74"/><path d="M170 190q8-8 16 0"/><path d="M214 190q8-8 16 0"/><path d="M180 236q20 14 40 0"/></g><!-- missing: ${id} --></svg>`;
 export const loadArt = (id: string) => {
-  if (!cache.has(id)) cache.set(id, fetch(`/art/${id}.svg`).then(r => (r.ok ? r.text() : '')).then(t => (t.trimStart().startsWith('<svg') ? t : fallback(id)), () => fallback(id)));
+  if (!cache.has(id)) cache.set(id, fetch(`${import.meta.env.BASE_URL}art/${id}.svg`).then(r => (r.ok ? r.text() : '')).then(t => (t.trimStart().startsWith('<svg') ? t : fallback(id)), () => fallback(id)));
   return cache.get(id)!;
 };
 

@@ -16,6 +16,7 @@ type Layer = { key: string; slot: Slot; prompt: string; svg: string | null; dura
 type Page = { beat: number; input: string; text: string; layers: Layer[] };
 type Card = { label: string; prompt: string; svg: string | null };
 type Mode = 'text' | 'voice';
+const LITE = !!import.meta.env.VITE_LITE;
 type RecBeat = { input: string; text: string; draws: Record<string, unknown>[]; choices: Record<string, unknown>[] | null; end: boolean; audio?: string };
 type Rehearsal = { seed: string; beats: RecBeat[] };
 
@@ -30,7 +31,7 @@ function Studio({ onExit }: { onExit: () => void }) {
   const [book, setBook] = useState(false);
   const [idea, setIdea] = useState('');
   const [ownIdea, setOwnIdea] = useState(false);
-  const [step, setStep] = useState<'choose' | 'draw' | 'describe'>('choose');
+  const [step, setStep] = useState<'choose' | 'draw' | 'describe'>(location.hash === '#draw' ? 'draw' : location.hash === '#describe' ? 'describe' : 'choose');
   const [heroSvg, setHeroSvg] = useState<string | null>(null);
   const [typing, setTyping] = useState(false);
   const [error, setError] = useState('');
@@ -145,6 +146,7 @@ function Studio({ onExit }: { onExit: () => void }) {
 
   /** The child's own drawing becomes the fixed hero on every page; the storyteller is told not to draw one. */
   function begin(mode: Mode, seed: string) {
+    if (LITE) { setError('This is the lite preview: the storyteller only runs in the full app.'); return; }
     if (heroSvg) fixed.current.hero = { key: 'my-hero', slot: 'hero', prompt: "the child's own drawing", svg: heroSvg, duration: 0 };
     return start(mode, seed);
   }
@@ -304,6 +306,7 @@ function CreateBook({ pages, again }: { pages: Page[]; again: () => void }) {
 
 /** Small counter of live image generations and agent minutes (server-side totals + this session). */
 function Counter({ live = false }: { live?: boolean }) {
+  if (LITE) return null;
   const [s, setS] = useState<{ liveImages: number; agentSeconds: number } | null>(null);
   const [extra, setExtra] = useState(0);
   useEffect(() => {

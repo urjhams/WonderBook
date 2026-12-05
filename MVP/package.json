@@ -6,6 +6,7 @@
     "dev": "vite",
     "server": "node --env-file-if-exists=.env server/index.mjs",
     "build": "tsc --noEmit && vite build",
+    "build:lite": "vite build --mode lite --outDir lite --emptyOutDir && rm -rf lite/fonts lite/music lite/sketch lite/mock",
     "check:art": "node scripts/check-art.mjs",
     "preview": "vite preview",
     "agent:create": "node --env-file=.env scripts/create-agent.mjs",

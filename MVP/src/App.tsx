@@ -18,7 +18,7 @@ type Phase = 'cover' | 'story' | 'choose' | 'book';
 type Caption = Line & { word: number };
 
 export default function App() {
-  const [create, setCreate] = useState(new URLSearchParams(location.search).has('create'));
+  const [create, setCreate] = useState(new URLSearchParams(location.search).has('create') || ['#create', '#draw', '#describe'].includes(location.hash));
   if (new URLSearchParams(location.search).has('lab')) return <Lab />;
   if (create) return <><Create onExit={() => setCreate(false)} /><Music /></>;
   return <><Book onCreate={() => setCreate(true)} /><Music /></>;
@@ -161,7 +161,7 @@ function BookView({ choices, again }: { choices: Option[]; again: () => void }) 
 
 // the WUNDERBUCH opening plays once per visit; coming back to the cover goes straight to the modes
 const STAR_COLORS = ['#f2d27a', '#9fb8d8', '#f2d27a', '#e9a7a0', '#f2d27a', '#b9d39a'];
-let introPlayed = new URLSearchParams(location.search).has('nointro');
+let introPlayed = new URLSearchParams(location.search).has('nointro') || location.hash === '#start';
 function Cover({ onRead, onCreate, toggle }: { onRead: () => void; onCreate: () => void; toggle: React.ReactNode }) {
   const [intro, setIntro] = useState(!introPlayed);
   const done = () => { introPlayed = true; setTimeout(() => setIntro(false), 700); };
