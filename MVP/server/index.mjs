@@ -65,7 +65,39 @@ async function body(req) {
   return s ? JSON.parse(s) : {};
 }
 
+// Rehearsal: the storyteller's lines (text) for the demo seed, plus their audio baked once with TTS in the agent's voice.
+// Only synthetic storyteller audio is stored; microphone audio never reaches the server.
+const REH = new URL('rehearsal/', CACHE);
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+async function tts(text) {
+  const hash = createHash('sha256').update(text).digest('hex').slice(0, 20);
+  const mp3 = new URL(hash + '.mp3', REH), al = new URL(hash + '.json', REH);
+  if (!(await exists(mp3))) {
+    const cfg = JSON.parse(await readFile(new URL('../agent/storyteller.json', import.meta.url), 'utf8'));
+    const voice = cfg.agent.conversation_config.tts.voice_id;
+    const r = await el('/v1/text-to-speech/' + voice + '/with-timestamps', { method: 'POST', body: JSON.stringify({ text, model_id: 'eleven_flash_v2_5' }) });
+    await mkdir(REH, { recursive: true });
+    await writeFile(mp3, Buffer.from(r.audio_base64, 'base64'));
+    await writeFile(al, JSON.stringify(r.alignment ?? null));
+  }
+  return { audio: '/api/cache/rehearsal/' + hash + '.mp3', alignment: JSON.parse(await readFile(al, 'utf8')) };
+}
+
 const routes = {
+  'POST /api/rehearsal': async req => {
+    const { seed, beats } = await body(req);
+    if (typeof seed !== 'string' || !Array.isArray(beats) || beats.length > 8) throw new HttpError(400, { detail: { message: 'seed + beats[] required' } });
+    for (const b of beats) if (b.text) Object.assign(b, await tts(String(b.text).slice(0, 1000)));
+    await mkdir(REH, { recursive: true });
+    await writeFile(new URL(slug(seed) + '.json', REH), JSON.stringify({ seed, savedAt: new Date().toISOString(), beats }, null, 1));
+    return { ok: true, beats: beats.length };
+  },
+  'GET /api/rehearsal': async req => {
+    const seed = new URL(req.url, 'http://x').searchParams.get('seed') || '';
+    const f = await readFile(new URL(slug(seed) + '.json', REH), 'utf8').catch(() => null);
+    if (!f) throw new HttpError(404, { detail: { message: 'no rehearsal for this seed' } });
+    return JSON.parse(f);
+  },
   'GET /api/health': async () => ({ ok: true, elevenlabs: Boolean(key), agent: Boolean(await agentId()), images: IMAGE_MODE }),
   'GET /api/stats': async () => stats,
   'POST /api/stats': async req => { const { agentSeconds = 0 } = await body(req); stats.agentSeconds += Math.max(0, Math.min(3600, +agentSeconds || 0)); return stats; },
@@ -97,11 +129,11 @@ const routes = {
 createServer(async (req, res) => {
   const send = (code, obj) => { res.statusCode = code; res.setHeader('content-type', 'application/json'); res.end(JSON.stringify(obj)); };
   try {
-    const m = req.url.match(/^\/api\/cache\/([a-z0-9-]{20,40}\.png)$/);
+    const m = req.url.match(/^\/api\/cache\/((?:rehearsal\/)?[a-z0-9-]{20,40}\.(png|mp3))$/);
     if (req.method === 'GET' && m) {
       const png = await readFile(new URL(m[1], CACHE)).catch(() => null);
       if (!png) return send(404, { error: 'not cached' });
-      res.setHeader('content-type', 'image/png'); res.setHeader('cache-control', 'max-age=31536000, immutable');
+      res.setHeader('content-type', m[2] === 'png' ? 'image/png' : 'audio/mpeg'); res.setHeader('cache-control', 'max-age=31536000, immutable');
       return res.end(png);
     }
     const route = routes[req.method + ' ' + req.url.split('?')[0]];

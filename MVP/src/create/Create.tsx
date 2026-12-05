@@ -14,6 +14,8 @@ type Layer = { key: string; slot: Slot; prompt: string; svg: string | null; dura
 type Page = { beat: number; input: string; text: string; layers: Layer[] };
 type Card = { label: string; prompt: string; svg: string | null };
 type Mode = 'text' | 'voice';
+type RecBeat = { input: string; text: string; draws: Record<string, unknown>[]; choices: Record<string, unknown>[] | null; end: boolean; audio?: string };
+type Rehearsal = { seed: string; beats: RecBeat[] };
 
 export function Create({ onExit }: { onExit: () => void }) {
   return <ConversationProvider><Studio onExit={onExit} /></ConversationProvider>;
@@ -31,6 +33,12 @@ function Studio({ onExit }: { onExit: () => void }) {
   const pagesRef = useRef(pages); pagesRef.current = pages;
   const fixed = useRef<{ hero?: Layer; setting?: Layer }>({});
   const startedAt = useRef(0);
+  const [replaying, setReplaying] = useState(false);
+  const [playing, setPlaying] = useState(false); // replay audio
+  const replayRef = useRef(false);
+  const pickRef = useRef<((label: string) => void) | null>(null);
+  const rec = useRef<Rehearsal>({ seed: '', beats: [] });
+  const recBeat = () => rec.current.beats[rec.current.beats.length - 1];
 
   // the newest page gets every update
   const patchPage = (f: (p: Page) => Page) => setPages(ps => ps.length ? [...ps.slice(0, -1), f(ps[ps.length - 1])] : ps);
@@ -41,9 +49,9 @@ function Studio({ onExit }: { onExit: () => void }) {
   };
   const beat = () => pagesRef.current.length;
 
-  const conv = useConversation({
-    clientTools: {
+  const tools = {
       draw: ({ id, image_prompt, slot }: Record<string, unknown>) => {
+        recBeat()?.draws.push({ id, image_prompt, slot });
         const s = (SLOTS.includes(slot as Slot) ? slot : 'right') as Slot;
         if ((s === 'hero' || s === 'setting') && fixed.current[s]) return `${s} already drawn; reuse it`;
         const layer: Layer = { key: `${beat()}-${String(id || s)}-${s}`, slot: s, prompt: String(image_prompt || id), svg: null, duration: 4200 };
@@ -54,6 +62,7 @@ function Studio({ onExit }: { onExit: () => void }) {
       },
       show_choices: ({ options }: Record<string, unknown>) => {
         if (beat() >= LAST) { setEnded(true); return 'story is over'; }
+        if (recBeat()) recBeat().choices = options as Record<string, unknown>[];
         const opts = (Array.isArray(options) ? options : []).slice(0, 4) as { label: string; image_prompt: string }[];
         const cs = opts.map(o => ({ label: String(o.label), prompt: String(o.image_prompt || o.label), svg: null }));
         setCards(cs);
@@ -61,22 +70,26 @@ function Studio({ onExit }: { onExit: () => void }) {
         return 'shown';
       },
       // the arc is the app's job: an early end_story is ignored, the story always ends on beat 6
-      end_story: () => { if (beat() < LAST) return 'Not yet: the story ends on beat ' + LAST + '. Wait for the next choice.'; setEnded(true); setCards(null); return 'ended'; },
-    },
+      end_story: () => { if (beat() < LAST) return 'Not yet: the story ends on beat ' + LAST + '. Wait for the next choice.'; if (recBeat()) recBeat().end = true; setEnded(true); setCards(null); return 'ended'; },
+  };
+  const agentText = (text: string) => {
+    if (!text || /^[\s_.\-–—…*]*$/.test(text)) return; // "silent" filler after tool results
+    const b = recBeat(); if (b && !b.text.includes(text.slice(0, 60))) b.text = (b.text + ' ' + text).trim();
+    patchPage(p => (p.text.includes(text.slice(0, 60)) ? p : { ...p, text: (p.text + ' ' + text).trim() })); // agent repeating itself
+  };
+
+  const conv = useConversation({
+    clientTools: tools,
     onMessage: ({ message, role }) => {
       const text = message.trim();
       if (role === 'user') {
         // voice: the parent's spoken seed or idea arrives as a transcript
-        if (!pagesRef.current.length) newPage(text);
+        if (!pagesRef.current.length) newPage(text, false);
         else if (cards || ownIdea) newPage(text, false);
         else patchPage(p => ({ ...p, input: p.input || text }));
         return;
       }
-      if (!text || /^[\s_.\-–—…*]*$/.test(text)) return; // "silent" filler after tool results
-      patchPage(p => {
-        if (p.text.includes(text.slice(0, 60))) return p; // agent repeating itself
-        return { ...p, text: (p.text + ' ' + text).trim() };
-      });
+      agentText(text);
     },
     onConnect: () => { startedAt.current = Date.now(); },
     onDisconnect: () => {
@@ -91,12 +104,44 @@ function Studio({ onExit }: { onExit: () => void }) {
     const carry = [fixed.current.setting, fixed.current.hero].filter(Boolean).map(l => ({ ...l!, duration: 0 }));
     setPages(ps => [...ps, { beat: b, input, text: '', layers: carry }]);
     setCards(null); setOwnIdea(false); setIdea('');
+    rec.current.beats.push({ input, text: '', draws: [], choices: null, end: false });
+    if (replayRef.current) { pickRef.current?.(input); return; }
     conv.sendContextualUpdate(`Beat ${b} of ${LAST}: ${ARC[b - 1]}.`);
     if (send) conv.sendUserMessage(input);
   }
 
+  /** Offline: play the saved rehearsal of this seed (storyteller text + baked audio, library drawings from the local server). */
+  async function replay(seed: string) {
+    const r = await fetch('/api/rehearsal?seed=' + encodeURIComponent(seed));
+    if (!r.ok) throw new Error('No rehearsal saved for this idea yet.');
+    const { beats } = (await r.json()) as Rehearsal;
+    replayRef.current = true; setReplaying(true); setError('');
+    for (let i = 0; i < beats.length; i++) {
+      const b = beats[i];
+      if (i === 0) newPage(b.input);
+      b.draws.forEach(d => tools.draw(d));
+      agentText(b.text);
+      setPlaying(true);
+      await new Promise<void>(done => {
+        if (!b.audio) return setTimeout(done, estimateMs(b.text));
+        const a = new Audio(b.audio); a.onended = a.onerror = () => done(); a.play().catch(() => setTimeout(done, estimateMs(b.text)));
+      });
+      setPlaying(false);
+      if (b.end || i === beats.length - 1) { setEnded(true); setCards(null); break; }
+      if (b.choices) tools.show_choices({ options: b.choices });
+      const next = beats[i + 1].input;
+      await new Promise<void>(go => { pickRef.current = () => { pickRef.current = null; go(); }; });
+      // any tap follows the rehearsed path
+      const nb = pagesRef.current.length + 1, carry = [fixed.current.setting, fixed.current.hero].filter(Boolean).map(l => ({ ...l!, duration: 0 }));
+      setPages(ps => (ps.length >= nb ? ps.map((p, j) => (j === nb - 1 ? { ...p, input: next } : p)) : [...ps, { beat: nb, input: next, text: '', layers: carry }]));
+      await new Promise(r => setTimeout(r, 60)); // let the new page render before drawing into it
+    }
+  }
+
   async function start(mode: Mode, seed: string) {
     setError('');
+    rec.current = { seed, beats: [] };
+    if (!navigator.onLine) return replay(seed).catch(e => setError(String(e)));
     try {
       if (mode === 'text') {
         const { signed_url, error } = await (await fetch('/api/signed-url')).json();
@@ -108,7 +153,10 @@ function Studio({ onExit }: { onExit: () => void }) {
         if (!token) throw new Error(error || 'no token');
         conv.startSession({ conversationToken: token, connectionType: 'webrtc', onConnect: () => { startedAt.current = Date.now(); if (seed) newPage(seed); } });
       }
-    } catch (e) { setError(String(e)); }
+    } catch (e) {
+      // network down or ElevenLabs unreachable: replay the rehearsal if we have one
+      await replay(seed).catch(() => setError(String(e)));
+    }
   }
   useEffect(() => () => { if (conv.status === 'connected') conv.endSession(); }, []); // leave = hang up
 
@@ -136,6 +184,7 @@ function Studio({ onExit }: { onExit: () => void }) {
       <p className="or">
         <button onClick={() => setIdea(DEMO.seed)}>use the demo idea</button> ·{' '}
         <button onClick={() => start('voice', idea.trim())} disabled={conv.status !== 'disconnected'}>🎙 say it out loud</button> ·{' '}
+        <button onClick={() => replay(idea.trim() || DEMO.seed).catch(e => setError(String(e)))}>replay rehearsal (offline)</button> ·{' '}
         <button onClick={onExit}>back</button>
       </p>
       {conv.status === 'connected' && <p>Listening… tell the storyteller your idea.</p>}
@@ -146,7 +195,7 @@ function Studio({ onExit }: { onExit: () => void }) {
 
   return (
     <main className="reader create">
-      <nav className="corner"><span className="beat">page {page.beat} of {LAST}</span> <button onClick={() => { conv.endSession(); onExit(); }}>Leave</button></nav>
+      <nav className="corner">{replaying && <span className="beat">offline replay ·</span>}<span className="beat">page {page.beat} of {LAST}</span> <button onClick={() => { if (conv.status === 'connected') conv.endSession(); onExit(); }}>Leave</button></nav>
       <div className="stage turn" key={page.beat}>
         {page.layers.map(l => l.svg
           ? <Drawing key={l.key} id={l.key} source={l.svg} duration={l.duration && Math.max(l.duration, estimateMs(page.text || 'a b c d e f g h'))} instant={!l.duration} className={'layer ' + l.slot} />
@@ -155,10 +204,10 @@ function Studio({ onExit }: { onExit: () => void }) {
       <p className="caption narrator" aria-live="polite">
         {page.text ? words(page.text).map((w, i) => <span key={i} className={i === word ? 'now' : i < word ? 'said' : 'todo'}>{w} </span>) : <span className="todo">…</span>}
       </p>
-      {cards && !ended && (
+      {cards && !ended && !conv.isSpeaking && !playing && (
         <div className="cards five" role="group" aria-label="What happens next?">
           {cards.map((c, i) => (
-            <button key={c.label} className="card" style={{ rotate: `${[-2, 1.5, -1, 2][i]}deg` }} aria-label={c.label} title={c.label} onClick={() => newPage('The child picked: ' + c.label)}>
+            <button key={c.label} className="card" style={{ rotate: `${[-2, 1.5, -1, 2][i]}deg` }} aria-label={c.label} title={c.label} onClick={() => (replayRef.current ? (setCards(null), pickRef.current?.(c.label)) : newPage('The child picked: ' + c.label))}>
               {c.svg ? <Drawing id={'card' + i + c.label} source={c.svg} duration={1100} delay={i * 200} /> : <Thinking />}
               <small>{c.label}</small>
             </button>
@@ -166,13 +215,18 @@ function Studio({ onExit }: { onExit: () => void }) {
           <button className="card idea-card" aria-label="Your idea" onClick={() => setOwnIdea(true)}><span>✎</span><small>your idea</small></button>
         </div>
       )}
-      {ownIdea && !ended && (
+      {ownIdea && !ended && !replaying && (
         <form className="own-idea" onSubmit={e => { e.preventDefault(); if (idea.trim()) newPage(idea.trim()); }}>
           <input className="idea" value={idea} onChange={e => setIdea(e.target.value)} placeholder="What happens next?" aria-label="Your idea" autoFocus />
           <button className="big" type="submit">Go</button>
         </form>
       )}
-      {ended && <button className="big" onClick={() => { if (conv.status === 'connected') conv.endSession(); setBook(true); }}>The end — see our book</button>}
+      {ended && <button className="big" onClick={() => {
+        if (conv.status === 'connected') conv.endSession();
+        // only the team's demo seed is rehearsed: family ideas are never stored
+        if (!replayRef.current && rec.current.seed === DEMO.seed) fetch('/api/rehearsal', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(rec.current) }).catch(() => {});
+        setBook(true);
+      }}>The end — see our book</button>}
       {error && <p className="error">{error}</p>}
       <Counter live={conv.status === 'connected'} />
     </main>

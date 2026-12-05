@@ -1,4 +1,4 @@
-# Current state — 2026-12-05
+# Current state — 2026-12-05 (Create mode)
 
 **Status:** MVP ready. Runs fully offline (no network, no keys): `cd MVP && npm install && npm run dev`.
 
@@ -9,9 +9,19 @@
 - Review: 3-lens review, 10 confirmed defects fixed (speech fallbacks, restart redraw, offline voices, layout on phones, a11y).
 - Voice stand-in: browser speech synthesis (local voices only), toggle "read aloud". `?speed=N`, `?mute` for demos.
 
+## Create mode (new)
+- Cover: "Read: Dimi and the Missing Moon" / "Create a story" (or `/?create`).
+- Storyteller: ElevenLabs agent `agent/storyteller.json` → `npm run agent:create` / `npm run agent:update`. LLM `claude-haiku-5-5` (gemini-3.5-flash errored mid-story and repeated itself); voice "Brian" (premade, expires 2026-12-31: the account has no access to the newer storyteller voices and the key lacks `voices_read` to list others). `record_voice` off, retention 0.
+- Client tools `draw`, `show_choices`, `end_story`. The app owns the arc: it sends "Beat N of 6" context, ignores an early `end_story`, and ends on beat 6.
+- Drawings: the Image API returns `402 paid_plan_required` on Creator (needs Pro). `IMAGE_MODE=sketch` (default) picks from a 68-sketch pencil library (`public/sketch`, matcher `server/match-only.mjs`, test `scripts/match.test.mjs`). `IMAGE_MODE=live` in `.env` switches to the Image API + `vectorise.ts` once on Pro; Phase A bench is ready in `/?lab`.
+- Text and voice: typed seed/ideas and card taps go into the session with `sendUserMessage`; voice uses WebRTC (`/api/token`), text uses WebSocket (`/api/signed-url`).
+- Demo: `src/create/demo.ts` holds MOCK values (freeze 17:30, seed "a shy dinosaur who is afraid of the dark"). A live run of the demo seed saves a rehearsal (storyteller text + TTS audio in `server/cache/rehearsal`, gitignored). If the network drops, Create replays it automatically ("replay rehearsal (offline)" on the seed screen too). Only the demo seed is ever rehearsed; family ideas and microphone audio are never stored.
+- Checks: `scripts/agent-smoke.mjs` (one live story over WebSocket, checks the tool contract).
+
 ## Deferred
-- Phase 2 (ElevenLabs): ~25 generated images, narrator + Dimi TTS with character timestamps, batch to `public/`. Price first, then OK. Test tracer on one real ElevenLabs PNG before relying on (a) for generated art. Designer SVGs from Figma replace placeholders when available (same art contract).
-- Stretch: parent read-along with Scribe realtime; spoken option matching; LLM-personalised ending (Langdock, server side).
+- Live images: needs a Pro plan; then set `IMAGE_MODE=live`, run the Phase A bench in `/?lab` (5 runs per model) and test the tracer on real PNGs.
+- Dimi phase 2 (generated art + TTS voices with timestamps for the Dimi story).
+- Stretch: parent read-along with Scribe realtime; spoken option matching. (Langdock dropped: ElevenLabs is the only AI provider.)
 - Server (`server/index.mjs`) is a stub: `/api/health` only. Key lives in `.env` (gitignored).
 
 ## Rules in force

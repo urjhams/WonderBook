@@ -8,6 +8,8 @@ npm run dev          # http://localhost:5173  — sample mode, no network, no ke
 npm run server       # optional API stub on :8787 (reads ELEVENLABS_API_KEY from .env)
 ```
 
+Create mode: `npm run server` + `npm run dev`, then "Create a story" (needs `ELEVENLABS_API_KEY` in `.env` and `npm run agent:create` once; replays the demo rehearsal offline).
+
 URL flags: `?lab` draw-on technique comparison (phase 0) · `?speed=3` faster playback · `?mute` no browser voice.
 
 - Story: `src/story.json` (narration, question, 4 options with reaction + recap clip, outcome; ending line).
