@@ -12,3 +12,6 @@ MVP/public/mock/
 .show-your-work
 # generated images (prompt-hash cache) and rehearsal recordings
 MVP/server/cache/
+
+# Cloudflare
+.wrangler/

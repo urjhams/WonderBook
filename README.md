@@ -17,6 +17,16 @@ npm run server                           # API on :8787
 npm run dev                              # app on http://localhost:5173
 ```
 
+## Live: https://story.fdddf.com
+Cloudflare Worker (`MVP/wrangler.jsonc`, `MVP/worker/index.mjs`): serves the Vite build and the `/api` routes. Secrets, set once:
+```sh
+cd MVP
+npx wrangler secret put ELEVENLABS_API_KEY
+npx wrangler secret put STORYTELLER_AGENT_ID   # optional, defaults to agent/agent-id.json
+npm run deploy
+```
+The Worker uses library sketches (no Image API) and caches generated music in the Workers Cache API.
+
 ## Run the prototype (MVP2)
 ```sh
 cd MVP2 && cp .env.example .env          # fill in OPENAI_API_KEY and/or ELEVENLABS_API_KEY

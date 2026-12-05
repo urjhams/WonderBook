@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "voice:bake": "node --env-file=.env scripts/bake-voice.mjs",
     "agent:create": "node --env-file=.env scripts/create-agent.mjs",
-    "agent:update": "node --env-file=.env scripts/create-agent.mjs --update"
+    "agent:update": "node --env-file=.env scripts/create-agent.mjs --update",
+    "deploy": "npm run build && npx wrangler deploy"
   },
   "dependencies": {
     "@elevenlabs/react": "^1.25.1",
