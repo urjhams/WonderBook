@@ -10,3 +10,5 @@ uploads/
 MVP/public/mock/
 .DS_Store
 .show-your-work
+# generated images (prompt-hash cache) and rehearsal recordings
+MVP/server/cache/

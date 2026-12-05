@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Drawing } from './Drawing';
 import { BrushReveal } from './BrushReveal';
 import { traceImage } from './vectorise';
+import { LabLive } from './LabLive';
 
 const ASSETS = ['dimi-looking', 'telescope', 'bg-bedroom'];
 // PNG sources for the tracer: a rasterised placeholder (stand-in for an ElevenLabs PNG) and a generated mock child's drawing
@@ -34,6 +35,7 @@ export function Lab() {
       <label className="lab-drop">Try any picture (traced locally, never uploaded or saved):{' '}
         <input type="file" accept="image/*" onChange={e => { const f = e.target.files?.[0]; if (f) setOwn(URL.createObjectURL(f)); }} />
       </label>
+      <LabLive />
     </main>
   );
 }

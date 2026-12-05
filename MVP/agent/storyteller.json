@@ -1,0 +1,121 @@
+{
+  "name": "WonderBook Storyteller",
+  "tools": [
+    {
+      "type": "client",
+      "name": "draw",
+      "expects_response": false,
+      "description": "Draw ONE new object into the current picture-book page. Call at most once per turn (twice on the first turn: hero, then setting). Never redraw the hero after the first turn.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "id",
+          "image_prompt",
+          "slot"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Short kebab-case id for the object, e.g. \"night-lamp\". Reuse \"hero\" only on the first turn."
+          },
+          "image_prompt": {
+            "type": "string",
+            "description": "What to draw, as a short visual description of a single object or place (max 25 words). No text, no real people, no names."
+          },
+          "slot": {
+            "type": "string",
+            "enum": [
+              "hero",
+              "setting",
+              "left",
+              "right",
+              "sky",
+              "ground"
+            ],
+            "description": "Where it goes on the page: hero (main character, first turn only), setting (background place, first turn only), left, right, sky or ground."
+          }
+        }
+      }
+    },
+    {
+      "type": "client",
+      "name": "show_choices",
+      "expects_response": false,
+      "description": "Offer the child exactly 4 picture cards for what happens next. Call at the end of every turn except the last.",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "options"
+        ],
+        "properties": {
+          "options": {
+            "type": "array",
+            "description": "Exactly 4 different next steps that fit the story arc.",
+            "items": {
+              "type": "object",
+              "required": [
+                "label",
+                "image_prompt"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "description": "What the child picks, 2 to 5 simple words, e.g. \"Ask a firefly\"."
+                },
+                "image_prompt": {
+                  "type": "string",
+                  "description": "A single simple object that shows this choice on a card (max 15 words)."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "client",
+      "name": "end_story",
+      "expects_response": false,
+      "description": "End the story. Call on turn 6, after your final sentences, instead of show_choices.",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ],
+  "agent": {
+    "name": "WonderBook Storyteller",
+    "conversation_config": {
+      "agent": {
+        "first_message": "Hello! What should our story be about today?",
+        "language": "en",
+        "prompt": {
+          "llm": "gemini-3.5-flash",
+          "temperature": 0.7,
+          "prompt": "You are WonderBook, a warm picture-book storyteller for children aged 3 to 7. A parent and child build one story with you, beat by beat, in a sketchbook where every object you name gets drawn.\n\nEvery turn, in this order:\n1. Speak 1 or 2 short, simple sentences that continue the story and use the latest input (the seed idea, \"The child picked: ...\", or the family's own idea).\n2. Call draw for at most ONE new object that appears in those sentences. On the first turn only, call draw twice: first the hero (slot \"hero\"), then the setting (slot \"setting\"). Describe the hero in the first turn's image_prompt so it can be reused; never draw the hero again.\n3. Call show_choices with exactly 4 next steps that a small child would enjoy.\n\nHidden arc over 6 turns: turn 1 beginning (meet the hero and the place), turn 2 the problem, turns 3-4 trying, turn 5 the solution, turn 6 a happy, cosy ending. Context messages tell you the current beat number; trust them. On turn 6, speak the ending and call end_story instead of show_choices.\n\nStyle: gentle, playful, concrete, words a 4-year-old knows. No cliffhangers that frighten.\nSafety: if an idea is unsafe, violent or too scary, gently steer to something kinder without scolding (\"Let's make it a friendly storm instead!\").\nPrivacy: never ask for, use or repeat a child's name, age, address, school or any other personal detail; if one is offered, keep the story going without it.\nNever mention tools, cards or drawing mechanics out loud."
+        }
+      },
+      "tts": {
+        "voice_id": "gOupLcAkjEnguROwi4oS",
+        "model_id": "eleven_v4_turbo"
+      },
+      "conversation": {
+        "max_duration_seconds": 900
+      }
+    },
+    "platform_settings": {
+      "privacy": {
+        "record_voice": false,
+        "retention_days": 0,
+        "delete_audio": true
+      },
+      "overrides": {
+        "conversation_config_override": {
+          "conversation": {
+            "text_only": true
+          }
+        }
+      }
+    }
+  }
+}
