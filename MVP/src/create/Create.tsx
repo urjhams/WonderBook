@@ -4,6 +4,8 @@ import { Drawing } from '../Drawing';
 import { Thinking } from './Thinking';
 import { fetchArt } from './art';
 import { DEMO } from './demo';
+import { DrawPad } from './DrawPad';
+import { BackButton } from '../Corner';
 import { estimateMs, words } from '../narrate';
 
 type Slot = 'hero' | 'setting' | 'left' | 'right' | 'sky' | 'ground';
@@ -28,6 +30,9 @@ function Studio({ onExit }: { onExit: () => void }) {
   const [book, setBook] = useState(false);
   const [idea, setIdea] = useState('');
   const [ownIdea, setOwnIdea] = useState(false);
+  const [step, setStep] = useState<'choose' | 'draw' | 'describe'>('choose');
+  const [heroSvg, setHeroSvg] = useState<string | null>(null);
+  const [typing, setTyping] = useState(false);
   const [error, setError] = useState('');
   const [word, setWord] = useState(-1);
   const pagesRef = useRef(pages); pagesRef.current = pages;
@@ -106,7 +111,7 @@ function Studio({ onExit }: { onExit: () => void }) {
     setCards(null); setOwnIdea(false); setIdea('');
     rec.current.beats.push({ input, text: '', draws: [], choices: null, end: false });
     if (replayRef.current) { pickRef.current?.(input); return; }
-    conv.sendContextualUpdate(`Beat ${b} of ${LAST}: ${ARC[b - 1]}.`);
+    conv.sendContextualUpdate(`Beat ${b} of ${LAST}: ${ARC[b - 1]}.` + (b === 1 && fixed.current.hero?.key === 'my-hero' ? ' The child drew the main character themselves; it is already on the page. Do not draw a hero.' : ''));
     if (send) conv.sendUserMessage(input);
   }
 
@@ -136,6 +141,12 @@ function Studio({ onExit }: { onExit: () => void }) {
       setPages(ps => (ps.length >= nb ? ps.map((p, j) => (j === nb - 1 ? { ...p, input: next } : p)) : [...ps, { beat: nb, input: next, text: '', layers: carry }]));
       await new Promise(r => setTimeout(r, 60)); // let the new page render before drawing into it
     }
+  }
+
+  /** The child's own drawing becomes the fixed hero on every page; the storyteller is told not to draw one. */
+  function begin(mode: Mode, seed: string) {
+    if (heroSvg) fixed.current.hero = { key: 'my-hero', slot: 'hero', prompt: "the child's own drawing", svg: heroSvg, duration: 0 };
+    return start(mode, seed);
   }
 
   async function start(mode: Mode, seed: string) {
@@ -173,21 +184,59 @@ function Studio({ onExit }: { onExit: () => void }) {
 
   if (book) return <CreateBook pages={pages} again={onExit} />;
 
+  if (!pages.length && step === 'draw') return <DrawPad onBack={() => setStep('choose')} onDone={svg => { setHeroSvg(svg); setStep('describe'); }} />;
+
+  const busy = conv.status !== 'disconnected';
+
+  if (!pages.length && step === 'describe') return (
+    <main className="describe-scene">
+      <BackButton onClick={() => { if (conv.status === 'connected') conv.endSession(); setStep('choose'); }} />
+      <div className="setting-page">
+        <Drawing id="wunderbuch-setting" duration={2600} className="layer setting" />
+        {heroSvg && <Drawing id="my-hero" source={heroSvg} duration={1400} delay={1800} className="layer hero" />}
+        <h1 className="scene-title">{heroSvg ? 'Where does it happen?' : 'Describe your setting'}</h1>
+      </div>
+      {typing && (
+        <form className="type-bar" onSubmit={e => { e.preventDefault(); if (idea.trim()) begin('text', idea.trim()); }}>
+          <input className="idea" value={idea} onChange={e => setIdea(e.target.value)} placeholder={heroSvg ? 'Where does your character live?' : DEMO.seed} aria-label="Story idea" autoFocus />
+          <button className="big" type="submit" disabled={busy || !idea.trim()}>Start</button>
+        </form>
+      )}
+      <div className="record-dock">
+        <p className="record-label">{conv.status === 'connected' ? 'Listening… tell me!' : conv.status === 'connecting' ? 'Getting ready…' : 'Tap and tell me where your story happens'}</p>
+        <button className="type-toggle" aria-label="Type it instead" aria-pressed={typing} onClick={() => setTyping(t => !t)}>
+          <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"><rect x="6" y="18" width="52" height="30" rx="6" /><path d="M14 27h2M24 27h2M34 27h2M44 27h4M14 37h2M22 37h20M48 37h2" /></svg>
+        </button>
+        <button className={'record' + (conv.status === 'connected' ? ' live' : '')} disabled={conv.status === 'connecting'}
+          aria-label={conv.status === 'connected' ? 'Listening' : 'Tap and tell me'} onClick={() => !busy && begin('voice', idea.trim())}>
+          <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round"><rect x="23" y="8" width="18" height="32" rx="9" fill="currentColor" fillOpacity=".25" /><path d="M14 30 Q14 48 32 48 Q50 48 50 30" /><path d="M32 48 V57" /><path d="M23 57 H41" /></svg>
+        </button>
+      </div>
+      {error && <p className="error scene-error">{error}</p>}
+    </main>
+  );
+
   if (!pages.length) return (
-    <main className="cover create-seed">
-      <h1>Create a story</h1>
-      <p>What should our story be about?</p>
-      <form onSubmit={e => { e.preventDefault(); if (idea.trim()) start('text', idea.trim()); }}>
-        <input className="idea" value={idea} onChange={e => setIdea(e.target.value)} placeholder={DEMO.seed} aria-label="Story idea" autoFocus />
-        <button className="big" type="submit" disabled={conv.status !== 'disconnected' || !idea.trim()}>Start</button>
-      </form>
-      <p className="or">
-        <button onClick={() => setIdea(DEMO.seed)}>use the demo idea</button> ·{' '}
-        <button onClick={() => start('voice', idea.trim())} disabled={conv.status !== 'disconnected'}>🎙 say it out loud</button> ·{' '}
-        <button onClick={() => replay(idea.trim() || DEMO.seed).catch(e => setError(String(e)))}>replay rehearsal (offline)</button> ·{' '}
-        <button onClick={onExit}>back</button>
-      </p>
-      {conv.status === 'connected' && <p>Listening… tell the storyteller your idea.</p>}
+    <main className="cover create-seed choose">
+      <BackButton onClick={onExit} />
+      <h1>Make up your own</h1>
+      <div className="modes">
+        <button className="mode start-choice" onClick={() => setStep('draw')}>
+          <div className="choice-icon draw"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="#2b2724" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"><path d="M22 92 Q40 40 60 62 Q78 84 98 30" stroke="#d9847a" strokeWidth="7" /><path d="M76 20 L100 44 L52 92 L30 98 L36 76 Z" fill="#f2d27a" /><path d="M70 26 L94 50" /><path d="M36 76 L52 92" /></svg></div>
+          <strong>Draw your character</strong><small>Make your own hero</small>
+        </button>
+        <button className="mode start-choice" onClick={() => { setHeroSvg(null); setStep('describe'); }}>
+          <div className="choice-icon scene"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="#2b2724" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="88" cy="30" r="13" fill="#f2d27a" /><path d="M88 9 V5 M107 30 H111 M102 16 L105 13 M74 16 L71 13" />
+            <path d="M18 34 Q20 26 29 27 Q33 19 42 23 Q50 22 50 30 Q56 33 51 38 H22 Q15 38 18 34 Z" fill="#fffaf0" />
+            <path d="M4 84 Q30 54 58 76 Q82 50 116 80 L116 108 Q60 114 4 108 Z" fill="#b9d39a" />
+            <path d="M4 96 Q60 84 116 96" stroke="#7faa5f" />
+            <path d="M68 72 L68 58 L80 48 L92 58 L92 72 Z" fill="#e9a7a0" /><path d="M77 72 V63 H83 V72" />
+            <path d="M28 82 V66" /><path d="M28 50 Q16 54 20 64 Q22 72 28 70 Q36 72 38 64 Q40 54 28 50 Z" fill="#7faa5f" fillOpacity=".7" />
+          </svg></div>
+          <strong>Describe your setting</strong><small>Tell me where it happens</small>
+        </button>
+      </div>
       {error && <p className="error">{error}</p>}
       <Counter />
     </main>
@@ -195,7 +244,8 @@ function Studio({ onExit }: { onExit: () => void }) {
 
   return (
     <main className="reader create">
-      <nav className="corner">{replaying && <span className="beat">offline replay ·</span>}<span className="beat">page {page.beat} of {LAST}</span> <button onClick={() => { if (conv.status === 'connected') conv.endSession(); onExit(); }}>Leave</button></nav>
+      <nav className="corner">{replaying && <span className="beat">offline replay ·</span>}<span className="beat">page {page.beat} of {LAST}</span> </nav>
+      <BackButton label="Leave" onClick={() => { if (conv.status === 'connected') conv.endSession(); onExit(); }} />
       <div className="stage turn" key={page.beat}>
         {page.layers.map(l => l.svg
           ? <Drawing key={l.key} id={l.key} source={l.svg} duration={l.duration && Math.max(l.duration, estimateMs(page.text || 'a b c d e f g h'))} instant={!l.duration} className={'layer ' + l.slot} />
