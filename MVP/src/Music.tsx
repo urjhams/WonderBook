@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
-// Background music: plays public/music/background.mp3 if it exists, otherwise a soft generated music-box lullaby.
-const FILE = '/music/background.mp3';
+// Background music: an ElevenLabs text-to-music theme (public/music/dimi-theme.mp3), otherwise a soft generated music-box lullaby.
+const FILE = '/music/dimi-theme.mp3';
 // Story music (ElevenLabs text to music): Create mode asks the server for a lullaby composed from the story idea;
 // once it arrives the music button switches to it. Default lullaby until then and after leaving.
 let track = FILE;

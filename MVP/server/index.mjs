@@ -86,7 +86,7 @@ async function tts(text) {
 // Text to music: a short instrumental lullaby for the story idea (ElevenLabs Music), cached by prompt hash.
 // The idea text goes to ElevenLabs only to compose; what is stored is the generated instrumental, never the child's words.
 const MUSIC = new URL('music/', CACHE);
-const MUSIC_STYLE = 'Gentle instrumental lullaby for a children\'s bedtime picture book: soft music box, celesta, warm strings and light piano, slow and dreamy, calm, no vocals, seamless loop. Mood and instruments inspired by this story: ';
+const MUSIC_STYLE = 'Gentle instrumental lullaby for a children\'s bedtime picture book: soft music box, celesta, warm strings and light piano, slow and dreamy, calm. Clean studio recording, clear melody, no ambient noise, no rain, no wind, no vinyl crackle, no hiss, no vocals. Seamless loop. Mood and instruments inspired by this story: ';
 async function music(idea) {
   const prompt = MUSIC_STYLE + idea;
   const hash = createHash('sha256').update('music_v2_5|30000|' + prompt).digest('hex').slice(0, 20);
