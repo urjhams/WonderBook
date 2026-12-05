@@ -1,6 +1,6 @@
 # Review — 2026-12-05
 
-Three reviewers (engine, rendering, rules + accessibility) each looked for defects; each finding was then given to a skeptic told to refute it. 15 findings, 10 confirmed. All confirmed findings are fixed; 4 of the refuted ones were cheap and fixed anyway (marked).
+Three reviewers (engine, rendering, rules + accessibility) each looked for defects; each finding was then given to a skeptic told to refute it. 15 findings, 10 confirmed. All confirmed findings are fixed; all 5 refuted ones were cheap and fixed anyway (marked).
 
 ## Confirmed — fixed
 - `src/App.tsx:84` — `speechSynthesis?.cancel()` throws a ReferenceError in browsers that have no speechSynthesis global. Optional chaining does not guard a variable that was never declared. The same code is at line 122, and line 24 checks `'speechSynthesis' in window` correctly.
