@@ -301,7 +301,7 @@ body.typing #say{display:block}
 body.stage #styleName,body.stage #controls [data-a=curtain],body.stage #kbd,body.stage #objective{display:none}
 #rtLabel{position:fixed;left:16px;bottom:18px;z-index:6;display:none;background:rgba(255,250,240,.92);border:1.5px solid var(--ink);border-radius:18px;padding:5px 12px;font:13px/1.3 system-ui,sans-serif;color:var(--ink)}
 #rtLabel.on{display:block} #rtLabel b{color:#fff;background:var(--red);border-radius:9px;padding:1px 7px;margin-right:6px;font-size:11px;letter-spacing:.1em}
-body.live #mic{display:none} body.live #say{display:block}
+body.live #mic{display:none} body.live #say{display:block} body.live.el #mic{display:grid}
 </style>
 </head>
 <body>
@@ -431,7 +431,7 @@ body.live #mic{display:none} body.live #say{display:block}
     <button class="mode" data-mode="moon"><i>🌙</i><b>The Missing Moon</b><span>Pick what Dimi does</span></button>
   </div>
   <p class="fine">Prototype · stand-in art, voices and story director · speech needs Chrome<br>
-  <button id="demo">Watch an example adventure play itself</button> · <a id="liveLink" href="?director=realtime">Live AI voice (Adventure + Free play, typing)</a></p>
+  <button id="demo">Watch an example adventure play itself</button> · <a id="liveLink" href="?director=realtime">Live AI voice (Adventure + Free play, typing)</a> · <a id="elLink" href="?director=elevenlabs">ElevenLabs voice (talk or type, several voices)</a></p>
 </section>
 <section class="page hide" id="end"><h2>The End</h2><div id="recap"></div><button id="again">tell another story</button></section>
 
@@ -771,7 +771,7 @@ const Ear={on:false,held:false,rec:null,ok:!!(window.SpeechRecognition||window.w
   hold(h){this.held=h;if(!this.rec||!this.on)return; if(h){try{this.rec.abort();}catch(_){}} else this.kick();}
 };
 let idleTimer;
-function status(idle){const s=$('#status');s.classList.toggle('off',!Ear.on);
+function status(idle){ if(EL&&EL.on) return elMicUI();const s=$('#status');s.classList.toggle('off',!Ear.on);
   $('#statusT').textContent=idle?'And then…?':Ear.on?'Listening to your imagination…':'Type what happens next';
   $('#mic').classList.toggle('on',Ear.on); $('#mic').title=Ear.on?'Listening: tap to pause':'Tap to talk';
   clearTimeout(idleTimer); if(!idle) idleTimer=setTimeout(()=>status(true),22000);}
@@ -1219,7 +1219,7 @@ function rtFinish(){ if(!RT.endAfterAudio) return; RT.endAfterAudio=false; queue
 function rtHang(){ clearTimeout(RT.cutoff); if(!RT.pc) return; try{RT.dc&&RT.dc.close();}catch(_){} try{RT.pc&&RT.pc.close();}catch(_){} if(RT.audio) RT.audio.remove(); RT.on=false; RT.pc=null;
   console.log(`[live] session cost ≈ $${RT.cost.toFixed(3)}`, RT.usage); }
 // typed line from the child -> model
-function rtTurn(text){
+function rtTurn(text){ if(EL.on) return elTurn(text);
   RT.turn=(RT.turn||0)+1; RT.lastText=text;
   history.push(JSON.stringify(state)); if(history.length>40) history.shift();
   state.story.push({who:'you',text}); showNarration(text); $('#caption').classList.remove('on');
@@ -1293,10 +1293,141 @@ async function rtBeginFree(){
   rtSend({type:'response.create'}); $('#say').focus();
 }
 
+/* ---------------------------------------------------------------- LIVE DIRECTOR: ElevenLabs Agent (?director=elevenlabs)
+   Same contract as the gpt-realtime director above: the agent changes the world ONLY through client tools whose
+   handlers call rtEvents() and then apply(). Differences: the child can TALK (mic → agent ASR, or type), and the
+   agent has several voices (Timmy by default, <Narrator>…</Narrator>, <Friend>…</Friend>).
+   Raw WebSocket protocol, no SDK: mic → 16 kHz PCM → user_audio_chunk; agent audio (16 kHz PCM) → WebAudio.
+   server.mjs creates/updates the agent from elSpec() and returns a signed URL; the API key never reaches the page. */
+var EL={want:QS.get('director')==='elevenlabs', on:false, ws:null, ctx:null, stream:null, proc:null, micOn:true,
+  playAt:0, srcs:[], align:[], t0:0, started:0, cutoff:null, endTimer:null, typed:false};
+const EL_PRICE_MIN=0.08;   // $ per connected minute (list price, LLM extra)
+function elSpec(mode){
+  const free=mode==='free';
+  const said=s=>s.replace(/\bwho TYPES\b/,'who SPEAKS (or a grown-up types)').replace(/\bTYPES\b/g,'SAYS').replace(/\btypes "the end"/g,'says "the end"').replace(/\(a grown-up may type for them\)/,'');
+  const voices=free
+    ? `\n\nVOICES\n- Your normal voice is the storyteller.\n- When a character the child invented speaks, wrap ONLY their words in <Friend>…</Friend>. Never nest tags; always close them.`
+    : `\n\nVOICES\n- Your normal voice is Timmy.\n- Short scene descriptions go in <Narrator>…</Narrator> (one sentence at most per turn, optional).\n- When a friend the child invented speaks, wrap ONLY their words in <Friend>…</Friend>.\n- Never nest tags; always close them. Never say the tag names out loud.\n\nLISTENING\n- The child talks, often slowly and with pauses. If what you heard is unclear, guess kindly from the story so far instead of asking them to repeat.`;
+  return {mode, prompt:said(free?RT_PROMPT_FREE:RT_PROMPT)+voices,
+    tools:(free?RT_TOOLS_FREE:RT_TOOLS).map(t=>({name:t.name,description:t.description,parameters:t.parameters}))};
+}
+function elSend(o){ if(EL.ws&&EL.ws.readyState===1) EL.ws.send(JSON.stringify(o)); }
+function elB64(i16){ const u=new Uint8Array(i16.buffer); let s=''; for(let i=0;i<u.length;i+=0x8000) s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000)); return btoa(s); }
+function elPlaying(){ return EL.ctx&&EL.ctx.currentTime<EL.playAt+0.25; }
+async function elConnect(mode){
+  rtLabel('<b>LIVE</b> connecting…');
+  const r=await fetch('/el-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(elSpec(mode))});
+  const s=await r.json().catch(()=>({}));
+  if(!r.ok||!s.signed_url) throw new Error(s.error||('server said '+r.status+' (run start.command, not a plain file server)'));
+  const ctx=EL.ctx=new AudioContext({sampleRate:16000}); await ctx.resume();
+  try{ EL.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}); }
+  catch(err){ console.warn('[el] no microphone, typing only:',err.message); EL.stream=null; }
+  const ws=EL.ws=new WebSocket(s.signed_url);
+  await new Promise((res,rej)=>{ ws.onopen=res; ws.onerror=()=>rej(new Error('could not open the ElevenLabs socket')); setTimeout(()=>rej(new Error('timed out connecting')),12000); });
+  ws.onmessage=e=>{ try{ elOn(JSON.parse(e.data)); }catch(err){ console.error(err); } };
+  ws.onclose=e=>{ console.log('[el] socket closed',e.code,e.reason||''); if(EL.on){ elHang(); if(!RT.ended) rtLabel('<b>LIVE</b> disconnected'); } };
+  elSend({type:'conversation_initiation_client_data'});
+  if(EL.stream){   // mic → 16 kHz int16 chunks. Half duplex: while the agent's voice plays we send silence, so it never hears itself.
+    const src=ctx.createMediaStreamSource(EL.stream), proc=EL.proc=ctx.createScriptProcessor(2048,1,1), mute=ctx.createGain(); mute.gain.value=0;
+    proc.onaudioprocess=ev=>{ if(!EL.on) return; const f=ev.inputBuffer.getChannelData(0), o=new Int16Array(f.length);
+      if(EL.micOn&&!elPlaying()) for(let i=0;i<f.length;i++) o[i]=Math.max(-1,Math.min(1,f[i]))*0x7fff;
+      elSend({user_audio_chunk:elB64(o)}); };
+    src.connect(proc); proc.connect(mute); mute.connect(ctx.destination);
+  }
+  EL.on=true; RT.on=true; EL.started=performance.now(); RT.modelName='ElevenLabs Agent'; document.body.classList.add('el');
+  rtLabel(`<b>LIVE</b> ElevenLabs · ${EL.stream?'talk or type':'type to play'}`); elMicUI();
+  RT.cutoff=setTimeout(()=>{ rtLabel('<b>LIVE</b> 5-minute cap reached'); elHang(); showEnd(); },5*60*1000);
+  requestAnimationFrame(elTick);
+}
+function elMicUI(){ const on=EL.on&&EL.stream&&EL.micOn; $('#mic').classList.toggle('on',!!on); $('#mic').title=on?'Listening: tap to pause':'Tap to talk';
+  $('#statusT').textContent=on?'Listening to your imagination…':'Type what happens next'; $('#status').classList.toggle('off',!on); }
+function elCost(){ return (performance.now()-EL.started)/60000*EL_PRICE_MIN; }
+function elHang(){ clearTimeout(RT.cutoff); clearTimeout(EL.endTimer); if(!EL.ws&&!EL.ctx) return; const wasOn=EL.on; EL.on=false; RT.on=false;
+  try{ EL.ws&&EL.ws.close(); }catch(_){} try{ EL.stream&&EL.stream.getTracks().forEach(t=>t.stop()); }catch(_){} try{ EL.ctx&&EL.ctx.close(); }catch(_){}
+  EL.ws=null; EL.ctx=null; EL.stream=null; document.body.classList.remove('el');
+  if(wasOn) console.log(`[el] session ≈ $${elCost().toFixed(3)} (voice minutes at list price, LLM not included)`); }
+function elStopVoice(){ EL.srcs.forEach(s=>{ try{s.stop();}catch(_){} }); EL.srcs=[]; EL.align=[]; if(EL.ctx) EL.playAt=EL.ctx.currentTime; }
+// a new turn: the child spoke (transcript) or typed
+function elStartTurn(text,typed){
+  RT.turn=(RT.turn||0)+1; RT.lastText=text; if(/\b(the end)\b/i.test(text)) RT.ending=true;
+  history.push(JSON.stringify(state)); if(history.length>40) history.shift();
+  state.story.push({who:'you',text}); showNarration(text); $('#caption').classList.remove('on'); $('#interim').textContent='';
+  TM={t0:performance.now(),none:false,armed:false}; TM.el=(RT.turnEl=logTurn(text,[])).querySelector('.tm'); elShowTiming(); EL.typed=typed;
+}
+function elTurn(text){ elStopVoice(); elStartTurn(text,true); elSend({type:'user_message',text}); }
+function elShowTiming(){ if(!TM||!TM.el) return; const f=v=>v==null?'…':Math.round(v)+' ms';
+  TM.el.textContent=`⏱ ${EL.typed?'typed':'heard'} → first tool call ${TM.u==null?'(none)':f(TM.u)} · world changed ${f(TM.p)} · voice started ${f(TM.v)} · ≈ $${elCost().toFixed(3)} so far`; }
+// agent text: "<Narrator>…</Narrator> Hi! <Friend>…</Friend>" → caption text without tags + who speaks first
+function elParse(t){ const segs=[]; t.replace(/<(\w+)>([\s\S]*?)<\/\1>|([^<]+)/g,(m,tag,inner,plain)=>{ const x=(inner??plain??'').trim(); if(x) segs.push({who:tag||'',text:x}); return m; });
+  return {text:segs.map(s=>s.text).join(' ').replace(/\s+/g,' ').trim(), segs}; }
+function elCaption(raw){
+  const {text,segs}=elParse(raw); if(!text) return; console.log('[el] says',raw);
+  // recap: one entry per voice (Narrator lines read as story text, Friend lines as the friend)
+  for(const g of segs) state.story.push({who:g.who==='Narrator'||(RT.mode==='free'&&!g.who)?'story':g.who==='Friend'?'Friend':(hero()?.name||'Timmy'),text:g.text});
+  if(RT.mode!=='free'&&segs.length&&segs.every(s=>s.who==='Narrator')){ EL.box=wordSpans($('#narration'),text); $('#narration').classList.add('on'); clearTimeout(narTimer); narTimer=setTimeout(()=>$('#narration').classList.remove('on'),9000); return; }
+  rtCaption(text,true); EL.box=[...(RT.mode==='free'?$('#narration'):$('#line')).querySelectorAll('span')];
+  EL.box.forEach(s=>s.classList.remove('on'));
+}
+// highlight the word being spoken, from the audio events' character alignment
+function elTick(){
+  if(!EL.on&&!EL.ctx) return; requestAnimationFrame(elTick); if(!EL.ctx||!EL.box||!EL.box.length) return;
+  const now=EL.ctx.currentTime; let words=-1, inWord=false;
+  for(const a of EL.align){ if(a.at>now) break; const sp=/\s/.test(a.ch); if(!sp&&!inWord) words++; inWord=!sp; }
+  EL.box.forEach((s,i)=>s.classList.toggle('on',i===words&&now<EL.playAt));
+  const talking=now<EL.playAt; const el=els.get(hero()?.id); el&&el.classList.toggle('talking',talking&&RT.mode!=='free');
+  if(EL.wasTalking&&!talking){ clearTimeout(capTimer); capTimer=setTimeout(()=>$('#caption').classList.remove('on'),3500); if(RT.ending&&RT.ended) elFinishSoon(); }
+  EL.wasTalking=talking;
+}
+function elFinishSoon(){ clearTimeout(EL.endTimer); EL.endTimer=setTimeout(()=>{ if(elPlaying()) return elFinishSoon(); queue=queue.then(async()=>{ elHang(); showEnd(); }); },1500); }
+function elPlay(b64,al){
+  const u=Uint8Array.from(atob(b64),c=>c.charCodeAt(0)), i16=new Int16Array(u.buffer,0,u.length>>1);
+  if(!i16.length||!EL.ctx) return; const ctx=EL.ctx, buf=ctx.createBuffer(1,i16.length,16000), ch=buf.getChannelData(0);
+  for(let i=0;i<i16.length;i++) ch[i]=i16[i]/0x8000;
+  const src=ctx.createBufferSource(); src.buffer=buf; const g=ctx.createGain(); g.gain.value=Sound.muted?0:1; src.connect(g); g.connect(ctx.destination);
+  const at=Math.max(ctx.currentTime+0.03,EL.playAt); src.start(at); EL.playAt=at+buf.duration; EL.srcs.push(src); src.onended=()=>{ EL.srcs=EL.srcs.filter(x=>x!==src); };
+  if(al&&al.chars) al.chars.forEach((c,i)=>EL.align.push({ch:c,at:at+(al.char_start_times_ms?.[i]||0)/1000}));
+  if(TM&&TM.v==null){ TM.v=performance.now()-TM.t0; elShowTiming(); }
+}
+function elOn(m){
+  switch(m.type){
+    case 'conversation_initiation_metadata': console.log('[el] conversation',m.conversation_initiation_metadata_event?.conversation_id); break;
+    case 'ping': setTimeout(()=>elSend({type:'pong',event_id:m.ping_event.event_id}),m.ping_event.ping_ms||0); break;
+    case 'user_transcript': { const t=(m.user_transcription_event?.user_transcript||'').trim(); if(/[a-z0-9]/i.test(t)&&!(EL.typed&&t===RT.lastText)) elStartTurn(t,false); break; }   // "..." = silence timeout, not a turn
+    case 'agent_response': EL.align=[]; elCaption(m.agent_response_event?.agent_response||''); break;
+    case 'agent_response_correction': break;   // the child interrupted: the shown caption is good enough
+    case 'audio': elPlay(m.audio_event.audio_base_64,m.audio_event.alignment); break;
+    case 'interruption': elStopVoice(); break;
+    case 'client_tool_call': {
+      const c=m.client_tool_call; if(TM&&TM.u==null){ TM.u=performance.now()-TM.t0; }
+      let r; try{ r=rtEvents(c.tool_name,c.parameters||{}); }catch(err){ console.error(err); r={err:'something went wrong'}; }
+      const w=rtWorld(); let out;
+      if(r.err) out={ok:false,error:r.err,world:w};
+      else{ out={ok:true,world:w}; if(r.note) out.note=r.note; if(r.end){ RT.ending=true; RT.ended=true; clearTimeout(EL.endTimer); EL.endTimer=setTimeout(elFinishSoon,20000); } rtAddEvs(r.evs);
+        const born=r.evs.filter(e=>e.ent).map(e=>e.ent); RT.pend.push(...born);
+        queue=queue.then(async()=>{ for(const e of r.evs) await apply(e); RT.pend=RT.pend.filter(x=>!born.includes(x)); if(TM&&TM.p==null){TM.p=performance.now()-TM.t0;} elShowTiming(); }).catch(err=>console.error(err)); }
+      console.log('[el] tool',c.tool_name,JSON.stringify(c.parameters),out.ok?'':out.error);
+      if(c.expects_response!==false) elSend({type:'client_tool_result',tool_call_id:c.tool_call_id,result:JSON.stringify(out),is_error:!!r.err});
+      elShowTiming(); break; }
+  }
+}
+async function elBegin(mode){
+  RT.mode=mode; document.body.classList.add('live');
+  if(mode==='adventure'){ const t=mkEntity({type:'character',kind:'mouse'},{name:'Timmy',x:400,y:730}); t.hero=true; t.scarf=true; state.objective={text:'Timmy needs to get to school',done:false}; state.last=t.id;
+    logTurn('(live adventure begins · ElevenLabs)',[]); queue=queue.then(()=>apply(D({type:'spawn_character',ent:t}))); }
+  else { logTurn('(live free play begins · ElevenLabs)',[]); showNarration('Once upon a time…'); }
+  try{ await elConnect(mode); }
+  catch(err){ console.warn('[el] falling back to the mock director:',err); elHang(); rtLabel(''); RT.on=false; document.body.classList.remove('live','el');
+    showNarration('Live AI voice unavailable ('+err.message+'). Using the stand-in director.'); Ear.start();
+    if(mode==='adventure'){ const t=hero(); queue=queue.then(()=>apply(D({type:'character_speak',who:t.id,text:'Hello! I\'m Timmy. I need to get to school today. Will you tell my story?'}))); }
+    return; }
+  TM={t0:performance.now(),armed:false}; EL.typed=true; RT.turnEl=logTurn(mode==='free'?'(storyteller says hello)':'(Timmy says hello)',[]); TM.el=RT.turnEl.querySelector('.tm');
+}
+
 /* ---------------------------------------------------------------- start, end, controls */
 let FAST=false;
 async function begin(mode,demo){
   Sound.init(); state=fresh(); state.mode=mode; history=[]; $('#start').classList.add('hide'); render();
+  if((mode==='adventure'||mode==='free')&&EL.want&&!demo){ elBegin(mode); return; }
   if((mode==='adventure'||mode==='free')&&RT.want&&!demo){ status(); rtBegin(mode); return; }
   if(!demo) Ear.start(); else status();
   if(mode==='adventure'){
@@ -1323,11 +1454,11 @@ $('#again').onclick=()=>{location.hash='';location.reload();};
 $('#say').addEventListener('keydown',e=>{ if(e.key==='Enter'){const v=e.target.value;e.target.value='';hear(v);} });
 $('#say').placeholder='Type what happens next, then Enter';
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(!b) return; const a=b.dataset.a;
-  if(a==='listen'){ Ear.on?Ear.stop():Ear.start(); }
+  if(a==='listen'){ if(EL.on){ EL.micOn=!EL.micOn; elMicUI(); } else Ear.on?Ear.stop():Ear.start(); }
   if(a==='kbd'){ document.body.classList.toggle('typing'); if(document.body.classList.contains('typing')) $('#say').focus(); }
   if(a==='mute'){ Sound.muted=!Sound.muted; b.classList.toggle('off',Sound.muted); b.textContent=Sound.muted?'🔇':'🔊'; if(Sound.muted&&'speechSynthesis' in window) speechSynthesis.cancel(); if(RT.audio) RT.audio.muted=Sound.muted; Sound.sync(); }
   if(a==='undo') queue=queue.then(()=>undo());
-  if(a==='end'){ if(RT.on){ rtHang(); showEnd(); } else hear('The end.'); }
+  if(a==='end'){ if(EL.on){ elHang(); showEnd(); } else if(RT.on){ rtHang(); showEnd(); } else hear('The end.'); }
   if(a==='curtain') $('#curtain').classList.toggle('open');
   if(a==='style') setStyle(STYLES[(STYLES.findIndex(x=>x[0]===STYLE)+1)%STYLES.length][0]);
 });
