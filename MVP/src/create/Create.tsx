@@ -42,6 +42,7 @@ function Studio({ onExit }: { onExit: () => void }) {
   const [replaying, setReplaying] = useState(false);
   const [photo, setPhoto] = useState<{ url: string; svg: string | null; kind?: 'drawing' | 'photo' } | null>(null); // in memory only, never uploaded
   const [bookStyle, setBookStyle] = useState<BookStyle>(PENCIL);
+  const [drawingIsHero, setDrawingIsHero] = useState(false); // a drawing seed is a style by default; opt in to make it the hero
   const [burst, setBurst] = useState<{ kind: Effect; n: number } | null>(null);
   const [playing, setPlaying] = useState(false); // replay audio
   const replayRef = useRef(false);
@@ -166,7 +167,7 @@ function Studio({ onExit }: { onExit: () => void }) {
   async function start(mode: Mode, seed: string) {
     setError('');
     rec.current = { seed, beats: [] };
-    if (photo?.svg) {
+    if (photo?.svg && (photo.kind === 'photo' || drawingIsHero)) {
       fixed.current.hero = { key: 'photo-hero', slot: 'hero', prompt: 'photo', svg: photo.svg, duration: DRAW_MS.hero };
       seed = (seed || 'the toy in our photo') + ' (the hero is already drawn from our photo, so do not draw the hero)';
     }
@@ -233,11 +234,12 @@ function Studio({ onExit }: { onExit: () => void }) {
         <div className="photo-preview">
           <figure><img src={photo.url} alt="your photo" /><figcaption>your picture</figcaption></figure>
           <span aria-hidden="true">→</span>
-          <figure>{photo.svg ? <Drawing id="photo-preview" source={photo.svg} duration={2600} /> : <Thinking />}<figcaption>the storybook hero</figcaption></figure>
+          <figure>{photo.svg ? <Drawing id="photo-preview" source={photo.svg} duration={2600} /> : <Thinking />}<figcaption>{photo.kind === 'drawing' && !drawingIsHero ? 'the book style' : 'the storybook hero'}</figcaption></figure>
           <button onClick={() => { URL.revokeObjectURL(photo.url); setPhoto(null); setBookStyle(PENCIL); }}>remove</button>
         </div>
       )}
-      {photo && <p className="note">{photo.kind === 'drawing' ? `Drawing detected: the whole book will be drawn in its ${bookStyle.name} style.` : 'Photo detected: it becomes the hero; the book stays in pencil.'} The picture stays on this device: it is traced here and never uploaded or saved.</p>}
+      {photo?.kind === 'drawing' && <label className="note"><input type="checkbox" checked={drawingIsHero} onChange={e => setDrawingIsHero(e.target.checked)} /> use my drawing as the hero too</label>}
+      {photo && <p className="note">{photo.kind === 'drawing' ? `Drawing detected: the whole book will be drawn in its ${bookStyle.name} style${drawingIsHero ? ', with your drawing as the hero' : '; the hero comes from your idea'}.` : 'Photo detected: it becomes the hero; the book stays in pencil.'} The picture stays on this device: it is traced here and never uploaded or saved.</p>}
       {conv.status === 'connected' && <p>Listening… tell the storyteller your idea.</p>}
       {error && <p className="error">{error}</p>}
       <Counter />
