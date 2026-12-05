@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"><rect width="800" height="500" fill="#8fd3ff"/><g stroke="#111" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M90 70 q20 -30 50 -8 q34 -18 46 16 q26 8 8 30 h-110 q-24 -18 6 -38 Z" fill="#fff"/><path d="M520 50 q18 -26 44 -6 q30 -14 40 14 q22 8 6 26 h-96 q-20 -16 6 -34 Z" fill="#fff"/>
+<path d="M-10 240 Q200 130 420 220 T810 190 V330 H-10 Z" fill="#96c93f"/>
+<path d="M560 262 C560 170 610 130 660 130 C716 130 760 176 760 262 Z" fill="#a9a9ae"/><path d="M612 262 C612 204 636 182 660 182 C688 182 708 206 708 262 Z" fill="#111"/>
+<path d="M628 262 A32 34 0 0 1 692 262" fill="none" stroke="#e02b3c" stroke-width="5"/><path d="M638 262 A22 24 0 0 1 682 262" fill="none" stroke="#ffc61a" stroke-width="5"/><path d="M648 262 A12 14 0 0 1 672 262" fill="none" stroke="#1a63ee" stroke-width="5"/>
+<path d="M-10 262 Q200 244 400 264 T810 258 V400 Q600 420 400 398 T-10 404 Z" fill="#2f8cff"/>
+<path d="M80 310 q30 -12 60 0 M300 340 q30 -12 60 0 M520 318 q30 -12 60 0 M660 360 q30 -12 60 0 M180 372 q30 -12 60 0" fill="none" stroke="#fff"/>
+<path d="M-10 404 Q200 380 400 398 T810 400 V510 H-10 Z" fill="#c5e14f"/></g></svg>

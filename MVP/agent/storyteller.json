@@ -179,6 +179,13 @@
       },
       "conversation": {
         "max_duration_seconds": 900
+      },
+      "turn": {
+        "turn_eagerness": "eager",
+        "turn_timeout": 7
+      },
+      "vad": {
+        "background_voice_detection": true
       }
     },
     "platform_settings": {

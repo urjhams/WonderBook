@@ -371,3 +371,91 @@ main.create-seed ~ .music, main.drawpad ~ .music, main.describe-scene ~ .music, 
 .describe-scene .layer.hero .wash > *, .describe-scene .drawing.layer.hero .wash > * { opacity: 1; fill-opacity: 1; }
 .describe-scene .source-photo { z-index: 3; }
 .picture-hero-toggle { position: fixed; left: max(1.6rem, env(safe-area-inset-left)); bottom: max(1.6rem, env(safe-area-inset-bottom)); z-index: 15; font-size: 1rem; background: #fffdf6; padding: .4rem .8rem; border-radius: 1rem; box-shadow: 0 2px 0 #2b272422; }
+
+/* home button (top left, under Back when both show) and the world switch (under the music button on the cover) */
+.corner-btn.home-btn { --slot: 0; top: calc(max(1rem, env(safe-area-inset-top)) + var(--step) * var(--slot)); left: max(1rem, env(safe-area-inset-left)); }
+.corner-btn.back ~ .home-btn { --slot: 1; }
+.corner-btn.world { display: none; --slot: 2; top: calc(max(1rem, env(safe-area-inset-top)) + var(--step) * var(--slot)); right: max(1rem, env(safe-area-inset-right)); background: #f6e3cf; }
+.corner-btn.world svg { width: 46px; height: 46px; }
+.corner-btn.world span { font-size: .74rem; line-height: 1; white-space: nowrap; }
+main.home ~ .world, .timmy-world .world { display: flex; }
+.timmy-world { position: fixed; inset: 0; padding: 0; margin: 0; max-width: none; background: #f6efe2; }
+.timmy-world iframe { width: 100%; height: 100%; border: 0; display: block; }
+.timmy-world .world { --slot: 0; top: auto; bottom: max(1rem, env(safe-area-inset-bottom)); background: #fffdf6; }
+@media (orientation: portrait) {
+  .corner-btn.home-btn { top: max(1rem, env(safe-area-inset-top)); left: calc(max(1rem, env(safe-area-inset-left)) + var(--step) * var(--slot)); }
+  main.home ~ .world { top: max(1rem, env(safe-area-inset-top)); right: calc(max(1rem, env(safe-area-inset-right)) + var(--step) * var(--slot)); }
+}
+@media (max-width: 700px) { .corner-btn.world span { font-size: .5rem; } .corner-btn.world svg { width: 28px; height: 28px; } }
+
+/* Timmy's World: the same Wunderbuch home (logo, paper, cards), with Timmy's bold painted art */
+.timmy-home .brand { display: flex; flex-direction: column; align-items: center; }
+.timmy-hero { height: min(24vh, 200px); width: auto; margin-bottom: -.4rem; }
+.timmy-home .mode-art { display: flex; align-items: flex-end; justify-content: center; gap: 6%; }
+.timmy-home .mode-art img { height: 100%; width: auto; max-width: 46%; object-fit: contain; }
+.timmy-world .home-btn { top: auto; bottom: max(1rem, env(safe-area-inset-bottom)); }
+/* divider line between the app buttons and the world switch */
+main.home ~ .world::before { content: ''; position: absolute; left: 8px; right: 8px; top: -13px; height: 0; border-top: 3px dashed #2b272455; border-radius: 2px; }
+main.home ~ .world { margin-top: 10px; }
+@media (orientation: portrait) { main.home ~ .world { margin-top: 0; margin-right: 10px; } main.home ~ .world::before { left: auto; right: -13px; top: 8px; bottom: 8px; height: auto; border-top: 0; border-right: 3px dashed #2b272455; } }
+
+/* Timmy's theme (data-world=timmy on <html>): his sky and grass, bold black outlines, primary colours, on every screen of his world */
+:root[data-world=timmy] body { background: radial-gradient(120% 60% at 50% 118%, #c5e14f 0 55%, #0000 55.4%), radial-gradient(90% 46% at 12% 112%, #96c93f 0 55%, #0000 55.5%), linear-gradient(#8fd3ff, #c8ecff 62%, #e9f8ff) fixed; }
+:root[data-world=timmy] { --ink: #111; }
+.timmy-home .l-ink { stroke: #111; stroke-width: 7; }
+.timmy-home .l-wash { display: none; }
+.timmy-hero.pop { animation: timmy-pop .6s cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes timmy-pop { from { transform: translateY(30px) scale(.6); opacity: 0; } }
+:root[data-world=timmy] .mode { background: #fff; border: 4px solid #111; box-shadow: 0 8px 0 #111; }
+:root[data-world=timmy] .mode strong { color: #e02b3c; -webkit-text-stroke: 2px #111; paint-order: stroke fill; }
+:root[data-world=timmy] .mode:nth-child(2) strong { color: #1a63ee; }
+:root[data-world=timmy] .mode small { opacity: 1; color: #111; font-weight: 600; }
+:root[data-world=timmy] .corner-btn { border: 4px solid #111; box-shadow: 0 6px 0 #111; background: #fff; color: #111; }
+:root[data-world=timmy] .corner-btn.on { background: #ffc61a; }
+:root[data-world=timmy] .world::before { border-color: #1117; }
+:root[data-world=timmy] main h1 { color: #ffc61a; -webkit-text-stroke: 3px #111; paint-order: stroke fill; letter-spacing: .02em; }
+:root[data-world=timmy] .pad { border: 4px solid #111; box-shadow: 0 8px 0 #111; background: #fff; }
+:root[data-world=timmy] button.big { background: #e02b3c; color: #fff; border: 4px solid #111; box-shadow: 0 7px 0 #111; }
+:root[data-world=timmy] .tool { border: 3px solid #111; }
+:root[data-world=timmy] button.big:disabled { opacity: 1; background: #f4b9bf; border-color: #1118; box-shadow: 0 7px 0 #1118; color: #fff; }
+
+/* ===== Timmy and the Lost Rainbow: picture layers in the same stage as Dimi's story ===== */
+.pic img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; display: block; animation: pic-pop .55s cubic-bezier(.3,1.5,.5,1) both; }
+@keyframes pic-pop { from { opacity: 0; transform: translateY(18px) scale(.7); } }
+.card .pic { width: 100%; aspect-ratio: 1; } .card .pic img { object-position: center; }
+.stage.timmy { border: 5px solid #111; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 8px 0 #111; }
+.stage.timmy .layer.bg img { object-fit: cover; object-position: center; animation: pic-fade .8s both; }
+@keyframes pic-fade { from { opacity: 0; } }
+.stage.timmy .layer.dimi { left: 5%; bottom: 3%; width: 24%; aspect-ratio: 3 / 4; }
+.stage.timmy .layer.prop { left: 33%; bottom: 5%; width: 30%; aspect-ratio: 1; }
+.stage.timmy .layer.sky { right: 4%; top: auto; bottom: 5%; width: 27%; aspect-ratio: 1; }
+.stage.timmy .layer.extra { right: 22%; bottom: 6%; width: 15%; aspect-ratio: 1; top: auto; z-index: 2; }
+.stage.timmy.sc-river .layer.prop { bottom: 14%; width: 34%; left: 36%; }
+/* the colours are gone: Timmy and his village are grey until the rainbow comes home (the rainbow and the helpers keep theirs) */
+.stage.timmy:not(.sc-end) .layer.dimi img, .stage.timmy.gray .layer.bg img, .stage.timmy.gray .layer.sky img { filter: grayscale(1); }
+/* the ending: scarf and boots first, then the dragon, then the whole village, then the rainbow rises */
+.stage.timmy.sc-end .layer.dimi img { animation: color-back 2.5s 1s both; }
+.stage.timmy.sc-end .layer.sky img { animation: color-back 2s 2.5s both; }
+.stage.timmy.sc-end .layer.bg img { animation: color-back 5s 3.5s both; }
+.stage.timmy.sc-end .layer.extra { right: 24%; top: 3%; bottom: auto; width: 52%; aspect-ratio: 2 / 1; }
+.stage.timmy.sc-end .layer.extra img { animation: rainbow-rise 3s 5s both cubic-bezier(.2,.8,.3,1); object-position: center; }
+@keyframes color-back { from { filter: grayscale(1); } to { filter: grayscale(0); } }
+@keyframes rainbow-rise { from { opacity: 0; transform: translateY(60%) scale(.3); } }
+.page .stage.timmy { border-width: 3px; border-radius: 12px; box-shadow: none; }
+.page .stage.timmy .layer img { filter: none !important; animation: none !important; }
+:root[data-world=timmy] .card { background: #fff; border: 4px solid #111; box-shadow: 0 6px 0 #111; }
+:root[data-world=timmy] .card small { color: #111; font-weight: 600; }
+:root[data-world=timmy] .caption { color: #111; }
+@media (prefers-reduced-motion: reduce) { .pic img { animation: none !important; } }
+
+/* iPad Safari/Chrome (WebKit) collapsed the square choice buttons to thin lines: size the picture, not the button */
+.reader .card { aspect-ratio: auto; height: auto; min-height: 0; align-self: start; }
+.reader .card .drawing, .reader .card .pic { flex: none; width: 100%; height: auto; aspect-ratio: 1; }
+.reader .card .drawing svg { width: 100%; height: 100%; display: block; }
+@supports not (aspect-ratio: 1) { .reader .card .drawing, .reader .card .pic { height: 0; padding-bottom: 100%; } }
+.card .pic { position: relative; } .card .pic img { position: absolute; inset: 0; }
+.reader .stage { width: min(100%, 1100px, max(calc((100dvh - 410px) * 1.6), min(100%, 440px))); }
+
+/* Create voice: small "done talking" mic on the story pages */
+.talk-dock .record { width: clamp(64px, 8vw, 84px); }
+.talk-dock .record-label { font-size: 1rem; }

@@ -5,7 +5,7 @@ import { Thinking } from './Thinking';
 import { fetchArt } from './art';
 import { DEMO } from './demo';
 import { DrawPad } from './DrawPad';
-import { BackButton } from '../Corner';
+import { BackButton, HomeButton } from '../Corner';
 import { composeStoryMusic, setStoryMusic } from '../Music';
 import { EffectLayer, actionClass, cuesFromText, EFFECTS, ACTIONS, type Effect, type Action } from './effects';
 import { tracePhoto, traceImage } from '../vectorise';
@@ -27,11 +27,12 @@ type Mode = 'text' | 'voice';
 type RecBeat = { input: string; text: string; draws: Record<string, unknown>[]; fx?: Record<string, unknown>[]; choices: Record<string, unknown>[] | null; end: boolean; audio?: string };
 type Rehearsal = { seed: string; beats: RecBeat[] };
 
-export function Create({ onExit }: { onExit: () => void }) {
-  return <ConversationProvider><Studio onExit={onExit} /></ConversationProvider>;
+/** onSetting: another world (Timmy's) takes over once the hero is drawn or the setting is chosen. */
+export function Create({ onExit, onSetting }: { onExit: () => void; onSetting?: () => void }) {
+  return <ConversationProvider><Studio onExit={onExit} onSetting={onSetting} /></ConversationProvider>;
 }
 
-function Studio({ onExit }: { onExit: () => void }) {
+function Studio({ onExit, onSetting }: { onExit: () => void; onSetting?: () => void }) {
   const [pages, setPages] = useState<Page[]>([]);
   const [cards, setCards] = useState<Card[] | null>(null);
   const [ended, setEnded] = useState(false);
@@ -153,6 +154,15 @@ function Studio({ onExit }: { onExit: () => void }) {
     onError: (m: string) => setError(m),
   });
 
+  // Noisy rooms: background voices keep the child's turn open. Tapping the mic means "I'm done": the mic is muted, so the turn
+  // ends at once; it opens again when the storyteller has finished answering (or after 15 s).
+  const [held, setHeld] = useState(false);
+  const spoke = useRef(false);
+  const doneTalking = () => { spoke.current = false; conv.setMuted(true); setHeld(true); };
+  const reopen = () => { conv.setMuted(false); setHeld(false); };
+  useEffect(() => { if (!held) return; const t = setTimeout(reopen, 15000); return () => clearTimeout(t); }, [held]);
+  useEffect(() => { if (conv.isSpeaking) spoke.current = true; else if (held && spoke.current) reopen(); }, [conv.isSpeaking]);
+
   function newPage(input: string, send = true) {
     const b = pagesRef.current.length + 1;
     const carry = [fixed.current.setting, fixed.current.hero].filter(Boolean).map(l => ({ ...l!, duration: b === 1 ? l!.duration : 0 }));
@@ -256,13 +266,14 @@ function Studio({ onExit }: { onExit: () => void }) {
   }
   const pictureHero = photo?.svg && (photo.kind === 'photo' || drawingIsHero) ? photo.svg : null;
 
-  if (!pages.length && step === 'draw') return <DrawPad onBack={() => setStep('choose')} onDone={svg => { setHeroSvg(svg); setStep('describe'); }} />;
+  if (!pages.length && step === 'draw') return <DrawPad onHome={onExit} onBack={() => setStep('choose')} onDone={svg => { if (onSetting) return onSetting(); setHeroSvg(svg); setStep('describe'); }} />;
 
   const busy = conv.status !== 'disconnected';
 
   if (!pages.length && step === 'describe') return (
     <main className={'describe-scene ' + styleClass(bookStyle)} style={styleVars(bookStyle)}>
       <BackButton onClick={() => { if (conv.status === 'connected') conv.endSession(); setStep('choose'); }} />
+      <HomeButton onClick={() => { if (conv.status === 'connected') conv.endSession(); onExit(); }} />
       <div className="setting-page">
         {!photo && <Drawing id="wunderbuch-setting" duration={2600} className="layer setting" />}{/* a picture start begins on a blank page: the storyteller draws the place the child names */}
         {heroSvg && <Drawing id="my-hero" source={heroSvg} duration={1400} delay={1800} className="layer hero" />}
@@ -278,12 +289,12 @@ function Studio({ onExit }: { onExit: () => void }) {
         </form>
       )}
       <div className="record-dock">
-        <p className="record-label">{conv.status === 'connected' ? 'Listening… tell me!' : conv.status === 'connecting' ? 'Getting ready…' : 'Tap and tell me where your story happens'}</p>
+        <p className="record-label">{conv.status === 'connected' ? (held ? 'Got it! Thinking…' : 'Listening… tap the mic when you are done') : conv.status === 'connecting' ? 'Getting ready…' : 'Tap and tell me where your story happens'}</p>
         <button className="type-toggle" aria-label="Type it instead" aria-pressed={typing} onClick={() => setTyping(t => !t)}>
           <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"><rect x="6" y="18" width="52" height="30" rx="6" /><path d="M14 27h2M24 27h2M34 27h2M44 27h4M14 37h2M22 37h20M48 37h2" /></svg>
         </button>
-        <button className={'record' + (conv.status === 'connected' ? ' live' : '')} disabled={conv.status === 'connecting'}
-          aria-label={conv.status === 'connected' ? 'Listening' : 'Tap and tell me'} onClick={() => !busy && begin('voice', idea.trim())}>
+        <button className={'record' + (conv.status === 'connected' && !held ? ' live' : '')} disabled={conv.status === 'connecting' || held}
+          aria-label={conv.status === 'connected' ? 'Done talking' : 'Tap and tell me'} onClick={() => (conv.status === 'connected' ? doneTalking() : !busy && begin('voice', idea.trim()))}>
           <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round"><rect x="23" y="8" width="18" height="32" rx="9" fill="currentColor" fillOpacity=".25" /><path d="M14 30 Q14 48 32 48 Q50 48 50 30" /><path d="M32 48 V57" /><path d="M23 57 H41" /></svg>
         </button>
       </div>
@@ -293,14 +304,14 @@ function Studio({ onExit }: { onExit: () => void }) {
 
   if (!pages.length) return (
     <main className={'cover create-seed choose ' + styleClass(bookStyle)} style={styleVars(bookStyle)}>
-      <BackButton onClick={onExit} />
+      <HomeButton onClick={onExit} />
       <h1>Make up your own</h1>
       <div className="modes">
         <button className="mode start-choice" onClick={() => setStep('draw')}>
           <div className="choice-icon draw"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="#2b2724" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"><path d="M22 92 Q40 40 60 62 Q78 84 98 30" stroke="#d9847a" strokeWidth="7" /><path d="M76 20 L100 44 L52 92 L30 98 L36 76 Z" fill="#f2d27a" /><path d="M70 26 L94 50" /><path d="M36 76 L52 92" /></svg></div>
           <strong>Draw your character</strong><small>Make your own hero</small>
         </button>
-        <button className="mode start-choice" onClick={() => { setHeroSvg(null); setStep('describe'); }}>
+        <button className="mode start-choice" onClick={() => { if (onSetting) return onSetting(); setHeroSvg(null); setStep('describe'); }}>
           <div className="choice-icon scene"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="#2b2724" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="88" cy="30" r="13" fill="#f2d27a" /><path d="M88 9 V5 M107 30 H111 M102 16 L105 13 M74 16 L71 13" />
             <path d="M18 34 Q20 26 29 27 Q33 19 42 23 Q50 22 50 30 Q56 33 51 38 H22 Q15 38 18 34 Z" fill="#fffaf0" />
@@ -328,7 +339,7 @@ function Studio({ onExit }: { onExit: () => void }) {
   return (
     <main className={'reader create ' + styleClass(bookStyle)} style={styleVars(bookStyle)}>
       <nav className="corner">{replaying && <span className="beat">offline replay ·</span>}<span className="beat">page {page.beat} of {LAST}</span></nav>
-      <BackButton label="Leave" onClick={() => { if (conv.status === 'connected') conv.endSession(); onExit(); }} />
+      <HomeButton onClick={() => { if (conv.status === 'connected') conv.endSession(); onExit(); }} />
       <div className="stage turn create-stage" key={page.beat}>
         {page.layers.map(l => <Actor key={l.key} layer={l} act={page.acts[l.slot]} onTap={() => {
           setBurst(b => ({ kind: l.slot === 'hero' ? 'hearts' : 'sparkles', n: (b?.n ?? 0) + 1 }));
@@ -364,6 +375,14 @@ function Studio({ onExit }: { onExit: () => void }) {
         setBook(true);
       }}>The end — see our book</button>}
       {error && <p className="error">{error}</p>}
+      {conv.status === 'connected' && modeRef.current === 'voice' && !ended && (
+        <div className="record-dock talk-dock">
+          <p className="record-label">{held ? 'Got it!' : conv.isSpeaking ? 'Listen…' : 'Talk, then tap the mic'}</p>
+          <button className={'record' + (!held && !conv.isSpeaking ? ' live' : '')} disabled={held} aria-label="Done talking" onClick={doneTalking}>
+            <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round"><rect x="23" y="8" width="18" height="32" rx="9" fill="currentColor" fillOpacity=".25" /><path d="M14 30 Q14 48 32 48 Q50 48 50 30" /><path d="M32 48 V57" /><path d="M23 57 H41" /></svg>
+          </button>
+        </div>
+      )}
       <Counter live={conv.status === 'connected'} />
     </main>
   );

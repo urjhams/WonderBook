@@ -10,16 +10,25 @@ const MODEL = 'eleven_v4';
 const VOICES = {
   narrator: { id: 'JBFqnCBsd6RMkjVDRZzb', settings: { stability: 0.55, similarity_boost: 0.8, style: 0.25, speed: 0.95 } }, // George, warm storyteller (same as the Create agent)
   dimi: { id: 'fBD19tfE58bkETeiwUoC', settings: { stability: 0.45, similarity_boost: 0.8, style: 0.4, speed: 1.0 } },      // Little Dude, cartoon kid
+  timmy: { id: 'fBD19tfE58bkETeiwUoC', settings: { stability: 0.45, similarity_boost: 0.8, style: 0.4, speed: 1.0 } },     // Little Dude, cartoon kid
+  dragon: { id: 'N2lVS1w4EtoT3dr4eOWO', settings: { stability: 0.5, similarity_boost: 0.8, style: 0.35, speed: 0.92 } },   // Callum, husky and friendly
+  turtle: { id: 'pqHfZKP75CvOlQylNhV4', settings: { stability: 0.6, similarity_boost: 0.8, style: 0.2, speed: 0.85 } },    // Bill, old and wise
+  bird: { id: 'cgSgspJ2msm6clMCkdW9', settings: { stability: 0.4, similarity_boost: 0.8, style: 0.45, speed: 1.08 } },     // Jessica, bright
+  star: { id: 'XjGYkUkzth8BPs29fmcV', settings: { stability: 0.45, similarity_boost: 0.8, style: 0.4, speed: 1.0 } },      // Teddy Twinkle, cute
 };
 const OUT = new URL('../public/voice/', import.meta.url);
-const story = JSON.parse(await readFile(new URL('../src/story.json', import.meta.url), 'utf8'));
-
+// every line App.tsx speaks, with the same speakers (question and reaction belong to the story's hero)
 const lines = [];
-for (const s of story.scenes) {
-  lines.push(['narrator', s.narration], ['dimi', s.question], ['narrator', s.outcome]);
-  for (const o of s.options) lines.push(['dimi', o.reaction], ['narrator', o.recap]);
+for (const name of ['story.json', 'story-timmy.json']) {
+  const story = JSON.parse(await readFile(new URL('../src/' + name, import.meta.url), 'utf8'));
+  const who = story.hero || 'dimi', add = (sp, t) => t && lines.push([sp, t]), each = ls => (ls || []).forEach(l => add(l.speaker, l.text));
+  for (const s of story.scenes) {
+    add('narrator', s.narration); each(s.lines); add(who, s.question); add('narrator', s.outcome);
+    for (const o of s.options) { add(who, o.reaction); each(o.lines); add('narrator', o.outcome); add('narrator', o.recap); }
+  }
+  const e = story.ending; each(e.pre); each(e.intro); add('narrator', e.line); add('narrator', e.theEnd);
 }
-lines.push(['narrator', story.ending.line], ['narrator', story.ending.theEnd]);
+for (const [sp] of lines) if (!VOICES[sp]) throw new Error('no voice for speaker ' + sp);
 
 const manifestFile = new URL('manifest.json', OUT);
 await mkdir(OUT, { recursive: true });

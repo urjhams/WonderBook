@@ -1,19 +1,28 @@
 import { useEffect, useRef, useState } from 'react';
 import storyData from './story.json';
+import timmyData from './story-timmy.json';
 import { Drawing } from './Drawing';
 import { estimateMs, hush, narrate, tts, words, type Line } from './narrate';
 import { Lab } from './Lab';
 import { Create } from './create/Create';
 import { Logo } from './Logo';
-import { RestartButton } from './Corner';
+import { HomeButton, RestartButton, WorldButton } from './Corner';
 import { Music } from './Music';
 import { SayChoice } from './SayChoice';
 
-type Option = { id: string; label: string; reaction: string; recap: string };
-type Scene = { id: string; background: string; dimi: string; scenery?: string; outcomeArt?: string; narration: string; question: string; options: Option[]; outcome: string };
-const story = storyData as { title: string; scenes: Scene[]; ending: { background: string; dimi: string; scenery: string; line: string; theEnd: string } };
+type Option = { id: string; label: string; reaction: string; recap: string; hero?: string; lines?: Line[]; outcome?: string };
+type Scene = { id: string; gray?: boolean; background: string; dimi: string; scenery?: string; extra?: string; outcomeArt?: string; outcomeBg?: string; narration: string; lines?: Line[]; question: string; options: Option[]; outcome: string };
+type Story = { title: string; hero?: string; scenes: Scene[]; ending: { background: string; dimi: string; scenery: string; extra?: string; pre?: Line[]; intro?: Line[]; line: string; theEnd: string } };
+const dimiStory = storyData as Story;
+const timmyStory = timmyData as Story;
 
-type Slot = 'bg' | 'dimi' | 'prop' | 'sky';
+/** One piece of art: Dimi's are pencil drawings (SVG, drawn stroke by stroke); Timmy's (ids starting with t/) are finished pictures that pop in. */
+function Art({ id, duration, delay = 0, className, instant }: { id: string; duration?: number; delay?: number; className?: string; instant?: boolean }) {
+  if (!id.startsWith('t/')) return <Drawing id={id} duration={duration} delay={delay} className={className} instant={instant} />;
+  return <div className={'pic ' + (className ?? '')} data-id={id.slice(2).replace(/\..*/, '')}><img src={import.meta.env.BASE_URL + 'timmy/' + id.slice(2)} alt="" style={instant ? { animation: 'none' } : { animationDelay: delay + 'ms' }} /></div>;
+}
+
+type Slot = 'bg' | 'dimi' | 'prop' | 'sky' | 'extra';
 type Layer = { key: string; id: string; slot: Slot; duration: number; delay?: number };
 type Phase = 'cover' | 'story' | 'choose' | 'book';
 type Caption = Line & { word: number };
@@ -21,11 +30,59 @@ type Caption = Line & { word: number };
 export default function App() {
   const [create, setCreate] = useState(new URLSearchParams(location.search).has('create'));
   if (new URLSearchParams(location.search).has('lab')) return <Lab />;
+  const [world, setWorld] = useState<'dimi' | 'timmy'>(location.hash === '#timmy' ? 'timmy' : 'dimi');
+  if (world === 'timmy') return <TimmyWorld onBack={() => setWorld('dimi')} />;
   if (create) return <><Create onExit={() => setCreate(false)} /><Music /></>;
-  return <><Book onCreate={() => setCreate(true)} /><Music /></>;
+  return <><Book onCreate={() => setCreate(true)} /><Music /><WorldButton to="timmy" onClick={() => { tts?.cancel(); setWorld('timmy'); }} /></>;
 }
 
-function Book({ onCreate }: { onCreate: () => void }) {
+// Timmy the bear's world: the second story style, running as its own app next to this one (port 4173)
+const TIMMY_URL = (import.meta.env.VITE_TIMMY_URL as string | undefined) || `${location.protocol}//${location.hostname}:4173/`;
+// Timmy's own colours: scarf red, sun yellow, boot blue, grass green
+const TIMMY_COLORS = ['#e02b3c', '#ffc61a', '#1a63ee', '#7fcf3f'];
+let timmyIntroPlayed = false;
+function TimmyWorld({ onBack }: { onBack: () => void }) {
+  const [mode, setMode] = useState<'adventure' | 'free' | 'create' | null>(null);
+  const [voice, setVoice] = useState(true);
+  const [intro] = useState(!timmyIntroPlayed); timmyIntroPlayed = true;
+  // the whole app wears Timmy's theme while we are in his world
+  useEffect(() => { document.documentElement.dataset.world = 'timmy'; return () => { delete document.documentElement.dataset.world; }; }, []);
+  // Create works exactly like in Dimi's world (draw / describe), then the story plays in Timmy's free world
+  if (mode === 'create') return <><Create onExit={() => setMode(null)} onSetting={() => setMode('free')} /><Music /></>;
+  if (mode === 'adventure') return <><Book story={timmyStory} onHome={() => setMode(null)} /><Music /></>;
+  if (mode) return (
+    <main className="timmy-world">
+      <iframe key={mode} src={TIMMY_URL + '#go-' + mode} title="Timmy's World" allow="microphone; autoplay" />
+      <HomeButton onClick={() => setMode(null)} />
+    </main>
+  );
+  return (
+    <>
+      <main className="cover home timmy-home">
+        <div className="brand">
+          <img className={'timmy-hero' + (intro ? ' pop' : '')} src={import.meta.env.BASE_URL + 'timmy/bear-waving.png'} alt="Timmy the bear waving" />
+          <Logo animate={intro} delay={500} colors={TIMMY_COLORS} />
+        </div>
+        <div className="modes">
+          <button className="mode" onClick={() => setMode('adventure')}>
+            <div className="mode-art"><img src={import.meta.env.BASE_URL + 'timmy/bear-walking.png'} alt="" /><img src={import.meta.env.BASE_URL + 'timmy/school.png'} alt="" /></div>
+            <strong>Read a story</strong><small>Timmy and the Lost Rainbow</small>
+          </button>
+          <button className="mode" onClick={() => setMode('create')}>
+            <div className="mode-art"><img src={import.meta.env.BASE_URL + 'timmy/bear-thinking.png'} alt="" /><img src={import.meta.env.BASE_URL + 'timmy/book.png'} alt="" /></div>
+            <strong>Create a story</strong><small>Make up your own</small>
+          </button>
+        </div>
+        <div className="modes-foot"><Volume on={voice} set={setVoice} /></div>
+      </main>
+      <Music />
+      <WorldButton to="dimi" onClick={onBack} />
+    </>
+  );
+}
+
+function Book({ onCreate, story = dimiStory, onHome }: { onCreate?: () => void; story?: Story; onHome?: () => void }) {
+  const who = (story.hero ?? 'dimi') as Line['speaker'];
   const [phase, setPhase] = useState<Phase>('cover');
   const [run, setRun] = useState(0);
   const [voice, setVoice] = useState(!new URLSearchParams(location.search).has('mute'));
@@ -57,26 +114,34 @@ function Book({ onCreate }: { onCreate: () => void }) {
           { key: s.id + s.background, id: s.background, slot: 'bg', duration: D * 0.65 },
           { key: s.id + s.dimi, id: s.dimi, slot: 'dimi', duration: D * 0.5, delay: D * 0.45 },
           ...(s.scenery ? [{ key: s.id + s.scenery, id: s.scenery, slot: 'sky' as Slot, duration: D * 0.45, delay: D * 0.5 }] : []),
+          ...(s.extra ? [{ key: s.id + s.extra, id: s.extra, slot: 'extra' as Slot, duration: D * 0.45, delay: D * 0.6 }] : []),
         ]);
         await say({ text: s.narration, speaker: 'narrator' });
-        await say({ text: s.question, speaker: 'dimi' });
+        for (const l of s.lines ?? []) await say(l);
+        await say({ text: s.question, speaker: who });
         setPhase('choose');
         const o = await new Promise<Option>((res, rej) => { pick.current = res; signal.addEventListener('abort', () => rej(signal.reason)); });
         chosen.push(o); setChoices([...chosen]); setPhase('story');
         put({ key: s.id + o.id, id: o.id, slot: 'prop', duration: estimateMs(o.reaction) * 0.9 });
-        await say({ text: o.reaction, speaker: 'dimi' });
+        if (o.hero) put({ key: s.id + o.id + o.hero, id: o.hero, slot: 'dimi', duration: 600 });
+        await say({ text: o.reaction, speaker: who });
+        for (const l of o.lines ?? []) await say(l);
+        if (s.outcomeBg) put({ key: s.id + s.outcomeBg, id: s.outcomeBg, slot: 'bg', duration: 800 });
         if (s.outcomeArt) put({ key: s.id + s.outcomeArt, id: s.outcomeArt, slot: 'sky', duration: estimateMs(s.outcome) * 0.9 });
-        await say({ text: s.outcome, speaker: 'narrator' });
+        if (o.outcome ?? s.outcome) await say({ text: o.outcome ?? s.outcome, speaker: 'narrator' });
       }
       // Ending: recap built from one pre-written clip per choice, then the fixed last line.
       const e = story.ending;
+      for (const l of e.pre ?? []) await say(l);
       setScene(story.scenes.length);
       const E = estimateMs(chosen[0].recap);
       set([
         { key: 'end-bg', id: e.background, slot: 'bg', duration: E * 0.65 },
         { key: 'end-sky', id: e.scenery, slot: 'sky', duration: E * 0.45, delay: E * 0.3 },
         { key: 'end-dimi', id: e.dimi, slot: 'dimi', duration: E * 0.5, delay: E * 0.45 },
+        ...(e.extra ? [{ key: 'end-extra', id: e.extra, slot: 'extra' as Slot, duration: 800, delay: 600 }] : []),
       ]);
+      for (const l of e.intro ?? []) await say(l);
       for (const o of chosen) {
         put({ key: 'end-' + o.id, id: o.id, slot: 'prop', duration: estimateMs(o.recap) * 0.9 });
         await say({ text: o.recap, speaker: 'narrator' });
@@ -89,21 +154,26 @@ function Book({ onCreate }: { onCreate: () => void }) {
     })().catch(() => {});
     return () => ctl.abort();
   }, [run]);
+  // a story opened from another screen (Timmy's home) starts straight away
+  useEffect(() => { if (onHome) setRun(r => r + 1); return () => { tts?.cancel(); }; }, []);
 
   const start = () => { tts?.cancel(); hush(); setRun(r => r + 1); };
+  const home = () => { tts?.cancel(); hush(); setRun(0); setCaption(null); setLayers([]); setPhase('cover'); onHome?.(); };
 
-  if (phase === 'cover') return <Cover onRead={start} onCreate={onCreate} toggle={<Toggle voice={voice} setVoice={setVoice} />} />;
+  if (phase === 'cover' && onHome) return null;
+  if (phase === 'cover') return <Cover onRead={start} onCreate={onCreate ?? (() => {})} toggle={<Toggle voice={voice} setVoice={setVoice} />} />;
 
-  if (phase === 'book') return <BookView choices={choices} again={start} />;
+  if (phase === 'book') return <BookView story={story} choices={choices} again={start} home={home} />;
 
   const s = story.scenes[scene];
   return (
     <main className="reader">
+      <HomeButton onClick={home} />
       <Toggle voice={voice} setVoice={setVoice} /><RestartButton onClick={start} />
-      <div className="stage">
-        {layers.map(l => <Drawing key={l.key} id={l.id} duration={l.duration} delay={l.delay} className={'layer ' + l.slot} />)}
+      <div className={'stage' + (story.hero ? ' ' + story.hero : '') + (s ? ' sc-' + s.id + (s.gray ? ' gray' : '') : ' sc-end')}>
+        {layers.map(l => <Art key={l.key} id={l.id} duration={l.duration} delay={l.delay} className={'layer ' + l.slot} />)}
       </div>
-      <p className={'caption ' + (caption?.speaker ?? '')} aria-live="polite">
+      <p className={'caption ' + (caption ? (caption.speaker === 'narrator' ? 'narrator' : 'dimi ' + caption.speaker) : '')} aria-live="polite">
         {recap.map((r, i) => <span key={i} className="said">{r} </span>)}
         {caption && words(caption.text).map((w, i) => <span key={i} className={i === caption.word ? 'now' : i < caption.word ? 'said' : 'todo'}>{w} </span>)}
       </p>
@@ -111,7 +181,7 @@ function Book({ onCreate }: { onCreate: () => void }) {
         <div className="cards" role="group" aria-label={s.question}>
           {s.options.map((o, i) => (
             <button key={o.id} className="card" style={{ rotate: `${[-2, 1.5, -1, 2][i]}deg` }} aria-label={o.label} title={o.label} onClick={() => pick.current(o)}>
-              <Drawing id={o.id} duration={1100} delay={i * 220} />
+              <Art id={o.id} duration={1100} delay={i * 220} />
               <small>{o.label}</small>
             </button>
           ))}
@@ -138,18 +208,20 @@ export function Volume({ on, set }: { on: boolean; set: (v: boolean) => void }) 
   );
 }
 
-function BookView({ choices, again }: { choices: Option[]; again: () => void }) {
+function BookView({ story, choices, again, home }: { story: Story; choices: Option[]; again: () => void; home: () => void }) {
   return (
     <main className="bookview">
+      <HomeButton onClick={home} />
       <h1>{story.title}</h1>
       <div className="pages">
         {story.scenes.map((s, i) => (
           <figure className="page" key={s.id}>
-            <div className="stage small">
-              <Drawing id={s.background} instant className="layer bg" />
-              {(s.outcomeArt ?? s.scenery) && <Drawing id={(s.outcomeArt ?? s.scenery)!} instant className="layer sky" />}
-              <Drawing id={s.dimi} instant className="layer dimi" />
-              {choices[i] && <Drawing id={choices[i].id} instant className="layer prop" />}
+            <div className={'stage small' + (story.hero ? ' ' + story.hero + ' sc-' + s.id : '')}>
+              <Art id={s.outcomeBg ?? s.background} instant className="layer bg" />
+              {(s.outcomeArt ?? s.scenery) && <Art id={(s.outcomeArt ?? s.scenery)!} instant className="layer sky" />}
+              {s.extra && <Art id={s.extra} instant className="layer extra" />}
+              <Art id={choices[i]?.hero ?? s.dimi} instant className="layer dimi" />
+              {choices[i] && <Art id={choices[i].id} instant className="layer prop" />}
             </div>
             <figcaption><em>{s.question}</em><br /><strong>{choices[i]?.label}</strong> — {choices[i]?.recap}</figcaption>
           </figure>

@@ -654,5 +654,1505 @@
    6000
   ],
   "ms": 6560
+ },
+ "timmy|How should we look for the rainbow?": {
+  "file": "50bd22e15443e385.mp3",
+  "words": [
+   0,
+   320,
+   560,
+   720,
+   960,
+   1080,
+   1200
+  ],
+  "ms": 2080
+ },
+ "timmy|The rainbow must be missing. Will you help me find it?": {
+  "file": "cc401de04d6376eb.mp3",
+  "words": [
+   0,
+   240,
+   720,
+   920,
+   1120,
+   2000,
+   2240,
+   2400,
+   2560,
+   2720,
+   2960
+  ],
+  "ms": 3360
+ },
+ "timmy|Oh no! My scarf isn't red anymore! My boots aren't blue, and even the flowers have lost their colors!": {
+  "file": "b57f2eeb643d850f.mp3",
+  "words": [
+   0,
+   400,
+   1200,
+   1480,
+   1760,
+   2120,
+   2320,
+   3200,
+   3440,
+   3760,
+   4000,
+   4720,
+   4880,
+   5120,
+   5440,
+   5720,
+   5840,
+   6160,
+   6320
+  ],
+  "ms": 7120
+ },
+ "timmy|Ooh! A little butterfly! And look, it still has a tiny bit of color. Let's follow it!": {
+  "file": "88fc546c4649bc58.mp3",
+  "words": [
+   0,
+   720,
+   880,
+   1120,
+   2320,
+   2480,
+   3120,
+   3320,
+   3520,
+   3680,
+   3840,
+   4160,
+   4280,
+   4400,
+   5200,
+   5440,
+   5760
+  ],
+  "ms": 6240
+ },
+ "narrator|The little butterfly led Timmy through the village and toward a mysterious cave across a wide river.": {
+  "file": "42eb6983d83cb044.mp3",
+  "words": [
+   0,
+   280,
+   480,
+   1200,
+   1520,
+   1960,
+   2120,
+   2240,
+   2800,
+   3067,
+   3360,
+   3413,
+   4160,
+   4720,
+   5120,
+   5280,
+   5680
+  ],
+  "ms": 6320
+ },
+ "narrator|Once upon a time, in a little village between two rolling hills, there lived a curious little bear named Timmy. One morning, Timmy stepped outside and discovered something very strange. All the colors were gone!": {
+  "file": "0e4401ef39cbab59.mp3",
+  "words": [
+   0,
+   400,
+   640,
+   720,
+   1440,
+   1560,
+   1680,
+   1960,
+   2400,
+   2800,
+   3200,
+   3560,
+   4320,
+   4453,
+   4640,
+   4800,
+   5360,
+   5680,
+   6160,
+   6480,
+   7760,
+   8000,
+   8720,
+   9040,
+   9360,
+   10080,
+   10320,
+   10920,
+   11280,
+   11600,
+   12800,
+   13040,
+   13400,
+   13720,
+   14080
+  ],
+  "ms": 14640
+ },
+ "narrator|Today, Timmy followed a magical butterfly to a mysterious cave.": {
+  "file": "8ed2274b4b8d047e.mp3",
+  "words": [
+   0,
+   880,
+   1320,
+   1640,
+   1880,
+   2320,
+   3040,
+   3160,
+   3240,
+   4080
+  ],
+  "ms": 4880
+ },
+ "timmy|A treasure map! I love treasure hunts. Let's see where this takes us!": {
+  "file": "ea71d89049efe3b9.mp3",
+  "words": [
+   0,
+   240,
+   720,
+   1440,
+   1840,
+   2160,
+   2560,
+   3360,
+   3600,
+   3760,
+   3920,
+   4080,
+   4400
+  ],
+  "ms": 4960
+ },
+ "narrator|The map showed Timmy a mysterious cave on the other side of a wide river.": {
+  "file": "f169d9ef1aa509d2.mp3",
+  "words": [
+   0,
+   240,
+   560,
+   880,
+   1280,
+   1360,
+   2160,
+   2720,
+   2880,
+   3040,
+   3280,
+   3640,
+   3760,
+   3920,
+   4320
+  ],
+  "ms": 4960
+ },
+ "narrator|Today, Timmy followed a treasure map to a mysterious cave.": {
+  "file": "6192dfc68efbb596.mp3",
+  "words": [
+   0,
+   800,
+   1200,
+   1520,
+   1680,
+   2000,
+   2320,
+   2440,
+   2560,
+   3360
+  ],
+  "ms": 4160
+ },
+ "timmy|Let's look far, far away. Hmm... wait! I can see something colorful!": {
+  "file": "45b34a336559fd1a.mp3",
+  "words": [
+   0,
+   440,
+   720,
+   1600,
+   2040,
+   2960,
+   4080,
+   4880,
+   5040,
+   5200,
+   5360,
+   5760
+  ],
+  "ms": 6640
+ },
+ "narrator|Today, Timmy looked through a telescope and spotted a mysterious cave.": {
+  "file": "bca547255a7819a4.mp3",
+  "words": [
+   0,
+   800,
+   1120,
+   1360,
+   1520,
+   1680,
+   2400,
+   2640,
+   3120,
+   3200,
+   4000
+  ],
+  "ms": 4800
+ },
+ "timmy|Hello, little bird! Have you seen our rainbow?": {
+  "file": "7f50c1f7b4aa3de0.mp3",
+  "words": [
+   0,
+   480,
+   720,
+   1520,
+   1680,
+   1840,
+   2080,
+   2280
+  ],
+  "ms": 3040
+ },
+ "narrator|Through his telescope, Timmy spotted a tiny rainbow-colored light coming from a cave across a wide river.": {
+  "file": "07a061dac8f8391b.mp3",
+  "words": [
+   0,
+   360,
+   520,
+   1440,
+   1760,
+   2160,
+   2320,
+   2880,
+   3760,
+   4240,
+   4640,
+   4800,
+   4920,
+   5360,
+   5760,
+   5920,
+   6400
+  ],
+  "ms": 6880
+ },
+ "bird|Tweet, tweet! I saw something colorful near the old cave, just across the river!": {
+  "file": "7d177a5ef11b27db.mp3",
+  "words": [
+   0,
+   320,
+   1200,
+   1360,
+   1680,
+   1920,
+   2520,
+   2680,
+   2800,
+   2960,
+   3680,
+   3840,
+   4160,
+   4240
+  ],
+  "ms": 4960
+ },
+ "timmy|Thank you, little bird! Come on, let's go!": {
+  "file": "c25c628f8adf3dbf.mp3",
+  "words": [
+   0,
+   400,
+   560,
+   800,
+   1600,
+   1760,
+   2240,
+   2480
+  ],
+  "ms": 3120
+ },
+ "narrator|Today, Timmy asked a little bird the way to a mysterious cave.": {
+  "file": "af8417fd6b57d8ee.mp3",
+  "words": [
+   0,
+   880,
+   1200,
+   1600,
+   1680,
+   2000,
+   2480,
+   2640,
+   2960,
+   3080,
+   3160,
+   4000
+  ],
+  "ms": 4720
+ },
+ "narrator|And so, with the little bird's help, Timmy found his way toward the mysterious cave.": {
+  "file": "8bd7a2e0ac1148ab.mp3",
+  "words": [
+   0,
+   320,
+   960,
+   1080,
+   1200,
+   1440,
+   1840,
+   2560,
+   3000,
+   3200,
+   3360,
+   3680,
+   4120,
+   4240,
+   5040
+  ],
+  "ms": 5760
+ },
+ "timmy|How should we get across?": {
+  "file": "29baf5aff1ee277b.mp3",
+  "words": [
+   0,
+   320,
+   520,
+   640,
+   800
+  ],
+  "ms": 1680
+ },
+ "narrator|Before long, Timmy reached a wide river. The mysterious cave was just on the other side.": {
+  "file": "cf5587bf474b88e4.mp3",
+  "words": [
+   0,
+   480,
+   1120,
+   1440,
+   1840,
+   2000,
+   2400,
+   3280,
+   3440,
+   4080,
+   4560,
+   4880,
+   5200,
+   5280,
+   5440,
+   5680
+  ],
+  "ms": 6320
+ },
+ "timmy|Oh dear! That's a very wide river. My little legs will never jump that far!": {
+  "file": "4ae957e0f4ee52d9.mp3",
+  "words": [
+   0,
+   240,
+   1280,
+   1520,
+   1760,
+   2160,
+   2480,
+   3440,
+   3720,
+   3920,
+   4280,
+   4520,
+   4800,
+   5080,
+   5280
+  ],
+  "ms": 5920
+ },
+ "timmy|A boat! Captain Timmy is ready to sail! All aboard!": {
+  "file": "e0d8b83db7a5921a.mp3",
+  "words": [
+   0,
+   400,
+   960,
+   1440,
+   2000,
+   2240,
+   2480,
+   2680,
+   3560,
+   3760
+  ],
+  "ms": 4640
+ },
+ "narrator|Captain Timmy sailed all the way across the river in his little boat.": {
+  "file": "7cf3161b3fae9bd8.mp3",
+  "words": [
+   0,
+   560,
+   960,
+   1440,
+   1680,
+   1840,
+   2000,
+   2360,
+   2480,
+   2920,
+   3040,
+   3320,
+   3520
+  ],
+  "ms": 4160
+ },
+ "narrator|He sailed across a wide river in a little wooden boat": {
+  "file": "1c7860dcd0b3e9fa.mp3",
+  "words": [
+   0,
+   280,
+   640,
+   1040,
+   1280,
+   1520,
+   2000,
+   2160,
+   2400,
+   2640,
+   2960
+  ],
+  "ms": 3680
+ },
+ "timmy|A bridge! That's a wonderful idea. One step, two steps, three steps!": {
+  "file": "2274b67d9d69c0af.mp3",
+  "words": [
+   0,
+   240,
+   1200,
+   1480,
+   1680,
+   2240,
+   3280,
+   3520,
+   4320,
+   4560,
+   5440,
+   5680
+  ],
+  "ms": 6480
+ },
+ "narrator|Step by step, Timmy crossed the little wooden bridge and reached the other side.": {
+  "file": "4530e492557e0cf4.mp3",
+  "words": [
+   0,
+   400,
+   640,
+   1360,
+   1680,
+   2080,
+   2160,
+   2480,
+   2720,
+   3400,
+   3560,
+   3880,
+   4000,
+   4240
+  ],
+  "ms": 4960
+ },
+ "narrator|He crossed a wide river over a little wooden bridge": {
+  "file": "8c9a9ff9bbc5d26d.mp3",
+  "words": [
+   0,
+   280,
+   560,
+   720,
+   1120,
+   1600,
+   1840,
+   2080,
+   2320,
+   2640
+  ],
+  "ms": 3360
+ },
+ "timmy|Hello, Mister Turtle! Would you help us cross the river?": {
+  "file": "f975c0945703c83e.mp3",
+  "words": [
+   0,
+   440,
+   720,
+   1520,
+   1760,
+   1920,
+   2080,
+   2240,
+   2520,
+   2640
+  ],
+  "ms": 3360
+ },
+ "turtle|Of course, little bear. Hop onto my shell!": {
+  "file": "a9c6bb8bd9f64f5b.mp3",
+  "words": [
+   0,
+   320,
+   720,
+   1040,
+   1760,
+   2000,
+   2320,
+   2480
+  ],
+  "ms": 3120
+ },
+ "timmy|Thank you! This is the best river taxi ever!": {
+  "file": "e785e744886fbdd1.mp3",
+  "words": [
+   0,
+   480,
+   1120,
+   1360,
+   1560,
+   1760,
+   2160,
+   2480,
+   3120
+  ],
+  "ms": 3920
+ },
+ "narrator|The friendly turtle carried Timmy safely across the river.": {
+  "file": "64c4cf122da24b80.mp3",
+  "words": [
+   0,
+   240,
+   640,
+   1200,
+   1600,
+   2040,
+   2560,
+   2880,
+   2960
+  ],
+  "ms": 3600
+ },
+ "narrator|He crossed a wide river on the back of a friendly turtle": {
+  "file": "8447ba21e1e373ba.mp3",
+  "words": [
+   0,
+   240,
+   640,
+   880,
+   1120,
+   1600,
+   1720,
+   1840,
+   2080,
+   2240,
+   2520,
+   2800
+  ],
+  "ms": 3600
+ },
+ "timmy|Magical stepping stones! Hop, hop, hop! Here we go!": {
+  "file": "2fdf511c1296ce56.mp3",
+  "words": [
+   0,
+   720,
+   1200,
+   2080,
+   2520,
+   2720,
+   3280,
+   3520,
+   3800
+  ],
+  "ms": 4320
+ },
+ "narrator|He hopped across a wide river on magical stepping stones": {
+  "file": "28c1adb6f9467c43.mp3",
+  "words": [
+   0,
+   240,
+   560,
+   840,
+   1040,
+   1440,
+   1840,
+   2160,
+   2720,
+   3120
+  ],
+  "ms": 4000
+ },
+ "narrator|With a hop, a skip and one final jump, Timmy landed safely on the other side.": {
+  "file": "5e3cddb8b24e3e32.mp3",
+  "words": [
+   0,
+   200,
+   320,
+   840,
+   960,
+   1440,
+   1760,
+   2160,
+   2560,
+   3280,
+   3600,
+   4080,
+   4520,
+   4640,
+   4720,
+   4960
+  ],
+  "ms": 5680
+ },
+ "timmy|Hello? Is anybody there?": {
+  "file": "56d2c83ddea11b78.mp3",
+  "words": [
+   0,
+   960,
+   1280,
+   1840
+  ],
+  "ms": 2400
+ },
+ "timmy|I can't see a thing!": {
+  "file": "c9fb1b431cb3b301.mp3",
+  "words": [
+   0,
+   240,
+   560,
+   760,
+   1120
+  ],
+  "ms": 1760
+ },
+ "narrator|Timmy finally reached the mysterious cave. But inside, everything was dark.": {
+  "file": "fa0e538dd230e58d.mp3",
+  "words": [
+   0,
+   560,
+   1040,
+   1440,
+   1520,
+   2240,
+   3200,
+   3360,
+   4320,
+   4920,
+   5280
+  ],
+  "ms": 5840
+ },
+ "timmy|What could help us light up the cave?": {
+  "file": "4ca30c5b4e6b974a.mp3",
+  "words": [
+   0,
+   320,
+   480,
+   720,
+   1040,
+   1240,
+   1360,
+   1520
+  ],
+  "ms": 2320
+ },
+ "timmy|A flashlight! Click! Now we can see where we're going!": {
+  "file": "b3386738c73e5d6a.mp3",
+  "words": [
+   0,
+   240,
+   1200,
+   2000,
+   2320,
+   2480,
+   2640,
+   2800,
+   2920,
+   3120
+  ],
+  "ms": 3840
+ },
+ "narrator|The little flashlight guided Timmy deeper into the cave.": {
+  "file": "e87c6546a122332b.mp3",
+  "words": [
+   0,
+   280,
+   480,
+   1200,
+   1680,
+   2120,
+   2560,
+   2800,
+   2960
+  ],
+  "ms": 3680
+ },
+ "narrator|and used a flashlight to light up the darkness.": {
+  "file": "139ac6891b9fb183.mp3",
+  "words": [
+   0,
+   240,
+   520,
+   640,
+   1360,
+   1520,
+   1760,
+   1920,
+   2160
+  ],
+  "ms": 2960
+ },
+ "timmy|Hello, little fireflies! Could you show us the way?": {
+  "file": "1466d46660703c69.mp3",
+  "words": [
+   0,
+   560,
+   800,
+   1920,
+   2160,
+   2320,
+   2560,
+   2680,
+   2800
+  ],
+  "ms": 3360
+ },
+ "narrator|and followed glowing fireflies through the darkness.": {
+  "file": "91678463123d991c.mp3",
+  "words": [
+   0,
+   240,
+   720,
+   1200,
+   2000,
+   2240,
+   2320
+  ],
+  "ms": 3280
+ },
+ "narrator|The magical fireflies danced through the darkness, lighting up the path ahead.": {
+  "file": "858625d6b17e1947.mp3",
+  "words": [
+   0,
+   240,
+   800,
+   1600,
+   2080,
+   2320,
+   2400,
+   3440,
+   3840,
+   4040,
+   4160,
+   4560
+  ],
+  "ms": 5280
+ },
+ "timmy|A star! Will you shine a little light for us?": {
+  "file": "9ddabeffbf75c82e.mp3",
+  "words": [
+   0,
+   240,
+   1280,
+   1520,
+   1760,
+   2027,
+   2080,
+   2320,
+   2640,
+   2800
+  ],
+  "ms": 3360
+ },
+ "star|Of course, Timmy! That's what stars do best!": {
+  "file": "5373b8a94f2f8427.mp3",
+  "words": [
+   0,
+   320,
+   800,
+   1640,
+   1920,
+   2080,
+   2600,
+   3000
+  ],
+  "ms": 3520
+ },
+ "narrator|and used a little star to light up the darkness.": {
+  "file": "3abe50ef9f3fc178.mp3",
+  "words": [
+   0,
+   320,
+   600,
+   720,
+   1040,
+   1600,
+   1840,
+   2080,
+   2280,
+   2400
+  ],
+  "ms": 3360
+ },
+ "narrator|The little star floated above Timmy, guiding him through the cave.": {
+  "file": "9abbcc7ea202365f.mp3",
+  "words": [
+   0,
+   280,
+   480,
+   1040,
+   1600,
+   1840,
+   2640,
+   3160,
+   3400,
+   3560,
+   3680
+  ],
+  "ms": 4480
+ },
+ "timmy|A magic wand! Let's try a spell. Abracadabra, let there be light!": {
+  "file": "b90086bdf2b027d2.mp3",
+  "words": [
+   0,
+   320,
+   800,
+   1680,
+   2040,
+   2200,
+   2320,
+   3280,
+   4560,
+   4920,
+   5120,
+   5280
+  ],
+  "ms": 6000
+ },
+ "narrator|and lit up the darkness with a magic wand.": {
+  "file": "e057ee3849f4b793.mp3",
+  "words": [
+   0,
+   320,
+   560,
+   720,
+   960,
+   1440,
+   1600,
+   1960,
+   2240
+  ],
+  "ms": 2960
+ },
+ "narrator|With a little magic, the dark cave became bright enough to explore.": {
+  "file": "5dd8e63784a21655.mp3",
+  "words": [
+   0,
+   200,
+   320,
+   640,
+   1440,
+   1760,
+   1960,
+   2400,
+   2960,
+   3200,
+   3480,
+   3600
+  ],
+  "ms": 4480
+ },
+ "timmy|We found it! That's our rainbow!": {
+  "file": "65556c3f77b4bb3a.mp3",
+  "words": [
+   0,
+   320,
+   640,
+   1200,
+   1520,
+   1840
+  ],
+  "ms": 2640
+ },
+ "narrator|And there, deep inside the cave, sat a little dragon. He was holding the missing rainbow close to his chest.": {
+  "file": "5755c3688a54b734.mp3",
+  "words": [
+   0,
+   320,
+   1040,
+   1520,
+   1800,
+   1920,
+   2640,
+   2960,
+   3120,
+   3440,
+   4480,
+   4640,
+   4800,
+   5200,
+   5440,
+   5680,
+   6240,
+   6560,
+   6640,
+   6880
+  ],
+  "ms": 7600
+ },
+ "timmy|Hello, little dragon. Why did you take the rainbow?": {
+  "file": "11181aaca5e48712.mp3",
+  "words": [
+   0,
+   600,
+   800,
+   1760,
+   2000,
+   2160,
+   2320,
+   2480,
+   2720
+  ],
+  "ms": 3360
+ },
+ "timmy|What should we do?": {
+  "file": "033f05540e1872ae.mp3",
+  "words": [
+   0,
+   320,
+   480,
+   840
+  ],
+  "ms": 1360
+ },
+ "timmy|Oh... I understand. But everyone outside misses their colors too.": {
+  "file": "a7df8acba1fd32cc.mp3",
+  "words": [
+   0,
+   960,
+   1120,
+   2320,
+   2720,
+   3320,
+   3680,
+   4000,
+   4360,
+   4720
+  ],
+  "ms": 5200
+ },
+ "dragon|I was feeling lonely. Everything in my cave was so dark and boring. I just wanted something beautiful to make me smile.": {
+  "file": "9b845e8af7a8c442.mp3",
+  "words": [
+   0,
+   280,
+   480,
+   880,
+   2080,
+   2520,
+   2640,
+   2880,
+   3280,
+   3440,
+   3760,
+   4240,
+   4480,
+   5600,
+   5760,
+   6000,
+   6400,
+   6640,
+   7280,
+   7520,
+   7680,
+   7920
+  ],
+  "ms": 8720
+ },
+ "timmy|Maybe we can make our new friend happy without keeping the rainbow here.": {
+  "file": "c682343221a058a4.mp3",
+  "words": [
+   0,
+   400,
+   560,
+   720,
+   880,
+   1120,
+   1280,
+   1600,
+   2320,
+   2720,
+   2920,
+   3080,
+   3440
+  ],
+  "ms": 4000
+ },
+ "timmy|Let's make you a beautiful picture! You can keep it forever.": {
+  "file": "4a230aceea71df38.mp3",
+  "words": [
+   0,
+   440,
+   640,
+   800,
+   1040,
+   1600,
+   2560,
+   2720,
+   2880,
+   3080,
+   3200
+  ],
+  "ms": 4000
+ },
+ "dragon|Wow! You made this just for me? I love it!": {
+  "file": "14983a1bc6f513bc.mp3",
+  "words": [
+   0,
+   1040,
+   1200,
+   1480,
+   1680,
+   2000,
+   2240,
+   3000,
+   3280,
+   3600
+  ],
+  "ms": 4160
+ },
+ "narrator|Timmy painted a beautiful picture, and the little dragon finally smiled.": {
+  "file": "571c527185fa56f8.mp3",
+  "words": [
+   0,
+   440,
+   880,
+   1120,
+   1760,
+   2720,
+   2840,
+   2960,
+   3200,
+   3840,
+   4400
+  ],
+  "ms": 5200
+ },
+ "narrator|Inside the cave, he met a lonely dragon and painted him a beautiful picture.": {
+  "file": "e8263b877bd0b057.mp3",
+  "words": [
+   0,
+   520,
+   640,
+   1360,
+   1560,
+   1760,
+   1920,
+   2400,
+   3120,
+   3360,
+   3760,
+   4040,
+   4240,
+   4880
+  ],
+  "ms": 5600
+ },
+ "dragon|Hehehe! I haven't danced in such a long time!": {
+  "file": "08b12789c23668bb.mp3",
+  "words": [
+   0,
+   1120,
+   1360,
+   1640,
+   2120,
+   2320,
+   2600,
+   2800,
+   3120
+  ],
+  "ms": 4000
+ },
+ "timmy|Let's sing together! La, la, la! Even dragons can dance!": {
+  "file": "469cf64c441e768c.mp3",
+  "words": [
+   0,
+   440,
+   640,
+   1520,
+   1760,
+   2240,
+   2800,
+   3200,
+   3760,
+   4000
+  ],
+  "ms": 4800
+ },
+ "narrator|Together, they sang and danced until the little dragon forgot all about being lonely.": {
+  "file": "7b0966f38d73d08d.mp3",
+  "words": [
+   0,
+   840,
+   1040,
+   1440,
+   1680,
+   2240,
+   2520,
+   2640,
+   2880,
+   3360,
+   3840,
+   4080,
+   4480,
+   4800
+  ],
+  "ms": 5520
+ },
+ "narrator|Inside the cave, he met a lonely dragon and sang him a happy song.": {
+  "file": "f86f8b7b23ab8060.mp3",
+  "words": [
+   0,
+   520,
+   640,
+   1280,
+   1440,
+   1640,
+   1760,
+   2240,
+   2960,
+   3200,
+   3560,
+   3760,
+   3920,
+   4320
+  ],
+  "ms": 4960
+ },
+ "timmy|Look! These flowers can brighten up your little home.": {
+  "file": "31150b486d37218f.mp3",
+  "words": [
+   0,
+   800,
+   1040,
+   1520,
+   1760,
+   2080,
+   2240,
+   2400,
+   2640
+  ],
+  "ms": 3360
+ },
+ "dragon|They're beautiful! Now my cave doesn't feel so gloomy anymore!": {
+  "file": "19f7c6a47f12c143.mp3",
+  "words": [
+   0,
+   880,
+   1920,
+   2240,
+   2400,
+   2720,
+   3040,
+   3200,
+   3480,
+   4040
+  ],
+  "ms": 4800
+ },
+ "narrator|The beautiful flowers brought a little color and happiness into the dragon's home.": {
+  "file": "ad2dcba1699e9908.mp3",
+  "words": [
+   0,
+   240,
+   800,
+   1440,
+   1680,
+   1760,
+   2080,
+   2560,
+   2720,
+   3360,
+   3640,
+   3880,
+   4240
+  ],
+  "ms": 4880
+ },
+ "narrator|Inside the cave, he met a lonely dragon and gave him magical flowers.": {
+  "file": "3f447209525158dd.mp3",
+  "words": [
+   0,
+   520,
+   640,
+   1360,
+   1600,
+   1760,
+   1920,
+   2320,
+   3040,
+   3280,
+   3520,
+   3760,
+   4240
+  ],
+  "ms": 5120
+ },
+ "dragon|Really? You want to be my friend?": {
+  "file": "1cc9c284de09356b.mp3",
+  "words": [
+   0,
+   960,
+   1200,
+   1360,
+   1440,
+   1600,
+   1840
+  ],
+  "ms": 2560
+ },
+ "timmy|You don't need to stay here all alone. Would you like to come and play with us?": {
+  "file": "aa6a4014ae3fb267.mp3",
+  "words": [
+   0,
+   200,
+   400,
+   560,
+   640,
+   960,
+   1200,
+   1600,
+   2400,
+   2600,
+   2720,
+   2880,
+   3040,
+   3160,
+   3280,
+   3520,
+   3760
+  ],
+  "ms": 4240
+ },
+ "timmy|Of course! Adventures are always better with friends!": {
+  "file": "54e5ddcd58d6ad4d.mp3",
+  "words": [
+   0,
+   320,
+   1120,
+   1800,
+   2000,
+   2480,
+   2720,
+   3160
+  ],
+  "ms": 3760
+ },
+ "narrator|And just like that, the little dragon had found a new friend.": {
+  "file": "9d84f34dddfd4bdb.mp3",
+  "words": [
+   0,
+   320,
+   640,
+   880,
+   1520,
+   1720,
+   1920,
+   2440,
+   2720,
+   2960,
+   3200,
+   3440
+  ],
+  "ms": 4160
+ },
+ "narrator|Inside the cave, he met a lonely dragon and invited him to play.": {
+  "file": "b69cf1ab538e70b2.mp3",
+  "words": [
+   0,
+   560,
+   640,
+   1280,
+   1440,
+   1640,
+   1760,
+   2240,
+   2960,
+   3240,
+   3680,
+   3840,
+   4000
+  ],
+  "ms": 4640
+ },
+ "timmy|Really? Hooray! We did it!": {
+  "file": "72409d1b7222068c.mp3",
+  "words": [
+   0,
+   880,
+   1760,
+   2000,
+   2240
+  ],
+  "ms": 2800
+ },
+ "dragon|Thank you for making me happy, Timmy. I think it's time for the rainbow to go home.": {
+  "file": "24556853270fc776.mp3",
+  "words": [
+   0,
+   400,
+   560,
+   720,
+   1120,
+   1280,
+   1760,
+   2800,
+   2960,
+   3160,
+   3520,
+   3760,
+   3880,
+   4000,
+   4480,
+   4640,
+   4880
+  ],
+  "ms": 5520
+ },
+ "narrator|The rainbow floated back into the sky, and something wonderful happened.": {
+  "file": "526d32dd19bd2046.mp3",
+  "words": [
+   0,
+   240,
+   800,
+   1280,
+   1600,
+   1800,
+   1920,
+   2800,
+   3040,
+   3680,
+   4240
+  ],
+  "ms": 4960
+ },
+ "narrator|The trees became green, the sky became blue, and every little flower got its colors back.": {
+  "file": "5b6a8bae6a1eec42.mp3",
+  "words": [
+   0,
+   240,
+   640,
+   1040,
+   1880,
+   2000,
+   2480,
+   2880,
+   3640,
+   3840,
+   4240,
+   4560,
+   4960,
+   5240,
+   5520,
+   5760
+  ],
+  "ms": 6320
+ },
+ "timmy|Thank you for imagining with me!": {
+  "file": "3cd07f29ba76477b.mp3",
+  "words": [
+   0,
+   400,
+   640,
+   800,
+   1440,
+   1600
+  ],
+  "ms": 2080
+ },
+ "timmy|We didn't just find the rainbow. We made someone's world a little brighter!": {
+  "file": "d7fe100b6004014f.mp3",
+  "words": [
+   0,
+   240,
+   480,
+   800,
+   1080,
+   1200,
+   2080,
+   2360,
+   2560,
+   3040,
+   3440,
+   3680,
+   4000
+  ],
+  "ms": 4720
+ },
+ "narrator|Timmy's favorite scarf was red again, and his boots were bright blue. But the most wonderful thing of all was that Timmy had made a new friend.": {
+  "file": "75588298e01fc086.mp3",
+  "words": [
+   0,
+   560,
+   1040,
+   1520,
+   1800,
+   2120,
+   2640,
+   2800,
+   2960,
+   3360,
+   3680,
+   3920,
+   4800,
+   4960,
+   5040,
+   5440,
+   5920,
+   6160,
+   6320,
+   6800,
+   7040,
+   7200,
+   7600,
+   7760,
+   7920,
+   8080,
+   8320
+  ],
+  "ms": 9040
+ },
+ "narrator|Together, they returned the rainbow to the sky and brought all the colors back to the village. And that was the wonderful adventure you imagined together.": {
+  "file": "853dd6e67ec4ec8e.mp3",
+  "words": [
+   0,
+   800,
+   1120,
+   1400,
+   1520,
+   1960,
+   2080,
+   2240,
+   2880,
+   3147,
+   3440,
+   3680,
+   3840,
+   4360,
+   4560,
+   4680,
+   4800,
+   5760,
+   6160,
+   6400,
+   6640,
+   6800,
+   7280,
+   7920,
+   8160,
+   8640
+  ],
+  "ms": 9360
  }
 }
