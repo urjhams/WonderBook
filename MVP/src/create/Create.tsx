@@ -5,7 +5,7 @@ import { Thinking } from './Thinking';
 import { fetchArt } from './art';
 import { DEMO } from './demo';
 import { DrawPad } from './DrawPad';
-import { BackButton } from '../Corner';
+import { BackButton, HomeButton } from '../Corner';
 import { estimateMs, words } from '../narrate';
 
 type Slot = 'hero' | 'setting' | 'left' | 'right' | 'sky' | 'ground';
@@ -19,11 +19,12 @@ type Mode = 'text' | 'voice';
 type RecBeat = { input: string; text: string; draws: Record<string, unknown>[]; choices: Record<string, unknown>[] | null; end: boolean; audio?: string };
 type Rehearsal = { seed: string; beats: RecBeat[] };
 
-export function Create({ onExit }: { onExit: () => void }) {
-  return <ConversationProvider><Studio onExit={onExit} /></ConversationProvider>;
+/** onSetting: another world (Timmy's) takes over once the hero is drawn or the setting is chosen. */
+export function Create({ onExit, onSetting }: { onExit: () => void; onSetting?: () => void }) {
+  return <ConversationProvider><Studio onExit={onExit} onSetting={onSetting} /></ConversationProvider>;
 }
 
-function Studio({ onExit }: { onExit: () => void }) {
+function Studio({ onExit, onSetting }: { onExit: () => void; onSetting?: () => void }) {
   const [pages, setPages] = useState<Page[]>([]);
   const [cards, setCards] = useState<Card[] | null>(null);
   const [ended, setEnded] = useState(false);
@@ -184,13 +185,14 @@ function Studio({ onExit }: { onExit: () => void }) {
 
   if (book) return <CreateBook pages={pages} again={onExit} />;
 
-  if (!pages.length && step === 'draw') return <DrawPad onBack={() => setStep('choose')} onDone={svg => { setHeroSvg(svg); setStep('describe'); }} />;
+  if (!pages.length && step === 'draw') return <DrawPad onHome={onExit} onBack={() => setStep('choose')} onDone={svg => { if (onSetting) return onSetting(); setHeroSvg(svg); setStep('describe'); }} />;
 
   const busy = conv.status !== 'disconnected';
 
   if (!pages.length && step === 'describe') return (
     <main className="describe-scene">
       <BackButton onClick={() => { if (conv.status === 'connected') conv.endSession(); setStep('choose'); }} />
+      <HomeButton onClick={() => { if (conv.status === 'connected') conv.endSession(); onExit(); }} />
       <div className="setting-page">
         <Drawing id="wunderbuch-setting" duration={2600} className="layer setting" />
         {heroSvg && <Drawing id="my-hero" source={heroSvg} duration={1400} delay={1800} className="layer hero" />}
@@ -218,14 +220,14 @@ function Studio({ onExit }: { onExit: () => void }) {
 
   if (!pages.length) return (
     <main className="cover create-seed choose">
-      <BackButton onClick={onExit} />
+      <HomeButton onClick={onExit} />
       <h1>Make up your own</h1>
       <div className="modes">
         <button className="mode start-choice" onClick={() => setStep('draw')}>
           <div className="choice-icon draw"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="#2b2724" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"><path d="M22 92 Q40 40 60 62 Q78 84 98 30" stroke="#d9847a" strokeWidth="7" /><path d="M76 20 L100 44 L52 92 L30 98 L36 76 Z" fill="#f2d27a" /><path d="M70 26 L94 50" /><path d="M36 76 L52 92" /></svg></div>
           <strong>Draw your character</strong><small>Make your own hero</small>
         </button>
-        <button className="mode start-choice" onClick={() => { setHeroSvg(null); setStep('describe'); }}>
+        <button className="mode start-choice" onClick={() => { if (onSetting) return onSetting(); setHeroSvg(null); setStep('describe'); }}>
           <div className="choice-icon scene"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="#2b2724" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="88" cy="30" r="13" fill="#f2d27a" /><path d="M88 9 V5 M107 30 H111 M102 16 L105 13 M74 16 L71 13" />
             <path d="M18 34 Q20 26 29 27 Q33 19 42 23 Q50 22 50 30 Q56 33 51 38 H22 Q15 38 18 34 Z" fill="#fffaf0" />
@@ -245,7 +247,7 @@ function Studio({ onExit }: { onExit: () => void }) {
   return (
     <main className="reader create">
       <nav className="corner">{replaying && <span className="beat">offline replay ·</span>}<span className="beat">page {page.beat} of {LAST}</span> </nav>
-      <BackButton label="Leave" onClick={() => { if (conv.status === 'connected') conv.endSession(); onExit(); }} />
+      <HomeButton onClick={() => { if (conv.status === 'connected') conv.endSession(); onExit(); }} />
       <div className="stage turn" key={page.beat}>
         {page.layers.map(l => l.svg
           ? <Drawing key={l.key} id={l.key} source={l.svg} duration={l.duration && Math.max(l.duration, estimateMs(page.text || 'a b c d e f g h'))} instant={!l.duration} className={'layer ' + l.slot} />

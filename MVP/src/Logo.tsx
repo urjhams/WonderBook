@@ -7,7 +7,7 @@ const TILT = [-4, 2, -2, 3, -3, 2, -2, 4, -3, 2];
 const LIFT = [0, -8, 4, -6, 2, -10, 3, -4, 6, -2];
 
 /** The WUNDERBUCH word mark: each letter is written in pencil, then its watercolour wash fades in. */
-export function Logo({ animate, delay = 0, onDone }: { animate: boolean; delay?: number; onDone?: () => void }) {
+export function Logo({ animate, delay = 0, onDone, colors = WASH }: { animate: boolean; delay?: number; onDone?: () => void; colors?: string[] }) {
   const svg = useRef<SVGSVGElement>(null);
   const [xs, setXs] = useState<number[] | null>(null);
   const [w, setW] = useState(1000);
@@ -52,8 +52,8 @@ export function Logo({ animate, delay = 0, onDone }: { animate: boolean; delay?:
       {xs && [...WORD].map((c, i) => (
         <g key={i} className="letter" style={{ transformOrigin: `${xs[i]}px 120px`, transformBox: 'view-box' }}>
           <g transform={`translate(${xs[i]} ${140 + LIFT[i]}) rotate(${TILT[i]})`}>
-            <text className="l-font l-wash" textAnchor="middle" fill={WASH[i]} filter="url(#wc)" transform="translate(3 4)">{c}</text>
-            <text className="l-font l-ink" textAnchor="middle" fill={WASH[i]}>{c}</text>
+            <text className="l-font l-wash" textAnchor="middle" fill={colors[i % colors.length]} filter="url(#wc)" transform="translate(3 4)">{c}</text>
+            <text className="l-font l-ink" textAnchor="middle" fill={colors[i % colors.length]}>{c}</text>
           </g>
         </g>
       ))}

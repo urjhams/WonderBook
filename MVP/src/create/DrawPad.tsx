@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { toD, type Pt } from '../vectorise';
-import { BackButton } from '../Corner';
+import { BackButton, HomeButton } from '../Corner';
 
 // crayons from the book palette, plus pencil
 const CRAYONS = [
@@ -10,7 +10,7 @@ const CRAYONS = [
 type Stroke = { pts: Pt[]; c: string; w: number };
 
 /** The child draws their own character with a finger. Kept in memory only, never uploaded or stored. */
-export function DrawPad({ onDone, onBack }: { onDone: (svg: string) => void; onBack: () => void }) {
+export function DrawPad({ onDone, onBack, onHome }: { onDone: (svg: string) => void; onBack: () => void; onHome?: () => void }) {
   const [strokes, setStrokes] = useState<Stroke[]>([]);
   const [crayon, setCrayon] = useState(CRAYONS[0].c);
   const [thick, setThick] = useState(false);
@@ -45,6 +45,7 @@ export function DrawPad({ onDone, onBack }: { onDone: (svg: string) => void; onB
   return (
     <main className="cover drawpad">
       <BackButton onClick={onBack} />
+      {onHome && <HomeButton onClick={onHome} />}
       <h1>Draw your character</h1>
       <div className="pad-wrap">
         <div className="pad-box">

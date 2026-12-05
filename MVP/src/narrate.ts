@@ -1,4 +1,5 @@
-export type Speaker = 'narrator' | 'dimi';
+export type Speaker = 'narrator' | 'dimi' | 'timmy' | 'dragon' | 'bird' | 'turtle' | 'star';
+const PITCH: Record<Speaker, number> = { narrator: 1, dimi: 1.45, timmy: 1.35, dragon: 0.75, bird: 1.9, turtle: 0.6, star: 1.7 };
 export type Line = { text: string; speaker: Speaker };
 
 export const words = (t: string) => t.split(/\s+/).filter(Boolean);
@@ -49,8 +50,8 @@ export async function narrate(line: Line, onWord: (i: number) => void, signal: A
       const starts: number[] = []; line.text.replace(/\S+/g, (m, off: number) => (starts.push(off), m));
       const u = new SpeechSynthesisUtterance(line.text);
       u.voice = pickVoice() ?? null;
-      u.pitch = line.speaker === 'dimi' ? 1.45 : 1;
-      u.rate = Math.min(10, (line.speaker === 'dimi' ? 1.05 : 0.92) * SPEED);
+      u.pitch = PITCH[line.speaker] ?? 1;
+      u.rate = Math.min(10, (line.speaker === 'narrator' ? 0.92 : line.speaker === 'turtle' ? 0.85 : 1.05) * SPEED);
       u.onboundary = e => { if (e.name !== 'word') return; gotBoundary = true; let i = 0; while (i + 1 < starts.length && starts[i + 1] <= e.charIndex) i++; word(i); };
       u.onend = () => { word(ts.length); window.setTimeout(finish, 250); };
       // voice failed or was switched off mid-line: carry on silently on the estimated timing
