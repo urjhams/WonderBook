@@ -1,0 +1,578 @@
+[
+ {
+  "id": "dinosaur",
+  "url": "/sketch/dinosaur.svg",
+  "kind": "hero",
+  "words": "dinosaur dino dinosaurs t-rex trex small round shy dinosaur with little back spikes and a long tail"
+ },
+ {
+  "id": "bunny",
+  "url": "/sketch/bunny.svg",
+  "kind": "hero",
+  "words": "bunny rabbit hare bunnies little rabbit with long ears"
+ },
+ {
+  "id": "bear",
+  "url": "/sketch/bear.svg",
+  "kind": "hero",
+  "words": "bear cub teddybear chubby teddy-like bear cub"
+ },
+ {
+  "id": "cat",
+  "url": "/sketch/cat.svg",
+  "kind": "hero",
+  "words": "cat kitten kitty little cat with curly tail"
+ },
+ {
+  "id": "puppy",
+  "url": "/sketch/puppy.svg",
+  "kind": "hero",
+  "words": "puppy dog doggy pup floppy-eared puppy"
+ },
+ {
+  "id": "dragon",
+  "url": "/sketch/dragon.svg",
+  "kind": "hero",
+  "words": "dragon dragons small friendly dragon with tiny wings"
+ },
+ {
+  "id": "robot",
+  "url": "/sketch/robot.svg",
+  "kind": "hero",
+  "words": "robot robots bot android boxy friendly robot with antenna"
+ },
+ {
+  "id": "girl",
+  "url": "/sketch/girl.svg",
+  "kind": "hero",
+  "words": "girl child princess little girl with two pigtails and a dress"
+ },
+ {
+  "id": "boy",
+  "url": "/sketch/boy.svg",
+  "kind": "hero",
+  "words": "boy child kid little boy with messy hair and shorts"
+ },
+ {
+  "id": "fox",
+  "url": "/sketch/fox.svg",
+  "kind": "hero",
+  "words": "fox foxes small fox with bushy tail"
+ },
+ {
+  "id": "mouse",
+  "url": "/sketch/mouse.svg",
+  "kind": "hero",
+  "words": "mouse mice tiny mouse with round ears"
+ },
+ {
+  "id": "elephant",
+  "url": "/sketch/elephant.svg",
+  "kind": "hero",
+  "words": "elephant elephants baby elephant"
+ },
+ {
+  "id": "penguin",
+  "url": "/sketch/penguin.svg",
+  "kind": "hero",
+  "words": "penguin penguins little penguin"
+ },
+ {
+  "id": "unicorn",
+  "url": "/sketch/unicorn.svg",
+  "kind": "hero",
+  "words": "unicorn pony horse small unicorn with spiral horn"
+ },
+ {
+  "id": "monster",
+  "url": "/sketch/monster.svg",
+  "kind": "hero",
+  "words": "monster creature friendly fuzzy round monster with one tooth"
+ },
+ {
+  "id": "turtle",
+  "url": "/sketch/turtle.svg",
+  "kind": "hero",
+  "words": "turtle tortoise little turtle with patterned shell"
+ },
+ {
+  "id": "forest",
+  "url": "/sketch/forest.svg",
+  "kind": "setting",
+  "words": "forest woods trees woodland trees and bushes"
+ },
+ {
+  "id": "cave",
+  "url": "/sketch/cave.svg",
+  "kind": "setting",
+  "words": "cave cavern den rocky cave entrance with dark inside"
+ },
+ {
+  "id": "meadow",
+  "url": "/sketch/meadow.svg",
+  "kind": "setting",
+  "words": "meadow field grass hill hills valley grassy field with flowers and hills"
+ },
+ {
+  "id": "beach",
+  "url": "/sketch/beach.svg",
+  "kind": "setting",
+  "words": "beach sea seaside shore ocean sand sand, waves, sun"
+ },
+ {
+  "id": "snowy-hills",
+  "url": "/sketch/snowy-hills.svg",
+  "kind": "setting",
+  "words": "snowy hills snow winter ice snow hills and pine trees"
+ },
+ {
+  "id": "castle",
+  "url": "/sketch/castle.svg",
+  "kind": "setting",
+  "words": "castle palace kingdom castle on a hill"
+ },
+ {
+  "id": "under-sea",
+  "url": "/sketch/under-sea.svg",
+  "kind": "setting",
+  "words": "under sea underwater ocean sea reef seabed with seaweed and bubbles"
+ },
+ {
+  "id": "garden",
+  "url": "/sketch/garden.svg",
+  "kind": "setting",
+  "words": "garden yard flowers backyard garden with fence and flower beds"
+ },
+ {
+  "id": "city-street",
+  "url": "/sketch/city-street.svg",
+  "kind": "setting",
+  "words": "city street town city village street small houses along a street"
+ },
+ {
+  "id": "night-field",
+  "url": "/sketch/night-field.svg",
+  "kind": "setting",
+  "words": "night field night dark sky stars evening dusk twilight dark grassy field under a starry night sky"
+ },
+ {
+  "id": "farm",
+  "url": "/sketch/farm.svg",
+  "kind": "setting",
+  "words": "farm barn barn, fence and field"
+ },
+ {
+  "id": "jungle",
+  "url": "/sketch/jungle.svg",
+  "kind": "setting",
+  "words": "jungle rainforest big leaves and vines"
+ },
+ {
+  "id": "park",
+  "url": "/sketch/park.svg",
+  "kind": "setting",
+  "words": "park playground bench park with a bench and a tree"
+ },
+ {
+  "id": "bedroom-night",
+  "url": "/sketch/bedroom-night.svg",
+  "kind": "setting",
+  "words": "bedroom night bedroom bed room home night cosy kid bedroom at night with bed and window"
+ },
+ {
+  "id": "lamp",
+  "url": "/sketch/lamp.svg",
+  "kind": "object",
+  "words": "lamp light nightlight night-light bedside small bedside lamp glowing"
+ },
+ {
+  "id": "firefly",
+  "url": "/sketch/firefly.svg",
+  "kind": "object",
+  "words": "firefly fireflies bug glowworm friendly glowing firefly"
+ },
+ {
+  "id": "lantern",
+  "url": "/sketch/lantern.svg",
+  "kind": "object",
+  "words": "lantern lanterns light hand lantern glowing"
+ },
+ {
+  "id": "candle",
+  "url": "/sketch/candle.svg",
+  "kind": "object",
+  "words": "candle candles flame candle on a holder"
+ },
+ {
+  "id": "star",
+  "url": "/sketch/star.svg",
+  "kind": "object",
+  "words": "star stars starlight big friendly five-pointed star"
+ },
+ {
+  "id": "cloud",
+  "url": "/sketch/cloud.svg",
+  "kind": "object",
+  "words": "cloud clouds puffy cloud"
+ },
+ {
+  "id": "sun",
+  "url": "/sketch/sun.svg",
+  "kind": "object",
+  "words": "sun sunshine sunny smiling sun with rays"
+ },
+ {
+  "id": "rainbow",
+  "url": "/sketch/rainbow.svg",
+  "kind": "object",
+  "words": "rainbow rainbows rainbow arc with clouds at ends"
+ },
+ {
+  "id": "tree",
+  "url": "/sketch/tree.svg",
+  "kind": "object",
+  "words": "tree trees branch vine round leafy tree"
+ },
+ {
+  "id": "flower",
+  "url": "/sketch/flower.svg",
+  "kind": "object",
+  "words": "flower flowers sunflower blossom big flower"
+ },
+ {
+  "id": "house",
+  "url": "/sketch/house.svg",
+  "kind": "object",
+  "words": "house home cottage little house with chimney"
+ },
+ {
+  "id": "boat",
+  "url": "/sketch/boat.svg",
+  "kind": "object",
+  "words": "boat ship sailboat little sailboat on waves"
+ },
+ {
+  "id": "ball",
+  "url": "/sketch/ball.svg",
+  "kind": "object",
+  "words": "ball balls bouncy ball"
+ },
+ {
+  "id": "kite",
+  "url": "/sketch/kite.svg",
+  "kind": "object",
+  "words": "kite kites diamond kite with tail"
+ },
+ {
+  "id": "cake",
+  "url": "/sketch/cake.svg",
+  "kind": "object",
+  "words": "cake cupcake birthday cake with candles"
+ },
+ {
+  "id": "book",
+  "url": "/sketch/book.svg",
+  "kind": "object",
+  "words": "book books story open book"
+ },
+ {
+  "id": "blanket",
+  "url": "/sketch/blanket.svg",
+  "kind": "object",
+  "words": "blanket blankets quilt folded cosy blanket"
+ },
+ {
+  "id": "teddy",
+  "url": "/sketch/teddy.svg",
+  "kind": "object",
+  "words": "teddy toy plush teddy bear toy"
+ },
+ {
+  "id": "key",
+  "url": "/sketch/key.svg",
+  "kind": "object",
+  "words": "key keys old-fashioned key"
+ },
+ {
+  "id": "door",
+  "url": "/sketch/door.svg",
+  "kind": "object",
+  "words": "door doors round wooden door"
+ },
+ {
+  "id": "bridge",
+  "url": "/sketch/bridge.svg",
+  "kind": "object",
+  "words": "bridge bridges small wooden bridge"
+ },
+ {
+  "id": "rock",
+  "url": "/sketch/rock.svg",
+  "kind": "object",
+  "words": "rock stone boulder big round rock"
+ },
+ {
+  "id": "butterfly",
+  "url": "/sketch/butterfly.svg",
+  "kind": "object",
+  "words": "butterfly butterflies butterfly"
+ },
+ {
+  "id": "bird",
+  "url": "/sketch/bird.svg",
+  "kind": "object",
+  "words": "bird birds little bird"
+ },
+ {
+  "id": "fish",
+  "url": "/sketch/fish.svg",
+  "kind": "object",
+  "words": "fish fishes friendly fish"
+ },
+ {
+  "id": "apple",
+  "url": "/sketch/apple.svg",
+  "kind": "object",
+  "words": "apple fruit apple with leaf"
+ },
+ {
+  "id": "hat",
+  "url": "/sketch/hat.svg",
+  "kind": "object",
+  "words": "hat wizard wizard hat with stars"
+ },
+ {
+  "id": "umbrella",
+  "url": "/sketch/umbrella.svg",
+  "kind": "object",
+  "words": "umbrella rain open umbrella"
+ },
+ {
+  "id": "jar-lights",
+  "url": "/sketch/jar-lights.svg",
+  "kind": "object",
+  "words": "jar lights jar glowing glass jar full of glowing dots"
+ },
+ {
+  "id": "crown",
+  "url": "/sketch/crown.svg",
+  "kind": "object",
+  "words": "crown king queen little crown"
+ },
+ {
+  "id": "map",
+  "url": "/sketch/map.svg",
+  "kind": "object",
+  "words": "map treasure treasure map with dotted path and x"
+ },
+ {
+  "id": "shell",
+  "url": "/sketch/shell.svg",
+  "kind": "object",
+  "words": "shell seashell seashell"
+ },
+ {
+  "id": "mushroom",
+  "url": "/sketch/mushroom.svg",
+  "kind": "object",
+  "words": "mushroom mushrooms toadstool spotted mushroom"
+ },
+ {
+  "id": "drum",
+  "url": "/sketch/drum.svg",
+  "kind": "object",
+  "words": "drum drums toy drum with sticks"
+ },
+ {
+  "id": "cookie",
+  "url": "/sketch/cookie.svg",
+  "kind": "object",
+  "words": "cookie cookies biscuit snack round cookie"
+ },
+ {
+  "id": "cup",
+  "url": "/sketch/cup.svg",
+  "kind": "object",
+  "words": "cup milk mug drink juice tea mug of warm milk with steam"
+ },
+ {
+  "id": "pillow",
+  "url": "/sketch/pillow.svg",
+  "kind": "object",
+  "words": "pillow cushion cushions fluffy pillow"
+ },
+ {
+  "id": "campfire",
+  "url": "/sketch/campfire.svg",
+  "kind": "object",
+  "words": "campfire fire small cosy campfire with logs"
+ },
+ {
+  "id": "bubbles",
+  "url": "/sketch/bubbles.svg",
+  "kind": "object",
+  "words": "bubbles bubble soap soap bubbles"
+ },
+ {
+  "id": "hug",
+  "url": "/sketch/hug.svg",
+  "kind": "object",
+  "words": "hug love heart two simple hands making a heart shape"
+ },
+ {
+  "id": "friends",
+  "url": "/sketch/friends.svg",
+  "kind": "object",
+  "words": "friends friend animals small group of three tiny forest animals waving"
+ },
+ {
+  "id": "path",
+  "url": "/sketch/path.svg",
+  "kind": "object",
+  "words": "path road trail stones winding path with stepping stones"
+ },
+ {
+  "id": "gift",
+  "url": "/sketch/gift.svg",
+  "kind": "object",
+  "words": "gift present wrapped present with bow"
+ },
+ {
+  "id": "bell",
+  "url": "/sketch/bell.svg",
+  "kind": "object",
+  "words": "bell bells little bell"
+ },
+ {
+  "id": "magnifier",
+  "url": "/sketch/magnifier.svg",
+  "kind": "object",
+  "words": "magnifier magnifying magnifying glass"
+ },
+ {
+  "id": "whistle",
+  "url": "/sketch/whistle.svg",
+  "kind": "object",
+  "words": "whistle whistles toy whistle"
+ },
+ {
+  "id": "sparkle",
+  "url": "/sketch/sparkle.svg",
+  "kind": "object",
+  "words": "sparkle magic sparkles glitter cluster of sparkles (generic magic)"
+ },
+ {
+  "id": "question",
+  "url": "/sketch/question.svg",
+  "kind": "object",
+  "words": "question mystery friendly curly question-mark-shaped wisp of smoke (no text glyph, draw as swirl)"
+ },
+ {
+  "id": "telescope",
+  "url": "/art/telescope.svg",
+  "kind": "object",
+  "words": "telescope telescope"
+ },
+ {
+  "id": "owl",
+  "url": "/art/owl.svg",
+  "kind": "object",
+  "words": "owl owls"
+ },
+ {
+  "id": "balloon",
+  "url": "/art/balloon.svg",
+  "kind": "object",
+  "words": "balloon balloons"
+ },
+ {
+  "id": "flashlight",
+  "url": "/art/flashlight.svg",
+  "kind": "object",
+  "words": "flashlight torch"
+ },
+ {
+  "id": "ladder",
+  "url": "/art/ladder.svg",
+  "kind": "object",
+  "words": "ladder ladders climb"
+ },
+ {
+  "id": "rocket",
+  "url": "/art/rocket.svg",
+  "kind": "object",
+  "words": "rocket spaceship"
+ },
+ {
+  "id": "wings",
+  "url": "/art/wings.svg",
+  "kind": "object",
+  "words": "wings wing fly flying"
+ },
+ {
+  "id": "train",
+  "url": "/art/train.svg",
+  "kind": "object",
+  "words": "train trains"
+ },
+ {
+  "id": "feather",
+  "url": "/art/feather.svg",
+  "kind": "object",
+  "words": "feather feathers tickle"
+ },
+ {
+  "id": "wand",
+  "url": "/art/wand.svg",
+  "kind": "object",
+  "words": "wand magic"
+ },
+ {
+  "id": "fan",
+  "url": "/art/fan.svg",
+  "kind": "object",
+  "words": "fan wind blow"
+ },
+ {
+  "id": "music",
+  "url": "/art/music.svg",
+  "kind": "object",
+  "words": "music song sing notes"
+ },
+ {
+  "id": "fireworks",
+  "url": "/art/fireworks.svg",
+  "kind": "object",
+  "words": "fireworks firework"
+ },
+ {
+  "id": "stars-dance",
+  "url": "/art/stars-dance.svg",
+  "kind": "object",
+  "words": "stars dance dance dancing"
+ },
+ {
+  "id": "picnic",
+  "url": "/art/picnic.svg",
+  "kind": "object",
+  "words": "picnic basket"
+ },
+ {
+  "id": "dream",
+  "url": "/art/dream.svg",
+  "kind": "object",
+  "words": "dream sleep asleep bed"
+ },
+ {
+  "id": "moon",
+  "url": "/art/moon.svg",
+  "kind": "object",
+  "words": "moon moon"
+ },
+ {
+  "id": "moon-free",
+  "url": "/art/moon-free.svg",
+  "kind": "object",
+  "words": "moon free moonlight glowing moon"
+ }
+]

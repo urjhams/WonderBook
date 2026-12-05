@@ -9,4 +9,5 @@
 | review + fixes | 2026-12-05 13:53:10 | 2026-12-05 14:02:32 | 3-lens review, 10 confirmed defects fixed + 4 a11y items |
 | 0b – trace PNGs (side-agent note) | 2026-12-05 13:53:10 | 2026-12-05 14:02:32 | centerline tracer src/vectorise.ts; Dimi raster + mock kid drawing traced in ?lab |
 | A – real image chain (Create) | 2026-12-05 14:45:38 | 2026-12-05 15:08:23 | BLOCKED: Image API returns 402 paid_plan_required on Creator (both models, both hosts, 4 tries, no credits spent). Server /api/draw + lab bench ready for Pro. Replaced by sketch library (IMAGE_MODE=sketch) |
-| B – agent + Create (text) | 2026-12-05 15:08:23 | | |
+| B – agent + Create (text) | 2026-12-05 15:08:23 | 2026-12-05 15:19:09 | agent agent_9601m938jrj7frw8j6fyrg3gaj5z (claude-haiku-5-5, voice Brian); tool calls clean in 4 smoke stories; 68-sketch library + keyword matcher; Create text mode end to end; Dimi path OK |
+| C – voice + polish | 2026-12-05 15:19:09 | | |

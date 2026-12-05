@@ -1,6 +1,6 @@
 // Checks every public/art/*.svg against the art contract. Usage: node scripts/check-art.mjs [ids...]
 import { readFileSync, readdirSync } from 'node:fs';
-const dir = 'public/art';
+const dir = process.env.ART_DIR || 'public/art';
 const ids = process.argv.slice(2);
 const files = ids.length ? ids.map(i => i + '.svg') : readdirSync(dir).filter(f => f.endsWith('.svg'));
 let bad = 0;

@@ -2,6 +2,7 @@
 import { createServer } from 'node:http';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile, access } from 'node:fs/promises';
+import { matchSketch } from './match-only.mjs';
 
 const key = process.env.ELEVENLABS_API_KEY;
 const port = process.env.PORT || 8787;
@@ -9,6 +10,8 @@ const API = 'https://api.elevenlabs.io';
 const CACHE = new URL('./cache/', import.meta.url);
 export const STYLE = 'clean black outline drawing for a children\'s picture book, single line weight, simple shapes, no shading, no hatching, no text, plain white background, child-friendly';
 const MODELS = ['gemini-3.1-flash-lite-image', 'gemini-3.1-flash-image'];
+// IMAGE_MODE=live uses the Image API (Pro plan); default "sketch" picks the closest hand-drawn library sketch.
+const IMAGE_MODE = process.env.IMAGE_MODE === 'live' ? 'live' : 'sketch';
 const stats = { liveImages: 0, cachedImages: 0, failedImages: 0, agentSeconds: 0 };
 const agentId = async () => process.env.STORYTELLER_AGENT_ID
   || JSON.parse(await readFile(new URL('../agent/agent-id.json', import.meta.url), 'utf8').catch(() => '{}')).agent_id;
@@ -63,7 +66,7 @@ async function body(req) {
 }
 
 const routes = {
-  'GET /api/health': async () => ({ ok: true, elevenlabs: Boolean(key), agent: Boolean(await agentId()) }),
+  'GET /api/health': async () => ({ ok: true, elevenlabs: Boolean(key), agent: Boolean(await agentId()), images: IMAGE_MODE }),
   'GET /api/stats': async () => stats,
   'POST /api/stats': async req => { const { agentSeconds = 0 } = await body(req); stats.agentSeconds += Math.max(0, Math.min(3600, +agentSeconds || 0)); return stats; },
   // free: remaining credits, used to price paid runs before/after
@@ -72,8 +75,17 @@ const routes = {
     const b = await body(req);
     if (typeof b.image_prompt !== 'string' || !b.image_prompt.trim() || b.image_prompt.length > 600) throw new HttpError(400, { detail: { message: 'image_prompt: 1-600 chars' } });
     if (b.model && !MODELS.includes(b.model)) throw new HttpError(400, { detail: { message: 'model must be one of ' + MODELS } });
-    return draw({ image_prompt: b.image_prompt.trim(), slot: b.slot, model: b.model, fresh: !!b.fresh });
+    if (IMAGE_MODE === 'sketch' && !b.model) { stats.cachedImages++; return { ...matchSketch({ id: String(b.id || ''), image_prompt: b.image_prompt, slot: b.slot }), cached: true, ms: 0 }; }
+    return { ...(await draw({ image_prompt: b.image_prompt.trim(), slot: b.slot, model: b.model, fresh: !!b.fresh })), kind: 'png' };
   },
+  // WebSocket (text-only sessions)
+  'GET /api/signed-url': async () => {
+    const id = await agentId();
+    if (!id) throw new HttpError(503, { detail: { code: 'no_agent', message: 'run npm run agent:create first' } });
+    const { signed_url } = await el('/v1/convai/conversation/get-signed-url?agent_id=' + encodeURIComponent(id));
+    return { signed_url };
+  },
+  // WebRTC (voice sessions)
   'GET /api/token': async () => {
     const id = await agentId();
     if (!id) throw new HttpError(503, { detail: { code: 'no_agent', message: 'run npm run agent:create first' } });

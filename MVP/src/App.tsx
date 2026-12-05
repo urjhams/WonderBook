@@ -3,6 +3,7 @@ import storyData from './story.json';
 import { Drawing } from './Drawing';
 import { estimateMs, narrate, tts, words, type Line } from './narrate';
 import { Lab } from './Lab';
+import { Create } from './create/Create';
 
 type Option = { id: string; label: string; reaction: string; recap: string };
 type Scene = { id: string; background: string; dimi: string; scenery?: string; outcomeArt?: string; narration: string; question: string; options: Option[]; outcome: string };
@@ -14,11 +15,13 @@ type Phase = 'cover' | 'story' | 'choose' | 'book';
 type Caption = Line & { word: number };
 
 export default function App() {
+  const [create, setCreate] = useState(new URLSearchParams(location.search).has('create'));
   if (new URLSearchParams(location.search).has('lab')) return <Lab />;
-  return <Book />;
+  if (create) return <Create onExit={() => setCreate(false)} />;
+  return <Book onCreate={() => setCreate(true)} />;
 }
 
-function Book() {
+function Book({ onCreate }: { onCreate: () => void }) {
   const [phase, setPhase] = useState<Phase>('cover');
   const [run, setRun] = useState(0);
   const [voice, setVoice] = useState(!!tts && !new URLSearchParams(location.search).has('mute'));
@@ -89,7 +92,10 @@ function Book() {
     <main className="cover">
       <h1>{story.title}</h1>
       <div className="cover-art"><Drawing id="dimi-looking" duration={2600} /><Drawing id="moon" duration={2000} delay={1800} /></div>
-      <button className="big" onClick={start}>Open the book</button>
+      <div className="cover-actions">
+        <button className="big" onClick={start}>Read: Dimi and the Missing Moon</button>
+        <button className="big" onClick={onCreate}>Create a story</button>
+      </div>
       <Toggle voice={voice} setVoice={setVoice} />
     </main>
   );

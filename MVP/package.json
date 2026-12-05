@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "check:art": "node scripts/check-art.mjs",
     "preview": "vite preview",
-    "agent:create": "node --env-file=.env scripts/create-agent.mjs"
+    "agent:create": "node --env-file=.env scripts/create-agent.mjs",
+    "agent:update": "node --env-file=.env scripts/create-agent.mjs --update"
   },
   "dependencies": {
     "@elevenlabs/react": "^1.25.1",
