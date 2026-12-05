@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>And Then… style levels</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f6ecd9;color:#3b2f2a;font-family:'Fraunces',Georgia,serif}
+main{max-width:1180px;margin:0 auto;padding:48px 28px 80px}
+h1{font:italic 600 clamp(40px,6vw,68px)/1 'Fraunces',Georgia,serif;margin:0 0 10px}
+.lead{font-size:19px;line-height:1.5;max-width:760px;margin:0 0 40px;color:#5d4f46}
+section{margin-bottom:54px}
+h2{font:italic 600 30px 'Fraunces',Georgia,serif;margin:0 0 4px}
+h2 span{font:700 26px 'Caveat',cursive;color:#d9644a;margin-right:10px}
+.what{font-size:16.5px;line-height:1.5;margin:0 0 14px;color:#5d4f46;max-width:820px}
+svg{display:block;width:100%;height:auto;border:2.5px solid #3b2f2a;border-radius:10px;background:#fff}
+.cost{font-size:15px;margin-top:10px;color:#5d4f46}.cost b{color:#3b2f2a}
+</style>
+</head>
+<body>
+<main>
+<h1>Style tests</h1>
+<p class="lead">The same moment drawn six ways: Timmy at the river with the leaf boat. All of them are drawn in code, with no image files and no image generation, so any of them can react live in the prototype. Level 1 is what the prototype uses today.</p>
+<section><h2><span>New</span>Ghibli-inspired</h2><p class="what">Painted backgrounds with flat, cleanly outlined characters on top, the way hand-painted animation films do it: a deep blue sky, towering summer clouds, blue mountains, very green grass moving in the wind, strong sun and cool shadows. Timmy stays our own character; only the way he is painted changes.</p><div id="sg"></div><p class="cost"><b>Cost:</b> about a day for the scenery. Characters are the cheap part in this style, because they are flat colour plus one shadow tone, which also suits Sevde's drawings sitting on top.</p></section>
+<section><h2><span>Reference 1</span>Flat cut-out</h2><p class="what">After your first reference: no outlines at all, chunky shapes that look cut from paper, a small fixed palette (greens, pink, yellow, brown, white), dots for eyes and a single curve for a smile, all inside a brown frame.</p><div id="sc"></div><p class="cost"><b>Cost:</b> the cheapest style to build and the lightest to animate. New characters are a few shapes each, so the world can grow quickly.</p></section>
+<section><h2><span>Reference 2</span>Geometric with outline</h2><p class="what">After your second reference: one even dark-brown line around everything, shapes built from circles and rounded rectangles, a muted palette (greens, orange, pink, browns), tiny faces, scalloped patterns, a little paper grain.</p><div id="sgeo"></div><p class="cost"><b>Cost:</b> also cheap. The even outline makes mixed sources (Sevde's drawings, emoji stand-ins, generated objects) look like one family more easily than the painted styles.</p></section>
+<section><h2><span>Level 1</span>Flat colouring</h2><p class="what">One flat colour per shape, a dark outline, a slight wobble. Reads instantly, looks like a colouring book.</p><div id="s1"></div><p class="cost"><b>Cost:</b> none. This is the current prototype.</p></section>
+<section><h2><span>Level 2</span>Shaded storybook</h2><p class="what">Soft coloured outlines instead of black, light and shadow on every shape, a sky that fades to the horizon, hills that get paler with distance, grass, and shadows on the ground.</p><div id="s2"></div><p class="cost"><b>Cost:</b> about half a day to bring the whole prototype to this level. Still very light to animate.</p></section>
+<section><h2><span>Level 3</span>Painted picture book</h2><p class="what">Watercolour edges where the paint pools, paper grain, fur, leaves and blades of grass drawn one by one, a glowing sun, reflections in the water, and small details that give Timmy a life: a satchel, a striped scarf, whiskers.</p><div id="s3"></div><p class="cost"><b>Cost:</b> a day or more, and each new character needs real drawing time. The filters are heavier, so many moving characters at once should be tested on the demo laptop.</p></section>
+</main>
+<script>
+let seed=7;const R=()=>(seed=seed*16807%2147483647)/2147483647, r=(a,b)=>a+R()*(b-a);
+const INK='#3b2f2a';
+function shade(hex,f){const n=parseInt(hex.slice(1),16),c=v=>Math.max(0,Math.min(255,v*f|0));return `rgb(${c(n>>16)},${c((n>>8)&255)},${c(n&255)})`}
+
+function defs(L){return `<defs>
+ <filter id="wob${L}" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="${L===1?5:3.5}"/></filter>
+ <filter id="soft${L}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="${L===3?7:5}"/></filter>
+ <filter id="blur${L}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>
+ <!-- watercolour: wobbly edge, darker pigment pooled at the rim -->
+ <filter id="wc${L}" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="3" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="5" result="d"/>
+  <feMorphology in="d" operator="erode" radius="2.4" result="e"/><feGaussianBlur in="e" stdDeviation="1.6" result="eb"/>
+  <feComposite in="d" in2="eb" operator="out" result="rim"/>
+  <feColorMatrix in="rim" type="matrix" values=".62 0 0 0 0  0 .58 0 0 0  0 0 .55 0 0  0 0 0 .55 0" result="rimd"/>
+  <feMerge><feMergeNode in="d"/><feMergeNode in="rimd"/></feMerge>
+ </filter>
+ <filter id="grain${L}"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="5"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .36  0 0 0 0 .25  0 0 0 .55 0"/></filter>
+ <filter id="blot${L}"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="4" seed="9"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .4  0 0 0 0 .3  0 0 0 .9 -.28"/></filter>
+ <linearGradient id="sky${L}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L===3?'#9fd0de':'#b5dbe4'}"/><stop offset=".62" stop-color="${L===3?'#f3e3bf':'#e9ecd6'}"/><stop offset="1" stop-color="#f8e6c2"/></linearGradient>
+ <radialGradient id="sun${L}"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#fbd77a" stop-opacity=".75"/><stop offset="1" stop-color="#fbd77a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gr${L}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe09a"/><stop offset="1" stop-color="${L===3?'#8fb468':'#a9c97c'}"/></linearGradient>
+ <linearGradient id="riv${L}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3ea"/><stop offset="1" stop-color="${L===3?'#4f9bb8':'#6fb3cc'}"/></linearGradient>
+ <radialGradient id="fur${L}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d3c5ba"/><stop offset=".6" stop-color="#b8a79b"/><stop offset="1" stop-color="#93827a"/></radialGradient>
+ <linearGradient id="hull${L}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c99263"/><stop offset="1" stop-color="#8d5f3d"/></linearGradient>
+ <linearGradient id="leaf${L}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b6d98a"/><stop offset="1" stop-color="#6fa455"/></linearGradient>
+ <linearGradient id="haze${L}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8e6c2" stop-opacity="0"/><stop offset="1" stop-color="#f8e6c2" stop-opacity=".7"/></linearGradient>
+ <clipPath id="rc${L}"><path d="M560,318 C590,372 520,440 470,560 L760,560 C720,450 680,372 640,318 Z"/></clipPath>
+</defs>`}
+
+/* ---------- Timmy ---------- */
+function timmy(L){
+  const c='#b8a79b', o=L===1?INK:'#6b574c', sw=L===1?3:L===2?2.2:1.5, f=L===1?c:`url(#fur${L})`, pk='#f2a7a0';
+  let h=`<g stroke="${o}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round">`;
+  if(L===3) h+=`<path d="M-34,-70 L-52,-30 L-30,-18 L-20,-58 Z" fill="#a8703f"/><path d="M-50,-34 L-32,-24" fill="none" stroke="#6b4426"/><circle cx="-41" cy="-36" r="3" fill="#e3b341"/>`;
+  h+=`<path d="M28,-18 C72,-8 58,-52 86,-46" fill="none" ${L>1?`stroke="${shade(c,.75)}" stroke-width="${L===3?4:3.5}"`:''}/>`;
+  for(const s of [-1,1]) h+=`<circle cx="${s*25}" cy="-124" r="18" fill="${f}"/><circle cx="${s*25}" cy="-124" r="${L===1?9:10}" fill="${pk}" stroke="none"/>${L>1?`<path d="M${s*25-8},-128 a10,10 0 0 1 14,-4" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>`:''}`;
+  for(const s of [-1,1]) h+=`<ellipse cx="${s*16}" cy="-4" rx="15" ry="8" fill="${shade(c,.8)}"/>${L===3?`<path d="M${s*16-5},-8 v5 M${s*16+2},-9 v5" fill="none" stroke-width="1"/>`:''}`;
+  h+=`<ellipse cx="0" cy="-44" rx="38" ry="42" fill="${f}"/><ellipse cx="0" cy="-36" rx="22" ry="27" fill="#fff4e2" stroke="none"/>`;
+  if(L>1) h+=`<path d="M10,-84 C40,-70 44,-20 14,-4 C30,-24 30,-60 10,-84 Z" fill="#5d4a40" opacity=".22" stroke="none"/>`;
+  for(const s of [-1,1]) h+=`<ellipse cx="${s*36}" cy="-52" rx="9" ry="15" fill="${f}" transform="rotate(${-s*20} ${s*36} -52)"/>`;
+  // scarf
+  h+=`<path d="M-26,-76 C-10,-66 12,-66 26,-76 L28,-64 C12,-54 -10,-54 -28,-64 Z" fill="#d9644a"/><path d="M14,-63 L26,-32 L10,-35 Z" fill="${L>1?'#c4533b':'#d9644a'}"/>`;
+  if(L===3) h+=`<path d="M-18,-71 l-2,11 M-6,-67 l-1,11 M6,-67 l1,11 M18,-71 l2,11 M17,-52 l8,-3 M19,-44 l8,-2" stroke="#f6d9b8" stroke-width="2.4" fill="none"/><path d="M11,-35 l-2,7 M16,-34 l0,8 M22,-33 l2,7" stroke="#c4533b" stroke-width="1.6" fill="none"/>`;
+  h+=`<circle cx="0" cy="-100" r="33" fill="${f}"/>`;
+  if(L>1) h+=`<path d="M12,-131 C34,-122 38,-92 20,-72 C30,-92 28,-114 12,-131 Z" fill="#5d4a40" opacity=".2" stroke="none"/>`;
+  if(L===3){ // fur, drawn hair by hair
+    let s='';for(let a=0;a<360;a+=7){const t=(a+r(-3,3))*Math.PI/180,l=r(3,7);s+=`M${(Math.cos(t)*31).toFixed(1)},${(-100+Math.sin(t)*31).toFixed(1)} l${(Math.cos(t+.5)*l).toFixed(1)},${(Math.sin(t+.5)*l).toFixed(1)} `}
+    for(let a=20;a<340;a+=8){const t=(a+90+r(-3,3))*Math.PI/180,l=r(3,6);s+=`M${(Math.cos(t)*36).toFixed(1)},${(-44+Math.sin(t)*40).toFixed(1)} l${(Math.cos(t+.5)*l).toFixed(1)},${(Math.sin(t+.5)*l).toFixed(1)} `}
+    h+=`<path d="${s}" fill="none" stroke="#7d6a5f" stroke-width="1"/>`;
+    s='';for(let i=0;i<26;i++){const x=r(-26,26),y=r(-124,-78);s+=`M${x.toFixed(1)},${y.toFixed(1)} l${r(-2,2).toFixed(1)},${r(3,6).toFixed(1)} `}
+    h+=`<path d="${s}" fill="none" stroke="#e6dbd2" stroke-width="1" opacity=".8"/>`;
+    h+=`<path d="M-10,-94 L-44,-98 M-10,-90 L-42,-84 M10,-94 L44,-98 M10,-90 L42,-84" fill="none" stroke="#6b574c" stroke-width=".9"/><path d="M-17,-112 q5,-4 10,-1 M7,-113 q5,-3 10,1" fill="none" stroke-width="1.4"/>`;
+  }
+  for(const s of [-1,1]) h+=`<circle cx="${s*12}" cy="-104" r="${L===1?4.2:5}" fill="${INK}" stroke="none"/>${L>1?`<circle cx="${s*12+1.6}" cy="-105.8" r="1.6" fill="#fff" stroke="none"/>`:''}<circle cx="${s*21}" cy="-91" r="${L===1?6:7.5}" fill="${pk}" opacity="${L===1?.6:.5}" stroke="none" ${L>1?`filter="url(#blur${L})"`:''}/>`;
+  h+=`<ellipse cx="0" cy="-92" rx="5" ry="3.6" fill="${L===1?INK:'#5a3d3a'}" stroke="none"/>${L>1?'<circle cx="-1.5" cy="-93" r="1.2" fill="#fff" opacity=".7" stroke="none"/>':''}<path d="M-6,-84 C-2,-80 2,-80 6,-84" fill="none"/></g>`;
+  return h;
+}
+
+/* ---------- boat ---------- */
+function boat(L){
+  const o=L===1?INK:'#5e4330', sw=L===1?3:L===2?2.2:1.5;
+  let h=`<g stroke="${o}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"><path d="M0,-40 V-158" fill="none" ${L>1?'stroke-width="3.5" stroke="#7a5536"':''}/>
+   <path d="M5,-154 C78,-136 78,-72 5,-52 Z" fill="${L===1?'#8fbf6a':`url(#leaf${L})`}" ${L>1?'stroke="#55803f"':''}/><path d="M8,-146 C40,-120 40,-84 8,-58" fill="none" ${L>1?'stroke="#55803f"':''}/>`;
+  if(L>1) h+=`<path d="M22,-128 l22,-8 M30,-108 l24,-2 M26,-88 l22,8 M16,-70 l16,10" fill="none" stroke="#55803f" stroke-width="1.2"/>`;
+  h+=`<path d="M-96,-42 L96,-42 C86,-6 52,2 0,2 C-52,2 -86,-6 -96,-42 Z" fill="${L===1?'#b9825a':`url(#hull${L})`}"/>`;
+  if(L>1) h+=`<path d="M-90,-28 C-40,-22 40,-22 90,-28 M-78,-14 C-36,-8 36,-8 78,-14" fill="none" stroke="#6b4426" stroke-width="1.2" opacity=".7"/>`;
+  if(L===3){ let s='';for(let i=0;i<22;i++){const x=r(-80,80),y=r(-38,-6);s+=`M${x.toFixed(1)},${y.toFixed(1)} q${r(6,14).toFixed(1)},${r(-2,2).toFixed(1)} ${r(16,26).toFixed(1)},0 `}
+    h+=`<path d="${s}" fill="none" stroke="#6b4426" stroke-width=".7" opacity=".6"/><path d="M-96,-42 L96,-42" stroke="#e7c398" stroke-width="3"/><path d="M0,-158 l22,7 l-22,7" fill="#d9644a" stroke="#a8432e"/><path d="M4,-52 C-20,-50 -60,-46 -84,-42" fill="none" stroke="#e9dcc0" stroke-width="1.2" stroke-dasharray="4 3"/>`; }
+  return h+'</g>';
+}
+
+/* ---------- tree ---------- */
+function tree(L){
+  const o=L===1?INK:'#5a7a45'; let h='';
+  if(L===1) return `<g stroke="${INK}" stroke-width="3"><rect x="-12" y="-110" width="24" height="110" fill="#9a6b4a"/><circle cx="0" cy="-150" r="62" fill="#7fae66"/><circle cx="-44" cy="-118" r="40" fill="#8fbf6a"/><circle cx="44" cy="-118" r="42" fill="#8fbf6a"/></g>`;
+  h+=`<path d="M-14,0 C-10,-40 -12,-80 -8,-120 L10,-120 C12,-80 12,-40 18,0 Z" fill="#9a6b4a" stroke="#6b4426" stroke-width="${L===2?2:1.4}"/><path d="M4,-118 C10,-80 8,-40 14,-2 L18,0 C12,-40 12,-80 10,-120 Z" fill="#5d3b22" opacity=".35"/>`;
+  if(L===3) h+=`<path d="M-6,-100 q3,20 -1,40 M0,-80 q4,24 2,50 M-9,-40 q3,14 0,30 M-2,-116 L-34,-150 M4,-116 L36,-156" fill="none" stroke="#6b4426" stroke-width="1.3"/>`;
+  const tones=['#6c9d58','#7fae66','#93c074','#abd088'], n=L===2?16:70;
+  const blobs=[];for(let i=0;i<n;i++){const a=r(0,6.28),d=Math.sqrt(R())*72;blobs.push([Math.cos(a)*d*1.15,-150+Math.sin(a)*d*.85])}
+  blobs.sort((p,q)=>q[1]-p[1]);
+  for(const [x,y] of blobs){const t=Math.max(0,Math.min(3,Math.round((-y-100)/32+ (x<0?.6:-.4)+r(-.5,.5))));const rad=L===2?r(26,36):r(11,19);
+    h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad.toFixed(1)}" fill="${tones[t]}" ${L===2?'':`stroke="${o}" stroke-width=".7" stroke-opacity=".5"`}/>`;}
+  if(L===3) for(let i=0;i<5;i++) h+=`<circle cx="${r(-60,60).toFixed(1)}" cy="${r(-180,-110).toFixed(1)}" r="5.5" fill="#d9644a" stroke="#a8432e" stroke-width="1"/>`;
+  return h;
+}
+
+/* ---------- whole scene ---------- */
+function scene(L){
+  seed=7+L; const W=800,H=520,o=L===1?INK:'none';
+  let h=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${defs(L)}<g ${L===3?`filter="url(#wc${L})"`:`filter="url(#wob${L})"`}>`;
+  // sky
+  h+=`<rect x="-20" y="-20" width="840" height="560" fill="${L===1?'#cfe7e4':`url(#sky${L})`}"/>`;
+  if(L===3) h+=`<circle cx="640" cy="92" r="170" fill="url(#sun${L})"/>`;
+  if(L===1){ let s='';for(let i=0;i<12;i++){const a=i*30*Math.PI/180;s+=`M${640+Math.cos(a)*50},${92+Math.sin(a)*50} L${640+Math.cos(a)*66},${92+Math.sin(a)*66} `}
+    h+=`<path d="${s}" stroke="#f1b93f" stroke-width="5" stroke-linecap="round"/><circle cx="640" cy="92" r="38" fill="#f6c453" stroke="${INK}" stroke-width="3"/>`; }
+  else h+=`<circle cx="640" cy="92" r="${L===2?60:54}" fill="#fbd77a" opacity=".35"/><circle cx="640" cy="92" r="36" fill="#f9cf63"/><circle cx="632" cy="84" r="22" fill="#fde7a3" opacity=".7"/>`;
+  // clouds
+  for(const [x,y,s] of [[150,90,1],[400,60,.7],[520,150,.6]]){
+    h+=`<g transform="translate(${x},${y}) scale(${s})" ${L===3?`filter="url(#blur${L})"`:''}>`+(L>1?`<ellipse cx="4" cy="12" rx="74" ry="24" fill="#c9cfd6" opacity=".7"/>`:'')+
+      `<ellipse cx="0" cy="6" rx="72" ry="24" fill="#fffaf0"/><ellipse cx="-30" cy="-8" rx="40" ry="24" fill="#fffaf0"/><ellipse cx="28" cy="-14" rx="46" ry="30" fill="#fffaf0"/></g>`;}
+  if(L===3) h+=`<path d="M300,120 q8,-8 16,0 q8,-8 16,0 M352,96 q6,-6 12,0 q6,-6 12,0 M250,150 q5,-5 10,0 q5,-5 10,0" fill="none" stroke="#6b574c" stroke-width="1.6" stroke-linecap="round"/>`;
+  // hills
+  if(L>1) h+=`<path d="M-20,300 C120,230 260,250 380,280 C520,220 680,236 820,286 L820,360 L-20,360 Z" fill="${L===3?'#c5d9c0':'#c9dcbd'}"/>`;
+  h+=`<path d="M-20,318 C110,262 220,282 320,306 C440,254 560,262 680,300 C740,280 790,286 820,296 L820,370 L-20,370 Z" fill="${L===1?'#b1cf97':'#b3d09a'}" ${L===1?`stroke="${INK}" stroke-width="3"`:''}/>`;
+  if(L>1){ for(let i=0;i<(L===2?9:22);i++){const x=r(10,790),y=300+Math.abs(Math.sin(x/90))*8+r(-6,10),s=r(.5,.9);h+=`<g transform="translate(${x.toFixed(0)},${y.toFixed(0)}) scale(${s.toFixed(2)})"><rect x="-1.5" y="-10" width="3" height="10" fill="#7d6a52"/><ellipse cx="0" cy="-16" rx="9" ry="11" fill="${i%2?'#8fb57a':'#9fc387'}"/></g>`}
+    // school on the far hill
+    h+=`<g transform="translate(716,300) scale(.5)"><rect x="-40" y="-56" width="80" height="56" fill="#fbe9c4" stroke="#b79a6a" stroke-width="2"/><path d="M-50,-54 L0,-92 L50,-54 Z" fill="#c9553f" stroke="#a03f2c" stroke-width="2"/><rect x="-8" y="-28" width="16" height="28" fill="#8a6248"/><rect x="-30" y="-44" width="14" height="14" fill="#bfe0ea"/><rect x="16" y="-44" width="14" height="14" fill="#bfe0ea"/></g>`;
+    h+=`<rect x="-20" y="230" width="840" height="140" fill="url(#haze${L})"/>`; }
+  h+=`<path d="M-20,340 C150,318 300,330 450,322 C600,314 700,326 820,318 L820,540 L-20,540 Z" fill="${L===1?'#c8da93':`url(#gr${L})`}" ${L===1?`stroke="${INK}" stroke-width="3"`:''}/>`;
+  if(L===3){ h+=`<g opacity=".5">`;for(let i=0;i<7;i++) h+=`<ellipse cx="${r(0,500).toFixed(0)}" cy="${r(370,510).toFixed(0)}" rx="${r(40,90).toFixed(0)}" ry="${r(8,16).toFixed(0)}" fill="#e3ecae"/>`;h+='</g>'; }
+  // path
+  h+=`<path d="M-20,452 C150,430 300,470 480,448" stroke="${L===1?'#ead6a8':'#e6cf9d'}" stroke-width="34" fill="none" stroke-linecap="round"/><path d="M700,440 C740,432 780,440 820,434" stroke="${L===1?'#ead6a8':'#e6cf9d'}" stroke-width="34" fill="none" stroke-linecap="round"/>`;
+  if(L>1) h+=`<path d="M-20,466 C150,444 300,484 480,462" stroke="#c9ae77" stroke-width="3" fill="none" opacity=".6"/>`;
+  if(L===3) for(let i=0;i<26;i++){const x=r(0,460);h+=`<ellipse cx="${x.toFixed(0)}" cy="${(452+Math.sin(x/70)*10+r(-11,11)).toFixed(0)}" rx="${r(2,4.5).toFixed(1)}" ry="${r(1.2,2.4).toFixed(1)}" fill="#c4a876"/>`}
+  // river
+  h+=`<path d="M560,318 C590,372 520,440 470,560 L760,560 C720,450 680,372 640,318 Z" fill="${L===1?'#8cc3d6':`url(#riv${L})`}" ${L===1?`stroke="${INK}" stroke-width="3"`:`stroke="#d9c79a" stroke-width="${L===3?5:4}"`}/>`;
+  if(L===3) h+=`<g clip-path="url(#rc${L})" opacity=".3"><g transform="translate(610,452) scale(1,-.8)">${boat(2)}</g></g>`;
+  h+=`<g fill="none" stroke="#fffaf0" stroke-linecap="round" stroke-width="${L===1?3.5:2.2}" opacity="${L===1?.85:.75}"><path d="M580,350 q14,8 28,0 q12,-7 24,0"/><path d="M548,410 q16,9 34,0 q16,-9 34,0 M630,398 q12,6 26,0"/><path d="M510,496 q20,10 42,0 q20,-10 42,0 M640,506 q16,8 34,0"/>${L===3?'<path d="M532,462 q70,26 152,0" opacity=".6"/><path d="M560,376 q12,5 24,0 M650,430 q12,5 24,0 M690,478 q12,5 24,0 M596,520 q14,6 28,0"/><ellipse cx="662" cy="366" rx="12" ry="3.5"/><ellipse cx="662" cy="366" rx="5" ry="1.5"/>':''}</g>`;
+  if(L===3){ for(const [x,y] of [[548,360],[536,384],[690,420],[704,452],[494,470]]) for(let k=0;k<4;k++) h+=`<path d="M${x+k*4},${y} q${r(-4,4).toFixed(1)},-18 ${r(-6,6).toFixed(1)},-${r(26,40).toFixed(0)}" fill="none" stroke="${k%2?'#5f8f4b':'#7fae66'}" stroke-width="2.2" stroke-linecap="round"/>`; }
+  // grass + flowers
+  const blades=L===1?0:L===2?70:420; let g=['','',''];
+  for(let i=0;i<blades;i++){const x=r(-10,810),y=r(346,530); if(x>470+ (530-y)*.5 && x<760-(530-y)*.2 && y>330) continue; const hgt=r(6,13)*(y/420),k=i%3;g[k]+=`M${x.toFixed(1)},${y.toFixed(1)} q${r(-3,3).toFixed(1)},${(-hgt*.6).toFixed(1)} ${r(-5,5).toFixed(1)},${(-hgt).toFixed(1)} `}
+  if(blades) h+=`<path d="${g[0]}" fill="none" stroke="#7fa85c" stroke-width="1.6" stroke-linecap="round"/><path d="${g[1]}" fill="none" stroke="#9cc070" stroke-width="1.6" stroke-linecap="round"/><path d="${g[2]}" fill="none" stroke="#688f4d" stroke-width="1.3" stroke-linecap="round"/>`;
+  const fc=['#f0a9b8','#f2c14e','#fffaf0','#d9644a'];
+  for(let i=0;i<(L===3?30:16);i++){ let x=r(10,790),y=r(360,510); if(x>450&&x<770){x=r(20,440)} if(Math.abs(y-452)<26&&x<480) y+=44;
+    h+=`<path d="M${x.toFixed(0)},${y.toFixed(0)} v-11" stroke="#6f9a58" stroke-width="2" stroke-linecap="round"/>`;
+    if(L===3){for(let p=0;p<5;p++){const a=p*1.2566;h+=`<circle cx="${(x+Math.cos(a)*4).toFixed(1)}" cy="${(y-13+Math.sin(a)*4).toFixed(1)}" r="3.2" fill="${fc[i%4]}" stroke="#8d6f5c" stroke-width=".5"/>`}h+=`<circle cx="${x.toFixed(0)}" cy="${(y-13).toFixed(0)}" r="2" fill="#e3b341"/>`}
+    else h+=`<circle cx="${x.toFixed(0)}" cy="${(y-13).toFixed(0)}" r="5" fill="${fc[i%4]}" ${L===1?`stroke="${INK}" stroke-width="2"`:`stroke="${shade('#b98a7a',.9)}" stroke-width="1"`}/>`; }
+  // tree, with a shadow from level 2 up
+  if(L>1) h+=`<ellipse cx="195" cy="392" rx="${L===3?120:96}" ry="16" fill="#4d6b3a" opacity=".3" filter="url(#soft${L})"/>`;
+  h+=`<g transform="translate(165,392) scale(1.15)">${tree(L)}</g>`;
+  // boat
+  h+=`<g transform="translate(610,452)">${boat(L)}</g>`;
+  if(L>1) h+=`<path d="M516,452 q20,8 44,2 q40,10 96,0 q26,6 50,-2" fill="none" stroke="#fffaf0" stroke-width="${L===3?3:2.4}" stroke-linecap="round" opacity=".9"/>`;
+  // Timmy
+  if(L>1) h+=`<ellipse cx="${L===3?346:340}" cy="470" rx="${L===3?70:54}" ry="10" fill="#4d5b3a" opacity=".32" filter="url(#soft${L})"/>`;
+  h+=`<g transform="translate(330,468) scale(1.22)">${timmy(L)}</g>`;
+  h+='</g>';
+  if(L===3) h+=`<rect width="${W}" height="${H}" filter="url(#blot${L})" opacity=".16" style="mix-blend-mode:multiply"/><path d="M640,92 L250,520 L420,520 Z" fill="#fff3c4" opacity=".1"/><path d="M640,92 L520,520 L640,520 Z" fill="#fff3c4" opacity=".08"/>`;
+  if(L>1) h+=`<rect width="${W}" height="${H}" filter="url(#grain${L})" opacity="${L===3?.5:.25}" style="mix-blend-mode:multiply"/>`;
+  return h+'</svg>';
+}
+
+/* ================= Ghibli-inspired: gouache background, cel characters ================= */
+function cloudG(cx,base,w,hgt,n,id){
+  const puffs=[];for(let i=0;i<n;i++){const t=R(),e=1-Math.pow(Math.abs(2*t-1),1.6);puffs.push([cx+(t-.5)*w,base-R()*hgt*e-4,(.07+.1*R())*w*(.55+.45*e)])}
+  puffs.sort((a,b)=>a[1]-b[1]);
+  let h=`<clipPath id="${id}"><rect x="${cx-w}" y="${base-hgt-200}" width="${w*2}" height="${hgt+200}"/></clipPath><g clip-path="url(#${id})">`;
+  for(const [x,y,q] of puffs) h+=`<circle cx="${(x-q*.1).toFixed(1)}" cy="${(y+q*.16).toFixed(1)}" r="${q.toFixed(1)}" fill="#9fb9df"/><circle cx="${(x-q*.02).toFixed(1)}" cy="${(y+q*.05).toFixed(1)}" r="${(q*.97).toFixed(1)}" fill="#dfe9f6"/><circle cx="${(x+q*.1).toFixed(1)}" cy="${(y-q*.1).toFixed(1)}" r="${(q*.86).toFixed(1)}" fill="#ffffff"/>`;
+  return h+'</g>';
+}
+function ridgeG(y,amp,f,dark,light,mid,step){
+  let d=`M-20,${y+60}`,tops='';const pts=[];
+  for(let x=-20;x<=820;x+=step){const yy=y+Math.sin(x/f)*amp+Math.sin(x/(f*.37)+1)*amp*.4;pts.push([x,yy]);d+=` L${x},${yy.toFixed(1)}`}
+  d+=` L820,${y+60} Z`;
+  for(const [x,yy] of pts){const q=r(step*.7,step*1.25),ox=r(-4,4);tops+=`<circle cx="${(x+ox).toFixed(1)}" cy="${(yy+2).toFixed(1)}" r="${q.toFixed(1)}" fill="${dark}"/><circle cx="${(x+ox+q*.2).toFixed(1)}" cy="${(yy-q*.15).toFixed(1)}" r="${(q*.72).toFixed(1)}" fill="${mid}"/><circle cx="${(x+ox+q*.38).toFixed(1)}" cy="${(yy-q*.38).toFixed(1)}" r="${(q*.36).toFixed(1)}" fill="${light}"/>`}
+  return `<path d="${d}" fill="${dark}"/>${tops}`;
+}
+function treeG(){
+  let h=`<path d="M-20,0 C-12,-40 -16,-90 -10,-130 L14,-130 C16,-90 16,-40 26,0 Z" fill="#5b3a26"/><path d="M4,-130 C8,-90 8,-40 16,0 L26,0 C16,-40 16,-90 14,-130 Z" fill="#9a6a42"/><path d="M-10,-120 L-52,-168 M12,-124 L54,-172 M0,-128 L4,-190" stroke="#5b3a26" stroke-width="7" stroke-linecap="round" fill="none"/>`;
+  const cl=[];for(let i=0;i<34;i++){const a=r(0,6.28),d=Math.sqrt(R())*88;cl.push([Math.cos(a)*d*1.2,-190+Math.sin(a)*d*.8,r(22,36)])}
+  cl.sort((a,b)=>b[1]-a[1]);
+  for(const [x,y,q] of cl) h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${q.toFixed(1)}" fill="#1f5a38"/>`;
+  for(const [x,y,q] of cl){ h+=`<circle cx="${(x+q*.12).toFixed(1)}" cy="${(y-q*.12).toFixed(1)}" r="${(q*.62).toFixed(1)}" fill="#2f7a42"/>`;
+    for(let k=0;k<7;k++){const a=r(-2.2,.6),d=r(.1,.75)*q;h+=`<circle cx="${(x+Math.cos(a)*d).toFixed(1)}" cy="${(y+Math.sin(a)*d).toFixed(1)}" r="${r(5,10).toFixed(1)}" fill="${k<4?'#3c8a47':'#86c85a'}"/>`}
+    for(let k=0;k<3;k++){const a=r(-1.6,-.2),d=r(.5,.9)*q;h+=`<circle cx="${(x+Math.cos(a)*d).toFixed(1)}" cy="${(y+Math.sin(a)*d).toFixed(1)}" r="${r(2.5,5).toFixed(1)}" fill="#c9ea7a"/>`} }
+  return h;
+}
+function timmyG(){
+  const c='#bca999',sh='#927f75',ln='#4a3428';
+  let h=`<g stroke="${ln}" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M28,-18 C72,-8 58,-52 86,-46" fill="none" stroke="${sh}" stroke-width="4.5"/><path d="M28,-18 C72,-8 58,-52 86,-46" fill="none" stroke-width="1" transform="translate(0,2.6)"/>`;
+  for(const s of [-1,1]) h+=`<circle cx="${s*26}" cy="-126" r="19" fill="${s<0?sh:c}"/><circle cx="${s*26}" cy="-126" r="11" fill="${s<0?'#d98e88':'#f4aaa2'}" stroke="none"/>`;
+  for(const s of [-1,1]) h+=`<ellipse cx="${s*16}" cy="-4" rx="16" ry="8" fill="${sh}"/>`;
+  h+=`<ellipse cx="0" cy="-44" rx="38" ry="42" fill="${c}"/><path d="M-10,-85 C-44,-70 -46,-18 -12,-3 C-30,-24 -30,-62 -10,-85 Z" fill="${sh}" stroke="none"/>
+   <ellipse cx="2" cy="-36" rx="22" ry="27" fill="#fff6e6" stroke="none"/><path d="M-8,-61 C-24,-50 -24,-22 -8,-11 C-16,-26 -16,-46 -8,-61 Z" fill="#e3d2bd" stroke="none"/>`;
+  h+=`<ellipse cx="-36" cy="-52" rx="9" ry="15" fill="${sh}" transform="rotate(20 -36 -52)"/><ellipse cx="36" cy="-52" rx="9" ry="15" fill="${c}" transform="rotate(-20 36 -52)"/>`;
+  h+=`<path d="M-27,-78 C-10,-67 12,-67 27,-78 L29,-65 C12,-54 -10,-54 -29,-65 Z" fill="#e0523a"/><path d="M-27,-78 C-18,-72 -8,-69 0,-68 L0,-56 C-10,-56 -20,-59 -29,-65 Z" fill="#b53c2a" stroke="none"/><path d="M14,-63 L27,-30 L9,-34 Z" fill="#e0523a"/>`;
+  h+=`<circle cx="0" cy="-100" r="34" fill="${c}"/><path d="M-8,-133 C-42,-124 -44,-76 -10,-67 C-28,-84 -28,-116 -8,-133 Z" fill="${sh}" stroke="none"/>`;
+  for(const s of [-1,1]) h+=`<ellipse cx="${s*12+1}" cy="-103" rx="5.2" ry="7" fill="#2a1d18" stroke="none"/><circle cx="${s*12+3}" cy="-106" r="2.2" fill="#fff" stroke="none"/><circle cx="${s*12-.6}" cy="-99.5" r="1" fill="#fff" stroke="none"/><ellipse cx="${s*22+1}" cy="-89" rx="7" ry="4.5" fill="#f2a59c" opacity=".7" stroke="none"/>`;
+  h+=`<ellipse cx="1" cy="-91" rx="4.2" ry="3" fill="#5a3430" stroke="none"/><path d="M-5,-84 C-1,-79 3,-79 7,-84" fill="none"/><path d="M-12,-92 L-40,-96 M-12,-88 L-38,-82 M14,-92 L42,-96 M14,-88 L40,-82" fill="none" stroke-width=".8"/></g>`;
+  return h;
+}
+function boatG(){
+  return `<g stroke="#4a3428" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M0,-40 V-160" fill="none" stroke="#6b4426" stroke-width="4"/>
+   <path d="M5,-156 C80,-138 80,-72 5,-52 Z" fill="#86c85a"/><path d="M5,-156 C40,-130 42,-84 5,-52 Z" fill="#4f9a45" stroke="none"/><path d="M8,-148 C42,-122 42,-84 8,-58 M24,-128 l24,-8 M32,-106 l24,-2 M26,-86 l22,8" fill="none" stroke-width="1"/>
+   <path d="M-98,-42 L98,-42 C88,-6 52,2 0,2 C-52,2 -88,-6 -98,-42 Z" fill="#b97f4f"/><path d="M-92,-26 C-40,-18 40,-18 92,-26 C82,-4 50,2 0,2 C-50,2 -82,-4 -92,-26 Z" fill="#7d5132" stroke="none"/><path d="M-96,-40 L96,-40" stroke="#e8c79a" stroke-width="2.5"/></g>`;
+}
+function sceneG(){
+  seed=41; let h=`<svg viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg"><defs>
+   <filter id="gou" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.5"/></filter>
+   <filter id="gsoft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+   <filter id="ggrain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" seed="8"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .25  0 0 0 0 .35  0 0 0 .5 0"/></filter>
+   <linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f6fc4"/><stop offset=".5" stop-color="#5fa8e4"/><stop offset="1" stop-color="#cfe9f4"/></linearGradient>
+   <linearGradient id="ggr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9bd655"/><stop offset=".5" stop-color="#5fb445"/><stop offset="1" stop-color="#2f8a3c"/></linearGradient>
+   <linearGradient id="griv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6f2"/><stop offset=".35" stop-color="#4f9fd8"/><stop offset="1" stop-color="#1f5fa8"/></linearGradient>
+   <linearGradient id="ghaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dff0f6" stop-opacity="0"/><stop offset="1" stop-color="#dff0f6" stop-opacity=".85"/></linearGradient>
+   <clipPath id="grc"><path d="M560,318 C590,372 520,440 470,560 L760,560 C720,450 680,372 640,318 Z"/></clipPath></defs>
+   <g filter="url(#gou)"><rect x="-20" y="-20" width="840" height="560" fill="url(#gsky)"/>`;
+  // towering summer clouds
+  h+=cloudG(600,300,420,250,150,'c1')+cloudG(170,296,300,120,80,'c2')+cloudG(395,300,160,60,40,'c3');
+  h+=`<rect x="-20" y="210" width="840" height="100" fill="url(#ghaze)"/>`;
+  // blue mountains, then forested hills
+  h+=`<path d="M-20,300 L60,250 L140,276 L250,214 L340,268 L430,240 L540,286 L640,236 L740,270 L820,246 L820,340 L-20,340 Z" fill="#7fa9d4"/><path d="M250,214 L340,268 L300,268 Z M640,236 L740,270 L690,272 Z M60,250 L140,276 L100,278 Z" fill="#a9c8e6"/>`;
+  h+=`<rect x="-20" y="262" width="840" height="60" fill="url(#ghaze)" opacity=".7"/>`;
+  h+=ridgeG(306,10,95,'#3d7f66','#8fc79a','#5a9f7c',16)+ridgeG(326,9,70,'#256640','#a2d368','#3f8f4a',20);
+  // school on the hill
+  h+=`<g transform="translate(716,330) scale(.5)"><rect x="-40" y="-56" width="80" height="56" fill="#fff3d6"/><rect x="-40" y="-56" width="30" height="56" fill="#d9c7a2"/><path d="M-50,-54 L0,-92 L50,-54 Z" fill="#d9503a"/><path d="M-50,-54 L0,-92 L-10,-54 Z" fill="#a83a2a"/><rect x="-8" y="-28" width="16" height="28" fill="#6b4426"/><rect x="16" y="-44" width="14" height="14" fill="#9fd0ea"/></g>`;
+  // meadow
+  h+=`<path d="M-20,338 C150,322 300,334 450,326 C600,318 700,330 820,322 L820,540 L-20,540 Z" fill="url(#ggr)"/>`;
+  for(let i=0;i<9;i++) h+=`<ellipse cx="${r(0,800).toFixed(0)}" cy="${r(350,500).toFixed(0)}" rx="${r(60,150).toFixed(0)}" ry="${r(6,14).toFixed(0)}" fill="#c6ec6c" opacity=".45" filter="url(#gsoft)"/>`;
+  // path
+  h+=`<path d="M-20,452 C150,430 300,470 480,448" stroke="#f0dca6" stroke-width="32" fill="none" stroke-linecap="round"/><path d="M-20,463 C150,441 300,481 480,459" stroke="#c9a868" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/><path d="M700,440 C740,432 780,440 820,434" stroke="#f0dca6" stroke-width="32" fill="none" stroke-linecap="round"/>`;
+  // river with sky in it
+  h+=`<path d="M560,318 C590,372 520,440 470,560 L760,560 C720,450 680,372 640,318 Z" fill="url(#griv)"/><g clip-path="url(#grc)"><ellipse cx="640" cy="400" rx="46" ry="26" fill="#fff" opacity=".5"/><ellipse cx="596" cy="388" rx="30" ry="16" fill="#fff" opacity=".4"/><g transform="translate(610,454) scale(1,-.7)" opacity=".35">${boatG()}</g></g>`;
+  let gl='';for(let i=0;i<46;i++){const y=r(330,520),x=r(520-(y-320)*.25,640+(y-320)*.55);gl+=`M${x.toFixed(0)},${y.toFixed(0)} h${r(5,18).toFixed(0)} `}
+  h+=`<path d="${gl}" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".85" clip-path="url(#grc)"/><path d="M560,318 C590,372 520,440 470,560" fill="none" stroke="#256640" stroke-width="5"/><path d="M640,318 C680,372 720,450 760,560" fill="none" stroke="#c6ec6c" stroke-width="3"/>`;
+  // grass, blade by blade, leaning in the wind
+  const g=['','','',''];
+  for(let i=0;i<900;i++){const y=r(340,535),x=r(-10,810); if(x>475+(530-y)*.45&&x<755-(530-y)*.2) continue; if(Math.abs(y-(452+Math.sin(x/90)*8))<15&&x<480) continue;
+    const s=(y-300)/230,hg=r(7,15)*s*1.5;g[i%4]+=`M${x.toFixed(1)},${y.toFixed(1)} q${(hg*.25).toFixed(1)},${(-hg*.6).toFixed(1)} ${(hg*.7+r(-2,2)).toFixed(1)},${(-hg).toFixed(1)} `}
+  h+=`<path d="${g[0]}" fill="none" stroke="#256e36" stroke-width="1.7" stroke-linecap="round"/><path d="${g[1]}" fill="none" stroke="#3f9a40" stroke-width="1.7" stroke-linecap="round"/><path d="${g[2]}" fill="none" stroke="#b9e860" stroke-width="1.5" stroke-linecap="round"/><path d="${g[3]}" fill="none" stroke="#e4f59a" stroke-width="1.1" stroke-linecap="round" opacity=".9"/>`;
+  for(let i=0;i<110;i++){let x=r(0,800),y=r(350,520); if(x>450&&x<770) x=r(10,440); if(Math.abs(y-452)<24&&x<480) y+=40; const q=(y-300)/230*2.6;h+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${q.toFixed(1)}" fill="${['#fff','#fff','#ffe14f','#ff8fa8'][i%4]}"/>`}
+  // tree with a cool shadow
+  h+=`<ellipse cx="150" cy="398" rx="150" ry="20" fill="#125a44" opacity=".5" filter="url(#gsoft)"/><g transform="translate(160,396) scale(1.05)">${treeG()}</g>`;
+  // boat
+  h+=`<g transform="translate(610,454)">${boatG()}</g><path d="M514,454 q22,7 46,1 q42,9 98,0 q26,6 50,-2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>`;
+  // Timmy, flat colour and one shadow tone
+  h+=`<ellipse cx="312" cy="470" rx="62" ry="9" fill="#125a44" opacity=".55" filter="url(#gsoft)"/><g transform="translate(330,468) scale(1.22)">${timmyG()}</g>`;
+  // dark foreground grass for depth
+  let fgd='';for(let i=0;i<70;i++){const x=i<35?r(-10,200):r(660,810),hg=r(30,70);fgd+=`M${x.toFixed(0)},530 q${r(2,10).toFixed(0)},${(-hg*.6).toFixed(0)} ${r(8,26).toFixed(0)},${(-hg).toFixed(0)} `}
+  h+=`<path d="${fgd}" fill="none" stroke="#17542f" stroke-width="3.4" stroke-linecap="round"/></g>`;
+  h+=`<rect width="800" height="520" filter="url(#ggrain)" opacity=".22" style="mix-blend-mode:multiply"/>`;
+  return h+'</svg>';
+}
+document.getElementById('sg').innerHTML=sceneG();
+
+/* ================= Reference 1: flat cut-out, no outlines ================= */
+function sceneCut(){
+  seed=5;const bg='#008c50',dk='#006438',md='#00a25c',lt='#9ebf4a',lime='#b9e060',pink='#ff9a8f',yel='#ffdc6e',br='#b5653a',dbr='#6f4e3c',wh='#fff',blue='#8fd0ee';
+  const fan=(x,y,s,c,n=5)=>{let h='';for(let i=0;i<n;i++){const a=-70+i*140/(n-1);h+=`<ellipse cx="0" cy="-42" rx="15" ry="46" fill="${c}" transform="translate(${x},${y}) scale(${s}) rotate(${a})"/>`}return h};
+  const dots=(x,y,w,hh,n,c,q)=>{let h='';for(let i=0;i<n;i++)h+=`<ellipse cx="${(x+r(.12,.88)*w).toFixed(0)}" cy="${(y+r(.2,.8)*hh).toFixed(0)}" rx="${q}" ry="${q*.85}" fill="${c}" transform="rotate(${r(-30,30).toFixed(0)} ${x+w/2} ${y+hh/2})"/>`;return h};
+  let h=`<svg viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg"><defs><filter id="cutw" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7"/></filter><clipPath id="cutc"><rect x="30" y="30" width="740" height="460" rx="20"/></clipPath></defs>
+   <rect width="800" height="520" fill="${dbr}"/><g clip-path="url(#cutc)"><g filter="url(#cutw)"><rect width="800" height="520" fill="${bg}"/>`;
+  // deep jungle shapes
+  h+=`<ellipse cx="120" cy="330" rx="150" ry="110" fill="${dk}"/><ellipse cx="430" cy="300" rx="170" ry="120" fill="${dk}"/><ellipse cx="720" cy="340" rx="140" ry="120" fill="${dk}"/>`;
+  h+=fan(60,440,2,md)+fan(250,440,1.7,md)+fan(470,440,2.1,md)+fan(760,440,2,md);
+  // trees
+  h+=`<rect x="92" y="130" width="46" height="320" fill="${pink}"/><path d="M138,300 h44 v-34 h22 v58 h-66 Z" fill="${pink}"/><rect x="20" y="52" width="230" height="104" rx="52" fill="${dk}"/>${dots(20,52,230,104,6,yel,10)}`;
+  h+=`<rect x="716" y="150" width="40" height="300" fill="${dbr}"/><rect x="640" y="70" width="190" height="96" rx="48" fill="${lt}"/>${dots(640,70,150,96,5,dbr,8)}`;
+  h+=`<rect x="440" y="250" width="30" height="200" fill="${dbr}"/><path d="M380,256 a76,70 0 0 1 152,0 Z" fill="${lime}"/>${dots(390,196,130,60,5,bg,8)}`;
+  // yellow bird on the branch
+  h+=`<ellipse cx="192" cy="250" rx="20" ry="18" fill="${yel}"/><path d="M208,246 l16,5 l-16,6 Z" fill="${pink}"/><circle cx="198" cy="246" r="3" fill="${dbr}"/>`;
+  // river and boat
+  h+=`<path d="M560,250 C600,320 540,380 500,520 L740,520 C700,400 680,320 640,250 Z" fill="${blue}"/><path d="M580,300 q12,10 24,0 q12,-10 24,0 M548,380 q14,10 28,0 q14,-10 28,0 M640,372 q10,8 20,0 M530,470 q14,10 28,0 q14,-10 28,0 M650,476 q12,9 24,0" fill="none" stroke="${wh}" stroke-width="6" stroke-linecap="round"/>`;
+  // ground
+  h+=`<path d="M0,452 Q200,436 400,450 T800,446 V520 H0 Z" fill="${br}"/><path d="M506,440 C492,470 486,500 480,520 L748,520 C740,490 730,466 722,440 Z" fill="${blue}"/>`;
+  for(let i=0;i<14;i++){const x=r(40,470);h+=`<ellipse cx="${x.toFixed(0)}" cy="${r(466,484).toFixed(0)}" rx="${r(6,13).toFixed(0)}" ry="${r(4,7).toFixed(0)}" fill="${dbr}"/>`}
+  h+=fan(30,456,1,lt,4)+fan(450,458,.9,lt,4)+fan(770,456,1.1,lt,4);
+  h+=`<g transform="translate(618,446)"><rect x="-4" y="-150" width="8" height="120" fill="${dbr}"/><path d="M6,-150 C74,-132 74,-66 6,-46 Z" fill="${lime}"/><path d="M-92,-40 H92 C84,-4 50,6 0,6 C-50,6 -84,-4 -92,-40 Z" fill="${br}"/></g>`;
+  // flower
+  h+=`<rect x="226" y="400" width="8" height="54" fill="${dbr}"/><circle cx="230" cy="388" r="26" fill="${yel}"/><circle cx="230" cy="388" r="10" fill="${wh}"/><ellipse cx="252" cy="430" rx="14" ry="8" fill="${lime}" transform="rotate(-30 252 430)"/>`;
+  // Timmy
+  h+=`<g transform="translate(350,456)"><path d="M40,-22 C96,-14 84,-70 112,-62" fill="none" stroke="${pink}" stroke-width="9" stroke-linecap="round"/>
+   <circle cx="-36" cy="-164" r="24" fill="${pink}"/><circle cx="36" cy="-164" r="24" fill="${pink}"/>
+   <ellipse cx="-20" cy="-4" rx="20" ry="10" fill="${pink}"/><ellipse cx="20" cy="-4" rx="20" ry="10" fill="${pink}"/>
+   <ellipse cx="0" cy="-56" rx="48" ry="56" fill="${wh}"/><ellipse cx="-46" cy="-66" rx="12" ry="20" fill="${wh}" transform="rotate(24 -46 -66)"/><ellipse cx="46" cy="-66" rx="12" ry="20" fill="${wh}" transform="rotate(-24 46 -66)"/>
+   <circle cx="0" cy="-128" r="44" fill="${wh}"/><rect x="-36" y="-98" width="72" height="18" rx="9" fill="${yel}"/><path d="M16,-84 l16,40 l-22,-6 Z" fill="${yel}"/>
+   <circle cx="-15" cy="-134" r="4.6" fill="${dbr}"/><circle cx="15" cy="-134" r="4.6" fill="${dbr}"/><circle cx="0" cy="-122" r="5.5" fill="#ff5a6e"/><path d="M-12,-112 Q0,-100 12,-112" fill="none" stroke="${dbr}" stroke-width="4.5" stroke-linecap="round"/></g>`;
+  return h+'</g></g></svg>';
+}
+/* ================= Reference 2: geometric shapes, one even outline ================= */
+function sceneGeo(){
+  const O='#5a2a22',bg='#a3cf62',dg='#5f7a4a',mg='#7fae45',or='#f27d52',pk='#f3b3d0',br='#8a5a3c',dbr='#6b3a2a',tan='#c49a6c';
+  const fan=(x,y,s,c)=>`<path transform="translate(${x},${y}) scale(${s})" d="M-70,0 C-110,-40 -80,-80 -44,-52 C-60,-100 -10,-110 0,-66 C10,-110 60,-100 44,-52 C80,-80 110,-40 70,0 Z" fill="${c}"/>`;
+  const apple=(x,y)=>`<path d="M${x},${y-24} v-12" fill="none"/><path d="M${x},${y-22} c14,-10 30,2 26,22 c-4,20 -18,24 -26,18 c-8,6 -22,2 -26,-18 c-4,-20 12,-32 26,-22 Z" fill="${or}"/>`;
+  let h=`<svg viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg"><defs><filter id="geog"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="6"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .2  0 0 0 0 .12  0 0 0 .6 0"/></filter><clipPath id="geor"><path d="M540,250 C580,320 520,390 480,540 L740,540 C700,400 660,320 620,250 Z"/></clipPath></defs>
+   <rect width="800" height="520" fill="${bg}"/><g stroke="${O}" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">`;
+  // pink dome tree and round tree at the back
+  h+=`<rect x="690" y="300" width="30" height="170" fill="${or}"/><path d="M640,320 V170 a65,65 0 0 1 130,0 V320 Z" fill="${pk}"/><path d="M705,105 v-12" fill="none"/>`;
+  h+=`<rect x="452" y="300" width="26" height="170" fill="${br}"/><circle cx="465" cy="270" r="56" fill="${mg}"/><path d="M430,290 a40,40 0 0 1 20,-56" fill="none"/>`;
+  // main tree: striped trunk, two stacked canopies, apples
+  h+=`<rect x="110" y="230" width="150" height="250" fill="${pk}"/><rect x="135" y="230" width="25" height="250" fill="${br}"/><rect x="185" y="230" width="25" height="250" fill="${br}"/><rect x="235" y="230" width="25" height="250" fill="${br}"/>`;
+  h+=`<rect x="90" y="46" width="190" height="110" rx="55" fill="${dg}"/><rect x="30" y="130" width="310" height="120" rx="60" fill="${dg}"/><path d="M92,150 Q110,140 128,150 M242,150 Q260,140 278,150" fill="none" stroke="${dg}" stroke-width="9"/>`;
+  h+=apple(100,200)+apple(270,206)+apple(190,104);
+  // river with scalloped waves
+  h+=`<path d="M540,250 C580,320 520,390 480,540 L740,540 C700,400 660,320 620,250 Z" fill="${pk}"/><g clip-path="url(#geor)" fill="none">`;
+  for(let y=290;y<540;y+=44){let d=`M440,${y}`;for(let x=440;x<780;x+=36)d+=` q18,20 36,0`;h+=`<path d="${d}"/>`}
+  h+=`</g>`;
+  // mounds and plants
+  h+=`<path d="M-20,520 a110,70 0 0 1 220,0 Z" fill="${dbr}"/><path d="M330,520 a80,48 0 0 1 160,0 Z" fill="${br}"/>`+fan(60,470,.7,mg)+fan(760,500,.9,mg)+`<path d="M410,474 v-26 M410,452 c-22,2 -26,-18 -26,-18 c18,-4 26,6 26,18 c0,-12 8,-22 26,-18 c0,0 -4,20 -26,18" fill="${mg}"/>`;
+  // boat
+  h+=`<g transform="translate(606,440)"><path d="M0,-30 V-150" fill="none"/><path d="M6,-146 C76,-128 76,-62 6,-42 Z" fill="${mg}"/><path d="M10,-136 C40,-112 40,-78 10,-52" fill="none"/><path d="M-92,-34 H92 Q92,10 0,10 Q-92,10 -92,-34 Z" fill="${or}"/><path d="M-88,-16 H88" fill="none"/></g>`;
+  // Timmy
+  h+=`<g transform="translate(340,470)"><path d="M40,-18 q54,-4 46,-52 q-4,-22 -24,-14" fill="none"/>
+   <circle cx="-34" cy="-178" r="20" fill="${tan}"/><circle cx="34" cy="-178" r="20" fill="${tan}"/><circle cx="-34" cy="-178" r="9" fill="${pk}" stroke="none"/><circle cx="34" cy="-178" r="9" fill="${pk}" stroke="none"/>
+   <rect x="-44" y="-116" width="88" height="116" rx="42" fill="${tan}"/><rect x="-50" y="-174" width="100" height="84" rx="42" fill="${tan}"/>
+   <rect x="-46" y="-102" width="92" height="17" rx="8.5" fill="${or}"/><path d="M18,-86 l14,36 l-20,-5 Z" fill="${or}"/>
+   <path d="M-44,-66 q-20,8 -16,30 M44,-66 q20,8 16,30 M-22,0 a12,10 0 0 1 22,0 a12,10 0 0 1 22,0" fill="none"/>
+   <circle cx="-9" cy="-136" r="3" fill="${O}" stroke="none"/><circle cx="9" cy="-136" r="3" fill="${O}" stroke="none"/><path d="M-5,-127 q5,5 10,0" fill="none" stroke-width="2.6"/></g>`;
+  h+=`</g><rect width="800" height="520" filter="url(#geog)" opacity=".28" style="mix-blend-mode:multiply"/>`;
+  return h+'</svg>';
+}
+document.getElementById('sc').innerHTML=sceneCut();document.getElementById('sgeo').innerHTML=sceneGeo();
+for(const L of [1,2,3]) document.getElementById('s'+L).innerHTML=scene(L);
+// ?only=3 shows a single style full width, so each can sit in its own tab
+const only=+new URLSearchParams(location.search).get('only');
+if(only){const secs=[...document.querySelectorAll('section')];secs.forEach((x,i)=>{if(i!==only-1)x.remove()});document.querySelector('h1').remove();document.querySelector('.lead').remove();
+  document.querySelector('main').style.maxWidth='1500px';document.title=secs[only-1].querySelector('h2').textContent;}
+</script>
+</body>
+</html>

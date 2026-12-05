@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>And Then…</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3b2f2a;--paper:#f6ecd9;--paper2:#fffaf0;--red:#d9644a;
+  --serif:'Fraunces',Georgia,'Iowan Old Style',serif;--hand:'Caveat','Bradley Hand','Chalkboard SE',cursive}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--serif)}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;padding:0}
+
+/* ---------- stage ---------- */
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;
+  --ground:#6cbb48;--hill:#3f8f4a;--hill2:#2f7a42;--px:0}
+#stage[data-weather=rain],#stage[data-weather=storm]{--sky:#aebdc0}
+#stage[data-weather=storm]{--sky:#93a3a9}
+#stage[data-place=seaside]{--ground:#ecd9a6}
+#stage[data-place=forest]{--ground:#5aa844;--hill:#2f7a42}
+#stage[data-weather=snow]{--ground:#f4f7f5;--hill:#dfe8e6;--hill2:#cfdcd9}
+#sky{fill:url(#skyG)}
+.hill{fill:var(--hill);transition:fill 2.5s}.hill2{fill:var(--hill2);transition:fill 2.5s}
+#ground{fill:var(--ground);transition:fill 2.5s}
+#far{transform:translate(calc(var(--px)*-10px),0)}
+#clouds{transform:translate(calc(var(--px)*-22px),0)}
+#celestial{transform:translate(calc(var(--px)*-5px),0)}
+.cloud{animation:drift 46s ease-in-out infinite alternate;fill:#fffaf0;opacity:.9}
+.cloud:nth-child(2){animation-duration:60s;animation-delay:-20s}.cloud:nth-child(3){animation-duration:52s;animation-delay:-35s}
+@keyframes drift{from{transform:translateX(-50px)}to{transform:translateX(70px)}}
+#sun{transition:opacity 2.5s}#rays{animation:spin 80s linear infinite;transform-origin:1290px 160px}
+@keyframes spin{to{transform:rotate(360deg)}}
+#stage[data-weather=rain] #sun,#stage[data-weather=storm] #sun,#stage[data-weather=snow] #sun,#stage[data-time=night] #sun{opacity:0}
+#stage[data-weather=rain] .cloud,#stage[data-weather=storm] .cloud{fill:#dfe3e2}
+.env{opacity:0;transition:opacity 2.2s;pointer-events:none}
+#stage[data-place=farm] .env.farm,#stage[data-place=forest] .env.forest,#stage[data-place=seaside] .env.seaside,
+#stage[data-place=mountain] .env.mountain,#stage[data-place=meadow] .env.meadow{opacity:1}
+#path{opacity:0;transition:opacity 2s}#stage[data-mode=adventure] #path{opacity:1}
+#river{opacity:0;transition:opacity 1.8s}
+#stage[data-river] #river{opacity:1}
+#riverFill{fill:url(#rivG)}
+#stage[data-river=frozen] #riverFill{fill:#eaf5f8}
+#stage[data-river=dry] #riverFill{fill:#d9c39a}
+.wave{fill:none;stroke:#fffaf0;stroke-width:4;stroke-linecap:round;stroke-dasharray:26 44;animation:flow 2.4s linear infinite;opacity:.8}
+#stage[data-river=frozen] .wave,#stage[data-river=dry] .wave{animation:none;opacity:.25}
+@keyframes flow{to{stroke-dashoffset:-70}}
+#school{opacity:0;transition:opacity 2.5s}#stage[data-school] #school{opacity:1}
+
+/* entities */
+.ent{transition:transform 1.3s cubic-bezier(.5,0,.3,1),opacity .6s}
+.ent.gone{opacity:0}
+.pop{transition:transform .55s cubic-bezier(.3,1.7,.5,1)}
+.pop.in{transform:scale(0)}
+.bob{animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.ent.talking .bob{animation:talk .32s ease-in-out infinite}
+@keyframes talk{0%,100%{transform:translateY(0) rotate(-2.5deg)}50%{transform:translateY(-7px) rotate(2.5deg)}}
+.ent.jump .bob{animation:jump .75s cubic-bezier(.3,0,.4,1) 2}
+@keyframes jump{50%{transform:translateY(-110px)}}
+.art *{stroke:#4a3428;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.art .ns,.art text{stroke:none}
+.art .shadowblob{fill:var(--ink);opacity:0;transition:opacity .9s}
+.art .real{transition:opacity .9s}
+.art.imagining .shadowblob{opacity:.72;animation:pulse 1s ease-in-out infinite}
+.art.imagining .real{opacity:0}
+@keyframes pulse{50%{opacity:.5}}
+.tag{font-family:var(--hand);font-size:28px;text-anchor:middle;fill:#fffaf0;font-weight:700;paint-order:stroke;stroke:#1f4a2c;stroke-width:5px;stroke-linejoin:round}
+
+/* weather */
+#rain,#snow,#wind{display:none}
+#stage[data-weather=rain] #rain,#stage[data-weather=storm] #rain,#stage[data-weather=snow] #snow,
+#stage[data-weather=wind] #wind,#stage[data-weather=storm] #wind{display:block;animation:fadein 1.6s both}
+@keyframes fadein{from{opacity:0}}
+#rain line{stroke:#6f8fa3;stroke-width:3;stroke-linecap:round;opacity:.65;animation:fall .8s linear infinite}
+@keyframes fall{to{transform:translate(-300px,1000px)}}
+#snow circle{fill:#fff;animation:snowfall 7s linear infinite}
+@keyframes snowfall{to{transform:translate(60px,980px)}}
+#wind path{fill:none;stroke:#fffaf0;stroke-width:4;stroke-linecap:round;opacity:.7;animation:gust 2.8s ease-in infinite}
+@keyframes gust{from{transform:translateX(-500px);opacity:0}30%{opacity:.7}to{transform:translateX(1900px);opacity:0}}
+#dark{opacity:0;transition:opacity 3s;mix-blend-mode:multiply;pointer-events:none}
+#stage[data-time=night] #dark{opacity:.62}
+#stage[data-weather=rain] #dark,#stage[data-weather=storm] #dark{opacity:.16}
+#stage[data-time=night][data-weather] #dark{opacity:.62}
+#nightsky{opacity:0;transition:opacity 3s}#stage[data-time=night] #nightsky{opacity:1}
+#nightsky circle{fill:#fff6d8;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.3}}
+#glow{opacity:0;transition:opacity 2s,transform 1.3s;mix-blend-mode:screen;pointer-events:none}
+#stage[data-glow] #glow{opacity:.5}
+#flash{opacity:0;fill:#fff;pointer-events:none}#flash.on{animation:flash .5s}
+@keyframes flash{10%{opacity:.8}30%{opacity:.1}45%{opacity:.6}100%{opacity:0}}
+
+/* paper */
+#paper{position:fixed;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.55;
+  background:radial-gradient(ellipse at center,transparent 55%,rgba(120,84,40,.28) 100%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .32  0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='320' height='320' fill='%23f6ecd9'/%3E%3Crect width='320' height='320' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- storybook text ---------- */
+#narration{position:fixed;top:calc(5.5vh + 34px);left:50%;transform:translateX(-50%);width:min(900px,78vw);text-align:center;
+  font:italic 400 clamp(22px,2.7vw,38px)/1.25 var(--serif);text-wrap:balance;opacity:0;transition:opacity 1s,color 2s;pointer-events:none}
+#narration.on{opacity:1}
+body.night #narration,body.night #objective,body.night #controls{color:#f7ecd4}
+#objective{position:fixed;top:22px;left:26px;font:700 24px var(--hand);opacity:0;transition:opacity 1s,color 2s}
+#objective.on{opacity:.9}#objective.done{text-decoration:line-through;text-decoration-thickness:2px}
+#controls{position:fixed;top:20px;right:26px;display:flex;gap:18px;font:700 23px var(--hand);opacity:.75;transition:color 2s}
+#controls button:hover{color:var(--red)}#controls button.off{text-decoration:line-through}
+#caption{position:fixed;left:50%;bottom:96px;transform:translate(-50%,14px) rotate(-.4deg);width:min(720px,84vw);
+  background:var(--paper2);border:2.5px solid var(--ink);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;
+  padding:14px 30px 18px;text-align:center;opacity:0;transition:opacity .5s,transform .5s;pointer-events:none;box-shadow:4px 5px 0 rgba(59,47,42,.14)}
+#caption.on{opacity:1;transform:translate(-50%,0) rotate(-.4deg)}
+#who{font:600 13px var(--serif);letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+#line{font:400 clamp(20px,2.1vw,28px)/1.3 var(--serif);text-wrap:balance}
+#dock{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:min(620px,84vw);text-align:center}
+#status{font:700 24px var(--hand);display:block;margin-bottom:2px;transition:color 2s;min-height:30px}
+#status i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-right:8px;animation:breathe 1.8s ease-in-out infinite}
+#status.off i{background:#9b8f84;animation:none}
+@keyframes breathe{50%{transform:scale(1.7);opacity:.5}}
+#interim{font:italic 18px var(--serif);opacity:.7}
+#say{width:100%;background:rgba(255,250,240,.82);border:0;border-bottom:2.5px solid var(--ink);border-radius:8px 8px 0 0;
+  padding:8px 14px;text-align:center;font:400 19px var(--serif);outline:none}
+#say::placeholder{color:#8d7f72;font-style:italic}
+#say:focus{background:var(--paper2)}
+
+.fast *{transition-duration:0s!important}
+/* ---------- start + end ---------- */
+.page{position:fixed;inset:0;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:40px;transition:opacity 1.2s;z-index:20;overflow:auto}
+.page.hide{opacity:0;pointer-events:none}
+.page::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.55;background:inherit}
+h1{font:italic 600 clamp(64px,11vw,150px)/1 var(--serif);margin:0;letter-spacing:-.02em}
+.sub{font:700 clamp(24px,2.6vw,34px) var(--hand);margin:10px 0 46px;color:#6d5d52}
+.modes{display:flex;gap:26px;flex-wrap:wrap;justify-content:center}
+.mode{width:280px;padding:26px 24px 28px;border:2.5px solid var(--ink);background:var(--paper2);text-align:center;
+  border-radius:255px 18px 225px 18px/18px 225px 18px 255px;box-shadow:5px 6px 0 rgba(59,47,42,.14);transition:transform .25s}
+.mode:nth-child(2){border-radius:18px 225px 18px 255px/255px 18px 225px 18px}
+.mode:hover{transform:translateY(-4px) rotate(-.6deg)}
+.mode b{display:block;font:italic 600 34px var(--serif);margin-bottom:8px}
+.mode span{font:400 17px/1.4 var(--serif);color:#5d4f46}
+.fine{margin-top:40px;font:400 14px/1.6 var(--serif);color:#7b6c60;max-width:640px}
+.fine button{text-decoration:underline;font-style:italic}
+#end{justify-content:flex-start;padding-top:9vh}
+#end h2{font:italic 600 clamp(48px,7vw,96px) var(--serif);margin:0 0 26px}
+#recap{max-width:680px;text-align:left;font:400 20px/1.55 var(--serif)}
+#recap p{margin:0 0 12px}#recap .d{font-style:italic;color:#6d5d52}#recap b{color:var(--red);font-weight:600;letter-spacing:.06em;font-size:.8em;text-transform:uppercase}
+#again{margin:28px 0 60px;font:700 30px var(--hand);text-decoration:underline}
+
+/* ---------- behind the curtain ---------- */
+#curtain{position:fixed;top:0;right:0;bottom:0;width:min(470px,96vw);background:#fbf5e8;border-left:2.5px solid var(--ink);z-index:30;
+  transform:translateX(102%);transition:transform .35s;display:flex;flex-direction:column;font:13px/1.45 ui-sans-serif,system-ui,sans-serif}
+#curtain.open{transform:none}
+#curtain header{padding:14px 18px 0;display:flex;align-items:baseline;gap:10px}
+#curtain header b{font:italic 600 22px var(--serif)}
+#curtain header em{font:600 10px ui-sans-serif,system-ui;letter-spacing:.14em;color:var(--red);border:1.5px solid var(--red);padding:2px 6px;border-radius:3px;font-style:normal}
+#curtain header button{margin-left:auto;font-size:22px}
+#tabs{display:flex;gap:4px;padding:12px 18px 0;border-bottom:1.5px solid var(--ink)}
+#tabs button{padding:6px 12px;border:1.5px solid var(--ink);border-bottom:0;border-radius:6px 6px 0 0;background:#efe5d0;font-weight:600}
+#tabs button.on{background:#fbf5e8;position:relative;top:1.5px}
+.tab{display:none;flex:1;overflow:auto;padding:14px 18px 30px}.tab.on{display:block}
+.note{color:#7b6c60;margin:0 0 12px}
+.ops{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.ops button,.copy{border:1.5px solid var(--ink);border-radius:5px;padding:4px 9px;background:#fff;font-weight:600}
+.ops button:disabled{opacity:.35;cursor:default}
+.turn{border-top:1px dashed #b9a98f;padding:9px 0}
+.turn q{font:italic 15px var(--serif);display:block;margin-bottom:5px}
+.ev{font:11.5px/1.5 ui-monospace,Menlo,monospace;display:block;white-space:pre-wrap;word-break:break-word}
+.ev i{font-style:normal;color:#fff;background:#6f8fa3;border-radius:3px;padding:0 4px;margin-right:5px;font-size:10px}
+.ev i.d{background:var(--red)}
+#world{font:11.5px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;margin:0}
+.grp{font:italic 600 17px var(--serif);margin:18px 0 6px}
+.item{border-top:1px dashed #b9a98f;padding:8px 0}
+.item .t{font-weight:600;font-size:13.5px}
+.item .s{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:1px 6px;margin-right:6px;color:#fff}
+.s.works{background:#5f8f55}.s.faked{background:#c98a2b}.s.missing{background:#9b8f84}
+.item .n{color:#6d5d52;margin:3px 0 6px}
+.vote{display:flex;gap:5px}
+.vote button{border:1.5px solid var(--ink);border-radius:20px;padding:1px 10px;font-size:12px;font-weight:600;background:#fff}
+.vote button.on{background:var(--ink);color:#fff}
+#tally{position:sticky;top:-14px;background:#fbf5e8;padding:8px 0;display:flex;align-items:center;gap:10px;font-weight:600;z-index:1}
+#tally .copy{margin-left:auto}
+.q{border-top:1px dashed #b9a98f;padding:8px 0}.q b{display:block}
+#narration,#objective,#controls,#status,#interim,#timing{color:#fffaf0;text-shadow:0 1px 3px rgba(15,40,80,.9),0 2px 14px rgba(15,40,80,.65)}
+#timing{font:12px/1.4 ui-monospace,Menlo,monospace;margin-top:6px;min-height:17px}
+.ev.tm{color:#7b6c60;margin-top:3px}
+#skyTint{opacity:0;fill:#7f8b96;transition:opacity 2.5s,fill 2.5s;pointer-events:none}
+#stage[data-weather=rain] #skyTint{opacity:.62}#stage[data-weather=storm] #skyTint{opacity:.84}
+#stage[data-weather=snow] #skyTint{opacity:.78;fill:#e6ecef}
+#grass,#gshadeP,#fg,.ridge,#glints{transition:opacity 2.5s}
+#stage[data-weather=snow] #grass,#stage[data-weather=snow] #fg,#stage[data-place=seaside] #grass,#stage[data-place=seaside] #fg{opacity:0}
+#stage[data-weather=snow] .ridge{opacity:.25}#stage[data-weather=snow] #gshadeP,#stage[data-place=seaside] #gshadeP{opacity:.2}
+#stage[data-river=frozen] #glints,#stage[data-river=dry] #glints{opacity:0}
+/* ---------- switchable drawing styles ---------- */
+#altsky{display:none}.asun{transition:opacity 2.5s}
+#stage[data-weather] .asun,#stage[data-time=night] .asun{opacity:0}
+#stage:not([data-style=gh]) .gh,#stage:not([data-style=gh]) #clouds,#stage:not([data-style=gh]) #sun,#stage:not([data-style=gh]) #grass,#stage:not([data-style=gh]) #gshadeP,#stage:not([data-style=gh]) #fg,#stage:not([data-style=gh]) #ridge,#stage:not([data-style=gh]) #glints{display:none}
+#stage:not([data-style=gh]) #altsky{display:block}
+#stage[data-style=geo]{--ground:#a3cf62;--hill:#7fae45;--hill2:#5f7a4a}
+#stage[data-style=geo] [filter]{filter:none}
+#stage[data-style=geo] #sky{fill:#d3ebaa}
+#stage[data-style=geo] .hill,#stage[data-style=geo] .hill2,#stage[data-style=geo] #ground,#stage[data-style=geo] .ac,#stage[data-style=geo] .asun{stroke:#5a2a22;stroke-width:4}
+#stage[data-style=geo] .ac{fill:#f3b3d0}#stage[data-style=geo] .asun{fill:#f27d52}#stage[data-style=geo] #path{stroke:#ecd9a2}
+#stage[data-style=geo] #riverFill{fill:#f3b3d0;stroke:#5a2a22;stroke-width:4}
+#stage[data-style=geo] .wave{stroke:#5a2a22;stroke-dasharray:none;animation:none;opacity:1}
+#stage[data-style=geo] .art *{stroke:#5a2a22;stroke-width:3.4}#stage[data-style=geo] .art .ns,#stage[data-style=geo] .art text{stroke:none}
+#stage[data-style=cut]{--ground:#00a25c;--hill:#006438;--hill2:#007a46}
+#stage[data-style=cut] #sky{fill:#008c50}#stage[data-style=cut] .ac{fill:#fff}#stage[data-style=cut] .asun{fill:#ffdc6e}#stage[data-style=cut] #path{stroke:#b5653a}
+#stage[data-style=cut] #riverFill{fill:#8fd0ee;stroke:none}#stage[data-style=cut] .wave{stroke:#fff;stroke-width:8}
+#stage[data-style=cut] .art *{stroke-width:0}#stage[data-style=cut] .art [fill=none]{stroke:#6f4e3c;stroke-width:7}
+#stage[data-weather=snow][data-style]{--ground:#f4f7f5;--hill:#dfe8e6;--hill2:#cfdcd9}
+#stage[data-place=seaside][data-style]{--ground:#ecd9a6}
+#stage[data-river=frozen][data-style] #riverFill{fill:#eaf5f8}#stage[data-river=dry][data-style] #riverFill{fill:#d9c39a}
+#stage[data-style=vec]{--ground:#2fbf8f;--hill:#1fa37a;--hill2:#178a68}
+#stage[data-style=vec] [filter="url(#wobble)"]{filter:none}
+#stage[data-style=vec] #sky{fill:#fbfaf6}#stage[data-style=vec] .ac{fill:#e6f0f3}#stage[data-style=vec] .asun{fill:#f2c94c}#stage[data-style=vec] #path{stroke:#f3e2b8}
+#stage[data-style=vec] #riverFill{fill:#45dbe8;stroke:none}#stage[data-style=vec] .wave{stroke:#22bccc;stroke-width:5;stroke-dasharray:70 110}
+#stage[data-style=vec] .art *{stroke:none}#stage[data-style=vec] .art [fill=none]{stroke:#1f3a5f;stroke-width:4}
+body[data-style=vec]:not(.night) #narration,body[data-style=vec]:not(.night) #objective,body[data-style=vec]:not(.night) #controls{color:#1f3a5f;text-shadow:none}
+#frame{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 0 0 #6f4e3c;transition:box-shadow .6s}
+body[data-style=vec] #paper{opacity:.22}
+#bclouds,#canopy,#dashes,#chalk,#mottle{display:none;pointer-events:none}
+#stage[data-style=bold]{--ground:#3cb043;--hill:#46b94c;--hill2:#3aa842}
+#stage[data-style=bold] #sky{fill:#5aa3dd}#stage[data-style=bold] .ac{display:none}#stage[data-style=bold] #bclouds,#stage[data-style=bold] #chalk,#stage[data-style=bold] #mottle{display:block}
+#stage[data-style=bold] .asun{fill:#ffd23f;stroke:#111;stroke-width:5}#stage[data-style=bold] #path{stroke:#f5d68a}
+#stage[data-style=bold] .hill,#stage[data-style=bold] .hill2,#stage[data-style=bold] #ground{stroke:#111;stroke-width:5}
+#stage[data-style=bold] #riverFill{fill:#4aa3df;stroke:#111;stroke-width:5}#stage[data-style=bold] .wave{stroke:#fff}
+#stage[data-style=bold] .art *{stroke:#111;stroke-width:4.5}#stage[data-style=bold] .art .ns,#stage[data-style=bold] .art text{stroke:none}
+body[data-style=bold] #paper{opacity:.2}
+#stage[data-style=doodle]{--ground:#19a06a;--hill:#1f8a62;--hill2:#178059}
+#stage[data-style=doodle] #sky{fill:#8fd3f0}#stage[data-style=doodle] #altsky,#stage[data-style=doodle] #flowers{display:none}#stage[data-style=doodle] #canopy,#stage[data-style=doodle] #dashes{display:block}
+#stage[data-style=doodle] #path{stroke:#d9e7c8}#stage[data-style=doodle] .hill,#stage[data-style=doodle] .hill2,#stage[data-style=doodle] #ground{stroke:#151515;stroke-width:4}
+#stage[data-style=doodle] #riverFill{fill:#7fcdf0;stroke:#151515;stroke-width:4}#stage[data-style=doodle] .wave{stroke:#fff}
+#stage[data-style=doodle] .art *{stroke:#151515;stroke-width:3.6}#stage[data-style=doodle] .art .ns,#stage[data-style=doodle] .art text{stroke:none}
+body[data-style=doodle] #paper{opacity:.15}
+#moon{transition:opacity 2s}#stage[data-moon=gone] #moon,#stage[data-moon=cloud] #moon{opacity:0}
+#mglow,#moonglow{opacity:0;transition:opacity 2.5s;mix-blend-mode:screen;pointer-events:none}
+#stage[data-mglow] #mglow{opacity:.9;animation:pulse 2.4s ease-in-out infinite}
+#stage[data-lit] #moonglow{opacity:.85}#stage[data-lit] #dark{opacity:.22!important}
+#choices{position:fixed;left:50%;bottom:118px;transform:translateX(-50%);display:flex;gap:14px;opacity:0;pointer-events:none;transition:opacity .4s;z-index:4}
+body.choosing #choices{opacity:1;pointer-events:auto}
+.choice{position:relative;width:150px;padding:10px 8px 12px;background:var(--paper2);border:2.5px solid var(--ink);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;
+  box-shadow:4px 5px 0 rgba(59,47,42,.2);text-align:center;transition:transform .2s;animation:dealt .5s cubic-bezier(.3,1.5,.5,1) both}
+.choice:nth-child(even){border-radius:18px 225px 18px 255px/255px 18px 225px 18px}
+.choice:nth-child(2){animation-delay:.08s}.choice:nth-child(3){animation-delay:.16s}.choice:nth-child(4){animation-delay:.24s}
+@keyframes dealt{from{transform:translateY(40px) rotate(4deg);opacity:0}}
+.choice:hover{transform:translateY(-5px) rotate(-1.2deg)}
+.choice i{display:block;font-style:normal;font-size:40px;line-height:1.15}
+.choice span{font:600 16px/1.2 var(--serif)}
+.choice em{position:absolute;top:6px;left:12px;font:700 15px var(--hand);opacity:.45;font-style:normal}
+body.choosing #caption{bottom:auto;top:96px}
+body.choosing #narration{opacity:0}
+#styleName{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:5;background:rgba(255,250,240,.9);border:1.5px solid var(--ink);border-radius:20px;
+  padding:4px 14px 5px;font:600 14px var(--serif);letter-spacing:.02em;color:var(--ink);box-shadow:2px 3px 0 rgba(59,47,42,.15);white-space:nowrap}
+#styleName b{color:var(--red);font-weight:600;margin-right:6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+#styleName:hover{background:#fff}
+body[data-style=cut] #frame{box-shadow:inset 0 0 0 14px #6f4e3c}
+/* ---------- voice first, touch first (iPad) ---------- */
+#narration{top:calc(4vh + 40px);font-size:clamp(20px,2.3vw,32px);width:min(820px,80vw)}
+.w{transition:color .15s,background .15s;border-radius:4px}
+.w.on{color:var(--red);background:rgba(255,220,120,.35)}
+#narration .w.on{color:#ffe08a;background:none}
+body[data-style=vec]:not(.night) #narration .w.on{color:var(--red)}
+#caption{left:0;top:0;bottom:auto;width:auto;max-width:min(440px,78vw);min-width:180px;padding:10px 22px 13px;transform:translateY(10px) scale(.96);transform-origin:var(--tx,50%) 100%;
+  border-radius:28px;transition:opacity .3s,transform .3s}
+#caption.on{transform:none}
+#caption::after{content:"";position:absolute;left:var(--tx,50%);bottom:-15px;width:24px;height:24px;margin-left:-12px;background:var(--paper2);
+  border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg) skew(10deg,10deg);border-radius:0 0 6px 0}
+#caption.free::after{display:none}
+#who{font-size:11px;margin-bottom:2px}
+#line{font-size:clamp(19px,1.9vw,25px);line-height:1.3}
+body.choosing #caption{top:0;bottom:auto}
+/* choices float in the open sky, big enough for small fingers */
+#choices{top:calc(4vh + 52px);bottom:auto;gap:18px}
+.choice{width:clamp(118px,13vw,160px);padding:14px 8px 14px;min-height:128px}
+.choice i{font-size:clamp(48px,5.4vw,68px);line-height:1.15;margin-bottom:4px}
+.choice span{font-size:17px}
+.choice em{display:none}
+/* dock: one big mic button, the keyboard only when asked for */
+#status,#timing{display:none}
+#dock{left:auto;right:22px;bottom:22px;transform:none;width:auto;text-align:right}
+#dockrow{display:flex;justify-content:flex-end;flex-direction:row-reverse;align-items:center;gap:14px}
+#mic{width:76px;height:76px;border-radius:50%;background:var(--paper2);color:var(--ink);border:3px solid var(--ink);box-shadow:3px 4px 0 rgba(59,47,42,.25);display:grid;place-items:center;position:relative}
+#mic.on{background:var(--red);color:#fff}
+#mic.on::before{content:"";position:absolute;inset:-10px;border-radius:50%;border:3px solid var(--red);animation:ring 1.8s ease-out infinite}
+@keyframes ring{from{transform:scale(.85);opacity:.9}to{transform:scale(1.35);opacity:0}}
+#kbd{width:44px;height:44px;border-radius:50%;background:rgba(255,250,240,.8);border:2px solid var(--ink);font-size:20px;color:var(--ink)}
+#say{display:none;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(560px,62vw)}
+body.typing #say{display:block}
+#interim{min-height:24px;margin-bottom:8px;font-size:20px;max-width:46vw;margin-left:auto}
+/* corner controls: icons with finger-sized hit areas */
+#controls{top:14px;right:16px;gap:10px;opacity:1}
+#controls button{width:46px;height:46px;border-radius:50%;background:rgba(255,250,240,.82);border:2px solid var(--ink);color:var(--ink);font:400 21px/1 system-ui,sans-serif;text-shadow:none;display:grid;place-items:center}
+#controls button.off{text-decoration:none;opacity:.55}
+#objective{top:24px;left:22px;font-size:22px}
+#styleName{top:20px}
+/* start page: pictures, not paragraphs */
+.mode{width:clamp(210px,24vw,270px);padding:22px 18px 24px}
+.mode i{display:block;font-style:normal;font-size:56px;line-height:1.1;margin-bottom:6px}
+.mode b{font-size:30px;margin-bottom:4px}.mode span{font-size:18px}
+/* stage mode: nothing but the story (P to toggle, or ?stage=1) */
+body.stage #styleName,body.stage #controls [data-a=curtain],body.stage #kbd,body.stage #objective{display:none}
+#rtLabel{position:fixed;left:16px;bottom:18px;z-index:6;display:none;background:rgba(255,250,240,.92);border:1.5px solid var(--ink);border-radius:18px;padding:5px 12px;font:13px/1.3 system-ui,sans-serif;color:var(--ink)}
+#rtLabel.on{display:block} #rtLabel b{color:#fff;background:var(--red);border-radius:9px;padding:1px 7px;margin-right:6px;font-size:11px;letter-spacing:.1em}
+body.live #mic{display:none} body.live #say{display:block} body.live.el #mic{display:grid}
+</style>
+</head>
+<body>
+
+<svg id="stage" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" data-place="meadow" data-time="day">
+  <defs>
+    <filter id="wobble" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3"/>
+    </filter>
+    <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f6fc4"/><stop offset=".38" stop-color="#5fa8e4"/><stop offset=".66" stop-color="#cfe9f4"/></linearGradient>
+    <radialGradient id="sunG"><stop offset="0" stop-color="#fffbe0"/><stop offset=".25" stop-color="#fff3b0" stop-opacity=".7"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="rivG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6f2"/><stop offset=".35" stop-color="#4f9fd8"/><stop offset="1" stop-color="#1f5fa8"/></linearGradient>
+    <linearGradient id="gshade" gradientUnits="userSpaceOnUse" x1="0" y1="560" x2="0" y2="900"><stop offset="0" stop-color="#d9f27a" stop-opacity=".4"/><stop offset="1" stop-color="#0f5a3a" stop-opacity=".42"/></linearGradient>
+    <linearGradient id="hazeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dff0f6" stop-opacity="0"/><stop offset="1" stop-color="#dff0f6" stop-opacity=".85"/></linearGradient>
+    <filter id="stip" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".95" numOctaves="2" seed="2" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  9 0 0 0 -4.3" result="sp"/><feComposite in="sp" in2="SourceAlpha" operator="in"/></filter>
+    <linearGradient id="stipG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".6" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <clipPath id="vecBody"><ellipse cx="0" cy="-44" rx="38" ry="42"/><circle cx="0" cy="-100" r="34"/></clipPath>
+    <clipPath id="vecTree"><circle cx="0" cy="-150" r="58"/></clipPath>
+    <clipPath id="vecHull"><path d="M-104,-46 L104,-46 C96,-10 66,0 0,0 C-66,0 -96,-10 -104,-46 Z"/></clipPath>
+    <filter id="chalkF" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1 .4" numOctaves="2" seed="9" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  8 0 0 0 -4.5"/></filter>
+    <filter id="mottleF" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004 .018" numOctaves="4" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.6 0 0 0 -1.25"/></filter>
+    <radialGradient id="glowG"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".5" stop-color="#b98a3a"/><stop offset="1" stop-color="#000"/></radialGradient>
+  </defs>
+  <rect id="sky" width="1600" height="900"/>
+  <g id="celestial"><g id="sun"><g id="rays"></g><circle cx="1290" cy="150" r="240" fill="url(#sunG)"/><circle cx="1290" cy="150" r="42" fill="#fffbe6"/></g></g>
+  <g id="clouds"><g class="cloud" id="cl1"></g><g class="cloud" id="cl2"></g><g class="cloud" id="cl3"></g></g>
+  <rect class="gh" x="-100" y="380" width="1800" height="200" fill="url(#hazeG)"/>
+  <g id="altsky"><circle class="asun" cx="1290" cy="160" r="62"/>
+    <g class="cloud"><rect class="ac" x="250" y="92" width="170" height="84" rx="42"/><rect class="ac" x="170" y="136" width="320" height="84" rx="42"/></g>
+    <g class="cloud"><rect class="ac" x="740" y="84" width="230" height="66" rx="33"/></g><g class="cloud"><rect class="ac" x="950" y="236" width="190" height="58" rx="29"/></g></g>
+  <g id="bclouds"></g>
+  <g id="far" filter="url(#wobble)">
+    <path d="M-40,560 L120,440 L260,500 L470,380 L650,490 L830,430 L1040,520 L1230,410 L1420,490 L1640,430 L1640,640 L-40,640 Z" fill="#7fa9d4" class="gh"/>
+    <path d="M470,380 L650,490 L570,492 Z M1230,410 L1420,490 L1330,494 Z M120,440 L260,500 L190,504 Z M830,430 L1040,520 L930,518 Z" fill="#a9c8e6" class="gh"/>
+    <rect class="gh" x="-40" y="470" width="1700" height="110" fill="url(#hazeG)" opacity=".75"/>
+    <rect id="skyTint" x="-100" y="-20" width="1800" height="700"/>
+    <g class="env mountain"><path d="M180,600 L470,250 L760,600 Z" fill="#b9b3c4"/><path d="M470,250 L410,322 L455,345 L480,318 L520,340 L532,324 Z" fill="#fffaf0"/>
+      <path d="M620,600 L940,190 L1260,600 Z" fill="#a9a3b8"/><path d="M940,190 L872,278 L915,300 L945,270 L990,296 L1010,280 Z" fill="#fffaf0"/>
+      <path d="M1100,600 L1380,300 L1660,600 Z" fill="#c2bccb"/></g>
+    <g class="env seaside"><rect x="-40" y="470" width="1700" height="140" fill="#7fbcd2"/>
+      <path d="M100,500 h90 M420,520 h120 M800,496 h80 M1130,516 h110 M1400,500 h70" stroke="#fffaf0" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+    <path class="hill" d="M-40,560 C200,460 380,500 560,540 C760,450 980,465 1180,530 C1340,476 1500,500 1640,540 L1640,640 L-40,640 Z"/>
+    <path class="hill2" d="M-40,590 C160,540 420,560 640,580 C900,530 1120,548 1320,572 C1460,552 1560,560 1640,570 L1640,660 L-40,660 Z"/>
+    <g class="ridge" id="ridge"></g>
+    <g class="env forest" id="forestBack"></g>
+    <g class="env farm"><rect x="150" y="440" width="210" height="150" fill="#c9553f" stroke="#3b2f2a" stroke-width="3"/>
+      <path d="M130,446 L255,360 L380,446 Z" fill="#8a4a3a" stroke="#3b2f2a" stroke-width="3"/>
+      <rect x="225" y="510" width="60" height="80" fill="#fffaf0" stroke="#3b2f2a" stroke-width="3"/><path d="M225,510 L285,590 M285,510 L225,590" stroke="#3b2f2a" stroke-width="3"/>
+      <path d="M430,560 V610 M520,560 V610 M610,560 V610 M700,560 V610 M790,560 V610 M410,575 H810 M410,596 H810" stroke="#8a6248" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+  </g>
+  <path id="ground" filter="url(#wobble)" d="M-40,592 C300,560 600,580 900,566 C1200,552 1400,574 1640,560 L1640,940 L-40,940 Z"/>
+  <path id="gshadeP" d="M-40,592 C300,560 600,580 900,566 C1200,552 1400,574 1640,560 L1640,940 L-40,940 Z" fill="url(#gshade)"/>
+  <g id="grass"></g>
+  <g class="env meadow" id="flowers"></g>
+  <g id="dashes" filter="url(#wobble)"></g>
+  <path id="path" filter="url(#wobble)" transform="translate(0,-26)" d="M-40,780 C300,740 600,810 900,770 C1200,730 1400,780 1640,750" stroke="#f0dca6" stroke-width="54" fill="none" stroke-linecap="round"/>
+  <g id="river" filter="url(#wobble)">
+    <path id="riverFill" d="M835,566 C860,650 770,770 720,940 L1000,940 C965,790 930,650 900,566 Z" stroke="#1f6a45" stroke-width="5"/>
+    <path id="glints" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+    <path class="wave" d="M850,640 C870,650 880,632 898,642"/><path class="wave" d="M800,730 C830,744 880,716 920,734"/>
+    <path class="wave" d="M770,830 C820,848 900,812 960,836"/>
+  </g>
+  <g id="school" filter="url(#wobble)" transform="translate(1425,668) scale(.85)">
+    <rect x="-90" y="-120" width="180" height="120" fill="#fbe9c4" stroke="#3b2f2a" stroke-width="3"/>
+    <path d="M-108,-116 L0,-190 L108,-116 Z" fill="#c9553f" stroke="#3b2f2a" stroke-width="3"/>
+    <rect x="-16" y="-232" width="32" height="48" fill="#fbe9c4" stroke="#3b2f2a" stroke-width="3"/><path d="M-24,-230 L0,-254 L24,-230 Z" fill="#c9553f" stroke="#3b2f2a" stroke-width="3"/>
+    <circle cx="0" cy="-208" r="8" fill="#f2c14e" stroke="#3b2f2a" stroke-width="3"/>
+    <rect x="-20" y="-62" width="40" height="62" rx="20" fill="#8a6248" stroke="#3b2f2a" stroke-width="3"/>
+    <rect x="-70" y="-92" width="30" height="30" fill="#bfe0ea" stroke="#3b2f2a" stroke-width="3"/><rect x="40" y="-92" width="30" height="30" fill="#bfe0ea" stroke="#3b2f2a" stroke-width="3"/>
+  </g>
+  <g class="env forest" id="forestNear"></g>
+  <g id="canopy" filter="url(#wobble)"></g>
+  <g id="entities"></g>
+  <path id="fg" fill="none" stroke="#17542f" stroke-width="6" stroke-linecap="round"/>
+  <rect id="mottle" width="1600" height="900" filter="url(#mottleF)" opacity=".3"/><rect id="chalk" width="1600" height="900" filter="url(#chalkF)" opacity=".45"/>
+  <rect id="dark" width="1600" height="900" fill="#1b2150"/>
+  <circle id="glow" r="330" fill="url(#glowG)"/>
+  <circle id="mglow" cx="940" cy="250" r="230" fill="url(#glowG)"/><circle id="moonglow" cx="1290" cy="150" r="300" fill="url(#glowG)"/>
+  <g id="nightsky"><g id="stars"></g>
+    <path id="moon" d="M1290,100 a62,62 0 1,0 40,108 a50,50 0 1,1 -40,-108 Z" fill="#fff6d8" stroke="#3b2f2a" stroke-width="3" filter="url(#wobble)"/></g>
+  <g id="rain"></g><g id="snow"></g>
+  <g id="wind"><path d="M0,220 c60,-30 120,30 200,0"/><path d="M-200,420 c60,-30 120,30 240,0" style="animation-delay:-.9s"/><path d="M-100,640 c60,-30 120,30 180,0" style="animation-delay:-1.7s"/><path d="M-300,320 c50,-24 100,24 160,0" style="animation-delay:-2.2s"/></g>
+  <rect id="flash" width="1600" height="900"/>
+</svg>
+<div id="paper"></div><div id="frame"></div>
+
+<div id="objective"></div>
+<div id="rtLabel"></div>
+<button id="styleName" data-a="style" title="Click (or press S) for the next style"></button>
+<div id="narration"></div>
+<nav id="controls">
+  <button data-a="undo" title="Undo the last thing that happened" aria-label="Undo">↶</button>
+  <button data-a="mute" title="Mute all sound" aria-label="Mute">🔊</button>
+  <button data-a="end" title="End the story" aria-label="The end">⏹</button>
+  <button data-a="curtain" title="Behind the curtain: events, world state, scope (D)" aria-label="Behind the curtain">⋯</button>
+</nav>
+<div id="caption"><div id="who"></div><div id="line"></div></div>
+<div id="choices"></div>
+<div id="dock">
+  <span id="status" class="off"><i></i><span id="statusT">…</span></span>
+  <div id="dockrow"><button id="mic" data-a="listen" aria-label="Listen"><svg viewBox="0 0 24 24" width="34" height="34"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <button id="kbd" data-a="kbd" aria-label="Type instead" title="Type instead">⌨</button></div>
+  <div id="interim"></div>
+  <input id="say" placeholder="…or type what happens next, then Enter" autocomplete="off" spellcheck="false">
+  <div id="timing"></div>
+</div>
+
+<aside id="curtain">
+  <header><b>Behind the curtain</b><em>MOCK</em><button data-a="curtain" aria-label="Close">×</button></header>
+  <div id="tabs"><button data-t="scope" class="on">Scope</button><button data-t="events">Events</button><button data-t="world">World state</button></div>
+  <div class="tab on" id="t-scope"></div>
+  <div class="tab" id="t-events">
+    <p class="note">What the story director heard, and the structured events it sent to the world. <b>Blue</b> = interpreted from your words. <b>Red</b> = the director's own move.</p>
+    <div class="ops" id="ops"></div>
+    <div id="log"></div>
+  </div>
+  <div class="tab" id="t-world"><p class="note">The persistent world. Every event edits this; the canvas only ever draws what is in here.</p><pre id="world"></pre></div>
+</aside>
+
+<section class="page" id="start">
+  <h1>And Then…</h1>
+  <div class="sub">you imagine it, the world plays along</div>
+  <div class="modes">
+    <button class="mode" data-mode="adventure"><i>🏫</i><b>Adventure</b><span>Help Timmy get to school</span></button>
+    <button class="mode" data-mode="free"><i>✏️</i><b>Free play</b><span>Make up any story</span></button>
+    <button class="mode" data-mode="moon"><i>🌙</i><b>The Missing Moon</b><span>Pick what Dimi does</span></button>
+  </div>
+  <p class="fine">Prototype · stand-in art, voices and story director · speech needs Chrome<br>
+  <button id="demo">Watch an example adventure play itself</button> · <a id="liveLink" href="?director=realtime">Live AI voice (Adventure + Free play, typing)</a> · <a id="elLink" href="?director=elevenlabs">ElevenLabs voice (talk or type, several voices)</a></p>
+</section>
+<section class="page hide" id="end"><h2>The End</h2><div id="recap"></div><button id="again">tell another story</button></section>
+
+<script>
+/* =====================================================================
+   And Then… scope prototype
+   Three engines, kept apart on purpose:
+     DIRECTOR  words -> structured events        (mock: keyword rules)
+     WORLD     events -> persistent state -> SVG (real)
+     AUDIO     state + speech -> sound           (mock: WebAudio + browser voices)
+   ===================================================================== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const an=w=>(/^[aeiou]/i.test(w)?'an ':'a ')+w;
+const INK='#3b2f2a';
+let STYLE='gh'; const STYLES=[['gh','Ghibli-inspired painted'],['geo','Geometric outline'],['cut','Flat cut-out'],['vec','Flat grain'],['bold','Bold crayon'],['doodle','Doodle line']];
+
+/* ---------------------------------------------------------------- assets */
+const DRAWN_CHAR={
+  mouse:{color:'#b8a79b',ears:'round',tail:'thin',pitch:1.75},
+  rabbit:{color:'#e9dccb',ears:'long',tail:'puff',pitch:1.35},
+  fox:{color:'#e08a4a',ears:'pointy',tail:'bushy',pitch:1.05},
+  cat:{color:'#9aa0a8',ears:'pointy',tail:'thin',pitch:1.5},
+  dog:{color:'#c99a6b',ears:'floppy',tail:'thin',pitch:.85},
+  bear:{color:'#8a6248',ears:'small',tail:'none',pitch:.25,scale:1.3},
+  frog:{color:'#8fc070',ears:'none',tail:'none',eyes:'top',pitch:.7,scale:.85},
+  pig:{color:'#f0b4b0',ears:'small',tail:'none',snout:1,pitch:1.1},
+  bird:{color:'#6fa8c9',bird:1,pitch:1.95,scale:.85}
+};
+const DRAWN_OBJ=['umbrella','boat','bridge','balloon','log','tree'];
+const EMO_CHAR={dragon:'🐉',elephant:'🐘',lion:'🦁',tiger:'🐯',horse:'🐴',cow:'🐮',duck:'🦆',unicorn:'🦄',monkey:'🐵',owl:'🦉',fish:'🐟',whale:'🐳',turtle:'🐢',snail:'🐌',bee:'🐝',butterfly:'🦋',penguin:'🐧',giraffe:'🦒',dinosaur:'🦖',robot:'🤖',ghost:'👻',fairy:'🧚',wizard:'🧙',witch:'🧙‍♀️',princess:'👸',king:'🤴',queen:'👸',alien:'👽',octopus:'🐙',crocodile:'🐊',squirrel:'🐿️',hedgehog:'🦔',sheep:'🐑',chicken:'🐔',snake:'🐍',spider:'🕷️',wolf:'🐺',deer:'🦌',kangaroo:'🦘',crab:'🦀',dolphin:'🐬',shark:'🦈',eagle:'🦅',swan:'🦢',ladybug:'🐞',mermaid:'🧜‍♀️',snowman:'☃️',goat:'🐐',beaver:'🦫',otter:'🦦',bat:'🦇',parrot:'🦜',pirate:'🏴‍☠️',farmer:'🧑‍🌾',troll:'🧌',worm:'🪱',ant:'🐜',firefly:'✨'};
+const EMO_OBJ={rocket:'🚀',car:'🚗',bus:'🚌',train:'🚂',bike:'🚲',plane:'✈️',helicopter:'🚁',ship:'🚢',kite:'🪁',ladder:'🪜',rope:'🪢',key:'🔑',door:'🚪',cake:'🎂',apple:'🍎',cheese:'🧀',carrot:'🥕',pizza:'🍕',cookie:'🍪',banana:'🍌','ice cream':'🍦',book:'📖',hat:'🎩',crown:'👑',star:'⭐',rainbow:'🌈',flower:'🌸',mushroom:'🍄',house:'🏠',castle:'🏰',tent:'⛺',drum:'🥁',guitar:'🎸',trumpet:'🎺',ball:'⚽',treasure:'💰',map:'🗺️',lantern:'🏮',flashlight:'🔦',candle:'🕯️',fire:'🔥',magnet:'🧲',wand:'🪄',sword:'🗡️',shield:'🛡️',present:'🎁',telescope:'🔭',skateboard:'🛹',sled:'🛷',parachute:'🪂',bubble:'🫧',boot:'🥾',pumpkin:'🎃',egg:'🥚',honey:'🍯',bone:'🦴',leaf:'🍃',feather:'🪶',rock:'🪨',bell:'🔔',clock:'⏰',phone:'📱',camera:'📷',bed:'🛏️',chair:'🪑',bathtub:'🛁',bucket:'🪣',tractor:'🚜',scarf:'🧣',coat:'🧥',glasses:'👓',backpack:'🎒',pencil:'✏️',letter:'✉️',spoon:'🥄',broom:'🧹',axe:'🪓',saw:'🪚',hammer:'🔨',straw:'🥤',sponge:'🧽',surfboard:'🏄',cloud:'☁️',bread:'🍞',sandwich:'🥪',strawberry:'🍓',lollipop:'🍭',shell:'🐚',anchor:'⚓',wheel:'🛞',trampoline:'🤸',slide:'🛝',swing:'🛝',catapult:'🏹',cannon:'💥',jetpack:'🚀',wings:'🪽',carpet:'🧞',submarine:'🤿',lamp:'💡',torch:'🔦'};
+const ALIAS={bunny:'rabbit',hare:'rabbit',mice:'mouse',kitten:'cat',kitty:'cat',puppy:'dog',piglet:'pig',toad:'frog',sparrow:'bird',robin:'bird',birdie:'bird',
+  leaves:'leaf',wolves:'wolf',raft:'boat',sailboat:'boat',canoe:'boat',gift:'present',stone:'rock',bicycle:'bike',airplane:'plane',aeroplane:'plane',spaceship:'rocket',
+  dino:'dinosaur',pony:'horse',chick:'chicken',hen:'chicken',lamb:'sheep',chest:'treasure',trunk:'log',fireflies:'firefly',fairies:'fairy',butterflies:'butterfly',
+  ponies:'horse',geese:'duck',goose:'duck',fishes:'fish',boots:'boot',lorry:'bus',truck:'bus',taxi:'car',branch:'log',stick:'log'};
+const BIG=new Set(['bridge','boat','log','tree','house','castle','tent','car','bus','train','plane','ship','rocket','bed','bathtub','tractor','helicopter','door','trampoline','slide','swing','cannon','catapult','submarine','rainbow','cloud']);
+const COLORS={red:'#d9644a',blue:'#6fa8c9',green:'#8fbf6a',yellow:'#f2c14e',pink:'#f0a9b8',purple:'#a88bc9',orange:'#e8954a',white:'#fbf7ee',black:'#55494c',brown:'#9a6b4a',grey:'#a3a3a8',gray:'#a3a3a8',golden:'#e3b341',gold:'#e3b341'};
+const STOP=new Set(['time','day','lot','bit','while','moment','way','idea','plan','look','walk','nap','problem','friend','adventure','story','trip','journey','noise','sound','help','path','road','river','water','school','other','side','end','thing','place','tree']);
+
+function lex(w){
+  w=ALIAS[w]||w;
+  const hit=k=>DRAWN_CHAR[k]?{type:'character',kind:k}:EMO_CHAR[k]?{type:'character',kind:k,emoji:EMO_CHAR[k]}:
+    DRAWN_OBJ.includes(k)?{type:'object',kind:k}:EMO_OBJ[k]?{type:'object',kind:k,emoji:EMO_OBJ[k]}:null;
+  let r=hit(w); if(r) return r;
+  for(const s of [w.replace(/ies$/,'y'),w.replace(/es$/,''),w.replace(/s$/,'')]){ if(s!==w&&(r=hit(ALIAS[s]||s))) return {...r,plural:true}; }
+  return null;
+}
+function shade(hex,f){const n=parseInt(hex.slice(1),16);return `rgb(${(n>>16)*f|0},${((n>>8)&255)*f|0},${(n&255)*f|0})`}
+
+/* ------- drawings (stand-ins for Sevde's artwork; origin = feet, y up is negative) */
+function critter(o){
+  const c=o.color,dk=o.flatShade?c:shade(c,.76),pk='#f4aaa2';let h='';
+  if(o.tail==='thin') h+=`<path d="M28,-18 C72,-8 58,-52 86,-46" fill="none" style="stroke:${dk};stroke-width:5.5"/>`;
+  if(o.tail==='puff') h+=`<circle cx="36" cy="-22" r="13" fill="#fffaf0"/>`;
+  if(o.tail==='bushy') h+=`<path d="M26,-18 C84,-8 92,-72 58,-88 C68,-58 52,-42 30,-42 Z" fill="${c}"/><path class="ns" d="M58,-88 C68,-58 52,-42 30,-42 C54,-50 62,-66 58,-88 Z" fill="#fffaf0"/>`;
+  if(o.ears==='round') h+=`<circle cx="-26" cy="-126" r="19" fill="${dk}"/><circle cx="-26" cy="-126" r="11" fill="#d98e88" class="ns"/><circle cx="26" cy="-126" r="19" fill="${c}"/><circle cx="26" cy="-126" r="11" fill="${pk}" class="ns"/>`;
+  if(o.ears==='long') h+=`<ellipse cx="-13" cy="-152" rx="10" ry="33" fill="${dk}" transform="rotate(-8 -13 -152)"/><ellipse cx="13" cy="-152" rx="10" ry="33" fill="${c}" transform="rotate(8 13 -152)"/><ellipse cx="13" cy="-150" rx="4.5" ry="24" fill="${pk}" class="ns" transform="rotate(8 13 -150)"/>`;
+  if(o.ears==='pointy') h+=`<path d="M-31,-112 L-27,-148 L-6,-125 Z" fill="${dk}"/><path d="M31,-112 L27,-148 L6,-125 Z" fill="${c}"/>`;
+  if(o.ears==='small') h+=`<circle cx="-25" cy="-122" r="11" fill="${dk}"/><circle cx="25" cy="-122" r="11" fill="${c}"/>`;
+  h+=`<ellipse cx="-16" cy="-4" rx="16" ry="8" fill="${dk}"/><ellipse cx="16" cy="-4" rx="16" ry="8" fill="${dk}"/>`;
+  h+=`<ellipse cx="0" cy="-44" rx="38" ry="42" fill="${c}"/><path class="ns" d="M-10,-85 C-44,-70 -46,-18 -12,-3 C-30,-24 -30,-62 -10,-85 Z" fill="${dk}"/>`;
+  h+=`<ellipse cx="2" cy="-36" rx="22" ry="27" fill="#fff6e6" class="ns"/><path class="ns" d="M-8,-61 C-24,-50 -24,-22 -8,-11 C-16,-26 -16,-46 -8,-61 Z" fill="#e3d2bd"/>`;
+  h+=`<ellipse cx="-36" cy="-52" rx="9" ry="15" fill="${dk}" transform="rotate(20 -36 -52)"/><ellipse cx="36" cy="-52" rx="9" ry="15" fill="${c}" transform="rotate(-20 36 -52)"/>`;
+  if(o.scarf) h+=`<path d="M-27,-78 C-10,-67 12,-67 27,-78 L29,-65 C12,-54 -10,-54 -29,-65 Z" fill="#e0523a"/><path class="ns" d="M-26,-76 C-18,-71 -8,-68 0,-68 L0,-57 C-10,-57 -20,-60 -28,-65 Z" fill="#b53c2a"/><path d="M14,-63 L27,-30 L9,-34 Z" fill="#e0523a"/>`;
+  h+=`<circle cx="0" cy="-100" r="34" fill="${c}"/><path class="ns" d="M-8,-133 C-42,-124 -44,-76 -10,-67 C-28,-84 -28,-116 -8,-133 Z" fill="${dk}"/>`;
+  if(o.ears==='floppy') h+=`<ellipse cx="-33" cy="-98" rx="10" ry="25" fill="${shade(c,.6)}" transform="rotate(12 -33 -98)"/><ellipse cx="33" cy="-98" rx="10" ry="25" fill="${dk}" transform="rotate(-12 33 -98)"/>`;
+  const eye=(x,y)=>`<ellipse cx="${x+1}" cy="${y}" rx="5.2" ry="7" fill="#2a1d18" class="ns"/><circle cx="${x+3}" cy="${y-3}" r="2.2" fill="#fff" class="ns"/><circle cx="${x-.6}" cy="${y+3.5}" r="1" fill="#fff" class="ns"/>`;
+  if(o.eyes==='top') h+=`<circle cx="-17" cy="-128" r="13" fill="#fffaf0"/><circle cx="17" cy="-128" r="13" fill="#fffaf0"/>${eye(-17,-128)}${eye(17,-128)}<path d="M-14,-92 C-5,-84 5,-84 14,-92" fill="none"/>`;
+  else{
+    h+=eye(-12,-103)+eye(12,-103)+`<ellipse cx="-21" cy="-89" rx="7" ry="4.5" fill="${pk}" opacity=".7" class="ns"/><ellipse cx="23" cy="-89" rx="7" ry="4.5" fill="${pk}" opacity=".7" class="ns"/>`;
+    h+=o.snout?`<ellipse cx="1" cy="-90" rx="12" ry="8" fill="#e69a98"/><circle cx="-3" cy="-90" r="1.6" fill="#4a3428" class="ns"/><circle cx="5" cy="-90" r="1.6" fill="#4a3428" class="ns"/>`
+      :`<ellipse cx="1" cy="-91" rx="4.2" ry="3" fill="#5a3430" class="ns"/><path d="M-5,-84 C-1,-79 3,-79 7,-84" fill="none"/><path d="M-12,-92 L-40,-96 M-12,-88 L-38,-82 M14,-92 L42,-96 M14,-88 L40,-82" fill="none" style="stroke-width:.9"/>`;
+  }
+  return h;
+}
+// --- style "outline": circles and rounded rectangles, one even line
+function critterGeo(o){
+  const c=o.custom||({mouse:'#c49a6c',rabbit:'#f0e2cf',fox:'#f27d52',cat:'#b9b3ae',dog:'#d9b98a',bear:'#8a5a3c',frog:'#7fae45',pig:'#f3b3d0'})[o.kind]||o.color,pk='#f3b3d0',O='#5a2a22';let h='';
+  if(o.tail==='thin') h+=`<path d="M38,-16 q50,-4 42,-48 q-4,-20 -22,-13" fill="none"/>`;
+  if(o.tail==='puff') h+=`<circle cx="42" cy="-22" r="13" fill="#fffaf0"/>`;
+  if(o.tail==='bushy') h+=`<path d="M34,-8 C100,-8 100,-98 52,-94 C72,-72 60,-40 36,-44 Z" fill="${c}"/>`;
+  if(o.ears==='round') h+=`<circle cx="-35" cy="-156" r="19" fill="${c}"/><circle cx="35" cy="-156" r="19" fill="${c}"/><circle cx="-35" cy="-156" r="9" fill="${pk}" class="ns"/><circle cx="35" cy="-156" r="9" fill="${pk}" class="ns"/>`;
+  if(o.ears==='long') h+=`<rect x="-28" y="-200" width="20" height="74" rx="10" fill="${c}"/><rect x="8" y="-200" width="20" height="74" rx="10" fill="${c}"/>`;
+  if(o.ears==='pointy') h+=`<path d="M-42,-132 L-36,-172 L-10,-146 Z" fill="${c}"/><path d="M42,-132 L36,-172 L10,-146 Z" fill="${c}"/>`;
+  if(o.ears==='small') h+=`<circle cx="-30" cy="-146" r="12" fill="${c}"/><circle cx="30" cy="-146" r="12" fill="${c}"/>`;
+  h+=`<rect x="-40" y="-104" width="80" height="104" rx="38" fill="${c}"/><rect x="-46" y="-152" width="92" height="78" rx="38" fill="${c}"/>`;
+  if(o.ears==='floppy') h+=`<rect x="-58" y="-140" width="18" height="52" rx="9" fill="${c}"/><rect x="40" y="-140" width="18" height="52" rx="9" fill="${c}"/>`;
+  if(o.scarf) h+=`<rect x="-42" y="-88" width="84" height="15" rx="7.5" fill="#f27d52"/><path d="M16,-73 l13,32 l-18,-4 Z" fill="#f27d52"/>`;
+  h+=`<path d="M-40,-60 q-18,8 -14,28 M40,-60 q18,8 14,28 M-22,0 a11,9 0 0 1 22,0 a11,9 0 0 1 22,0" fill="none"/>`;
+  if(o.eyes==='top') h+=`<circle cx="-22" cy="-152" r="13" fill="#fffaf0"/><circle cx="22" cy="-152" r="13" fill="#fffaf0"/><circle cx="-22" cy="-152" r="3.2" fill="${O}" class="ns"/><circle cx="22" cy="-152" r="3.2" fill="${O}" class="ns"/><path d="M-8,-108 q8,7 16,0" fill="none"/>`;
+  else h+=`<circle cx="-9" cy="-118" r="3.2" fill="${O}" class="ns"/><circle cx="9" cy="-118" r="3.2" fill="${O}" class="ns"/>`+(o.snout?`<ellipse cx="0" cy="-104" rx="11" ry="7" fill="#f27d52"/>`:`<path d="M-5,-109 q5,5 10,0" fill="none" style="stroke-width:2.6"/>`);
+  return h;
+}
+function treeGeo(){return `<rect x="-13" y="-112" width="26" height="112" fill="#8a5a3c"/><circle cx="0" cy="-152" r="58" fill="#7fae45"/><path d="M-36,-132 a40,40 0 0 1 20,-56" fill="none"/>`}
+// --- style "cut-out": no outlines, chunky paper shapes, small palette
+function critterCut(o){
+  const P={mouse:['#fff','#ff9a8f'],rabbit:['#ff9a8f','#fff'],fox:['#b5653a','#fff'],cat:['#ffdc6e','#ff9a8f'],dog:['#d98a5a','#ffdc6e'],bear:['#6f4e3c','#b5653a'],frog:['#b9e060','#fff'],pig:['#ff9a8f','#ff5a6e']}[o.kind]||['#fff','#ff9a8f'];
+  const c=o.custom||P[0],a=P[1],dark=c==='#6f4e3c',e=dark?'#fff':'#6f4e3c';let h='';
+  if(o.tail==='thin') h+=`<path d="M34,-18 C84,-10 72,-62 98,-54" fill="none" style="stroke:${a};stroke-width:9"/>`;
+  if(o.tail==='puff') h+=`<circle cx="40" cy="-24" r="15" fill="${a}"/>`;
+  if(o.tail==='bushy') h+=`<path d="M30,-8 C100,-8 100,-104 52,-98 C72,-74 60,-42 34,-46 Z" fill="${c}"/><circle cx="62" cy="-88" r="14" fill="${a}"/>`;
+  if(o.ears==='round') h+=`<circle cx="-30" cy="-136" r="21" fill="${a}"/><circle cx="30" cy="-136" r="21" fill="${a}"/>`;
+  if(o.ears==='long') h+=`<ellipse cx="-16" cy="-164" rx="11" ry="36" fill="${c}"/><ellipse cx="16" cy="-164" rx="11" ry="36" fill="${c}"/>`;
+  if(o.ears==='pointy') h+=`<path d="M-36,-118 L-30,-160 L-4,-134 Z" fill="${c}"/><path d="M36,-118 L30,-160 L4,-134 Z" fill="${c}"/>`;
+  if(o.ears==='small') h+=`<circle cx="-28" cy="-134" r="13" fill="${a}"/><circle cx="28" cy="-134" r="13" fill="${a}"/>`;
+  h+=`<ellipse cx="-17" cy="-4" rx="18" ry="9" fill="${a}"/><ellipse cx="17" cy="-4" rx="18" ry="9" fill="${a}"/><ellipse cx="0" cy="-46" rx="40" ry="46" fill="${c}"/>`;
+  h+=`<ellipse cx="-38" cy="-56" rx="10" ry="17" fill="${c}" transform="rotate(24 -38 -56)"/><ellipse cx="38" cy="-56" rx="10" ry="17" fill="${c}" transform="rotate(-24 38 -56)"/><circle cx="0" cy="-104" r="37" fill="${c}"/>`;
+  if(o.ears==='floppy') h+=`<ellipse cx="-36" cy="-98" rx="11" ry="27" fill="${a}"/><ellipse cx="36" cy="-98" rx="11" ry="27" fill="${a}"/>`;
+  if(o.scarf) h+=`<rect x="-30" y="-80" width="60" height="16" rx="8" fill="#ffdc6e"/><path d="M14,-66 l14,34 l-19,-5 Z" fill="#ffdc6e"/>`;
+  const ey=o.eyes==='top'?-132:-109;
+  h+=`<circle cx="-13" cy="${ey}" r="4.2" fill="${e}"/><circle cx="13" cy="${ey}" r="4.2" fill="${e}"/><circle cx="0" cy="-99" r="4.8" fill="#ff5a6e"/><path d="M-10,-90 Q0,-80 10,-90" fill="none" style="stroke:${e};stroke-width:4"/>`;
+  return h;
+}
+function treeCut(){let h=`<rect x="-17" y="-130" width="34" height="130" fill="#ff9a8f"/><rect x="-84" y="-206" width="168" height="92" rx="46" fill="#006438"/>`;
+  for(const [x,y] of [[-50,-176],[-12,-150],[30,-182],[56,-146],[-40,-140]]) h+=`<ellipse cx="${x}" cy="${y}" rx="9" ry="7.5" fill="#ffdc6e"/>`;return h}
+function buildTrees(){
+  const st=STYLE==='geo'?' stroke="#5a2a22" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"':'';
+  let h='';for(let i=0;i<14;i++){const x=40+i*118+rnd(-20,20),s=rnd(.8,1.15);h+=`<g transform="translate(${x},${596+rnd(-6,8)}) scale(${s})"${st}>${treeArt()}</g>`}$('#forestBack').innerHTML=h;
+  h='';for(const x of [70,1540,190,1420]){h+=`<g transform="translate(${x},${700+rnd(0,40)}) scale(1.5)"${st} filter="url(#wobble)">${treeArt()}</g>`}$('#forestNear').innerHTML=h;
+}
+// --- style "flat grain": flat vector shapes, no outlines, speckled shading
+const STIP=(inner,clip,op=.42)=>`<g clip-path="url(#${clip})" class="ns"><g filter="url(#stip)" opacity="${op}">${inner}</g></g>`;
+function critterVec(o){
+  const col=o.custom||({mouse:'#c9d3dc',rabbit:'#f1ece4',fox:'#e8702a',cat:'#e9c46a',dog:'#c98a5a',bear:'#7a4e35',frog:'#5cc46b',pig:'#f4a3a0'})[o.kind]||o.color;
+  return `<ellipse cx="6" cy="0" rx="48" ry="8" fill="#0d3b4f" opacity=".16" class="ns"/>`+critter({...o,color:col,flatShade:true})
+    +STIP(`<rect x="-60" y="-140" width="96" height="140" fill="url(#stipG)"/>`,'vecBody');
+}
+function treeVec(){return `<rect x="-11" y="-112" width="22" height="112" fill="#7a4e35"/><rect x="-11" y="-112" width="9" height="112" fill="#5e3a26"/><circle cx="0" cy="-150" r="58" fill="#1fa37a"/>`
+  +STIP(`<rect x="-60" y="-210" width="100" height="120" fill="url(#stipG)"/>`,'vecTree',.5)+`<circle cx="22" cy="-172" r="9" fill="#2fbf8f"/>`}
+function boatVec(){return `<path d="M-90,6 L110,6 L80,40 L-120,40 Z" fill="#22bccc" opacity=".55"/>
+  <path d="M0,-66 V-170" fill="none" style="stroke:#1f3a5f;stroke-width:5"/><path d="M6,-166 C80,-148 80,-86 6,-70 Z" fill="#5cc46b"/>${STIP('<rect x="0" y="-170" width="90" height="110" fill="url(#stipG)"/>','vecTree',0)}
+  <rect x="-64" y="-72" width="118" height="28" rx="4" fill="#eef3f8"/><rect x="40" y="-82" width="34" height="12" rx="6" fill="#c7d3df"/>
+  <ellipse cx="-36" cy="-58" rx="13" ry="6.5" fill="#e9c46a"/><ellipse cx="-2" cy="-58" rx="13" ry="6.5" fill="#e9c46a"/><ellipse cx="32" cy="-58" rx="13" ry="6.5" fill="#e9c46a"/>
+  <path d="M-104,-46 L104,-46 C96,-10 66,0 0,0 C-66,0 -96,-10 -104,-46 Z" fill="#1f3a5f"/>
+  <path d="M-96,-34 C-30,-38 50,-40 100,-42" fill="none" style="stroke:#e9c46a;stroke-width:2.5"/>
+  <circle cx="20" cy="-24" r="4.5" fill="#7fb3d5"/><circle cx="46" cy="-24" r="4.5" fill="#7fb3d5"/><circle cx="72" cy="-25" r="4.5" fill="#7fb3d5"/>
+  ${STIP('<rect x="-110" y="-50" width="130" height="60" fill="url(#stipG)"/>','vecHull',.5)}
+  <path d="M-82,-8 C-50,-1 50,-1 84,-10 L80,-2 C50,6 -50,6 -76,0 Z" fill="#e63b2e"/>`}
+// --- styles "bold crayon" and "doodle line": flat colour, thick black hand-drawn line
+const BOLDC={mouse:'#b7b9c6',rabbit:'#ffffff',fox:'#f08a2c',cat:'#f6c94a',dog:'#a8724a',bear:'#8a5a3c',frog:'#58b947',pig:'#f7b2c4'};
+const DOODC={mouse:'#ffffff',rabbit:'#ffd84a',fox:'#f26b3a',cat:'#ffd84a',dog:'#ffffff',bear:'#6f8de0',frog:'#7fd36b',pig:'#f7a8b8'};
+function critterFlat(o,map){return critter({...o,color:o.custom||map[o.kind]||o.color,flatShade:true})}
+// a lumpy shape with one outline around the outside only: outlines first, fills on top
+function bumpy(cs,fill,sw=9,ink='#111'){return cs.map(([x,y,q])=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${q.toFixed(1)}" style="fill:${ink};stroke:${ink};stroke-width:${sw}"/>`).join('')
+  +cs.map(([x,y,q])=>`<circle class="ns" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${q.toFixed(1)}" style="fill:${fill};stroke:none"/>`).join('')}
+const dash=(x,y,w,ink='#111')=>`<path d="M${x.toFixed(0)},${y.toFixed(0)} q${w/2},${-w*.45} ${w},0" style="fill:none;stroke:${ink};stroke-width:3.4;stroke-linecap:round"/>`;
+function ring(cx,cy,R,q,n){const a=[[cx,cy,R*.95]];for(let i=0;i<n;i++){const t=i/n*6.283;a.push([cx+Math.cos(t)*R,cy+Math.sin(t)*R*.85,q])}return a}
+function treeBold(){let h=`<rect x="-12" y="-120" width="24" height="120" style="fill:#7a4a2a;stroke:#111;stroke-width:4.5"/>`+bumpy(ring(0,-160,52,24,11),'#4caf68');
+  for(const [x,y] of [[-30,-176],[14,-196],[34,-150],[-8,-140],[-44,-136],[10,-168]]) h+=`<path d="M${x},${y-9} l2,-7" style="fill:none;stroke:#111;stroke-width:3"/><circle cx="${x}" cy="${y}" r="9" style="fill:#e8382f;stroke:#111;stroke-width:3"/>`;return h}
+function treeDoodle(){let h=`<rect x="-12" y="-120" width="24" height="120" style="fill:#6b4a3a;stroke:#151515;stroke-width:3.6"/>`+bumpy(ring(0,-160,54,26,10),'#2f9e74',8,'#151515');
+  for(const [x,y] of [[-30,-170],[16,-190],[22,-140],[-14,-130]]) h+=dash(x,y,14,'#151515');return h}
+function buildExtras(){
+  // bold crayon: white lumpy clouds with a black outline
+  let h='';for(const [x,y,w] of [[230,150,1],[800,105,.8],[1040,250,.65]]){const cs=[];for(let i=0;i<7;i++)cs.push([x+(i-3)*30*w,y+(i%2?-14:6)*w,(i===3?46:i%2?36:30)*w]);cs.push([x,y+16*w,40*w],[x-56*w,y+18*w,30*w],[x+56*w,y+18*w,30*w]);h+=`<g class="cloud">${bumpy(cs,'#fff',10)}</g>`}
+  $('#bclouds').innerHTML=h;
+  // doodle line: tree canopies framing the top, short dash marks in the grass
+  const mass=(x0,x1,dk,lt)=>{const back=[],front=[];for(let i=0;i<16;i++){const x=rnd(x0,x1),y=rnd(-70,190)*(1-Math.abs((x-(x0+x1)/2)/(x1-x0))*.6),q=rnd(70,115);back.push([x+rnd(-30,30),y+40,q]);front.push([x,y,q*.9])}
+    return bumpy(back,dk,8,'#151515')+bumpy(front,lt,8,'#151515')+front.slice(0,12).map(([x,y])=>dash(x+rnd(-30,30),y+rnd(10,50),rnd(14,24),'#151515')).join('')};
+  h=`<rect x="70" y="150" width="54" height="470" style="fill:#5b4033;stroke:#151515;stroke-width:4"/><rect x="1480" y="150" width="54" height="470" style="fill:#5b4033;stroke:#151515;stroke-width:4"/>`;
+  h+=mass(-80,560,'#24715a','#2f9e74')+mass(1060,1700,'#24715a','#2f9e74');$('#canopy').innerHTML=h;
+  h='';for(let i=0;i<70;i++){const y=rnd(615,890);h+=dash(rnd(0,1600),y,(y-560)/330*22+6,'#151515')}$('#dashes').innerHTML=h;
+}
+function setStyle(n){
+  STYLE=STYLES.some(x=>x[0]===n)?n:'gh'; stage.dataset.style=STYLE; document.body.dataset.style=STYLE; try{localStorage.setItem('andthen-style',STYLE)}catch(_){}
+  buildTrees(); for(const el of els.values()) el.remove(); els.clear(); render();
+  const i=STYLES.findIndex(x=>x[0]===STYLE); $('#styleName').innerHTML=`<b>Style ${i+1}/${STYLES.length}</b>${STYLES[i][1]} ›`;
+}
+function bird(c){const dk=shade(c,.78);return `<path d="M-8,-2 v-18 M8,-2 v-18" fill="none"/><path d="M-30,-44 L-58,-56 L-52,-34 Z" fill="${c}"/><ellipse cx="0" cy="-50" rx="36" ry="31" fill="${c}"/><ellipse cx="6" cy="-42" rx="18" ry="16" fill="#fff4e2" class="ns"/><path d="M-8,-56 C-34,-64 -42,-36 -20,-32 Z" fill="${dk}"/><path d="M32,-60 L56,-53 L32,-46 Z" fill="#f2c14e"/><circle cx="17" cy="-62" r="4.2" fill="${INK}" class="ns"/>`}
+function treeArt(){return STYLE==='geo'?treeGeo():STYLE==='cut'?treeCut():STYLE==='vec'?treeVec():STYLE==='bold'?treeBold():STYLE==='doodle'?treeDoodle():treeGh()}
+function treeGh(){
+  let h=`<path d="M-16,0 C-10,-40 -13,-80 -9,-112 L11,-112 C13,-80 13,-40 20,0 Z" fill="#5b3a26"/><path class="ns" d="M3,-112 C7,-80 7,-40 13,0 L20,0 C13,-40 13,-80 11,-112 Z" fill="#9a6a42"/>`;
+  const cl=[];for(let i=0;i<12;i++){const a=rnd(0,6.28),d=Math.sqrt(Math.random())*52;cl.push([Math.cos(a)*d*1.2,-152+Math.sin(a)*d*.8,rnd(22,32)])}
+  for(const [x,y,q] of cl) h+=`<circle class="ns" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${q.toFixed(1)}" fill="#1f5a38"/>`;
+  for(const [x,y,q] of cl){h+=`<circle class="ns" cx="${(x+q*.12).toFixed(1)}" cy="${(y-q*.12).toFixed(1)}" r="${(q*.62).toFixed(1)}" fill="#2f7a42"/>`;
+    for(let k=0;k<6;k++){const a=rnd(-2.2,.6),d=rnd(.1,.8)*q;h+=`<circle class="ns" cx="${(x+Math.cos(a)*d).toFixed(1)}" cy="${(y+Math.sin(a)*d).toFixed(1)}" r="${(k<3?rnd(5,9):k<5?rnd(4,8):rnd(2,4)).toFixed(1)}" fill="${k<3?'#3c8a47':k<5?'#86c85a':'#c9ea7a'}"/>`}}
+  return h;
+}
+function objArt(e){
+  const c=e.color;
+  switch(e.kind){
+    case 'umbrella':return `<g transform="translate(0,-86)"><path d="M0,-6 V70 C0,86 -18,86 -18,70" fill="none"/><path d="M-74,0 C-62,-74 62,-74 74,0 C54,-15 42,-15 25,0 C10,-15 -10,-15 -25,0 C-42,-15 -54,-15 -74,0 Z" fill="${c||'#d9644a'}"/></g>`;
+    case 'boat':if(STYLE==='vec') return boatVec(); return `<path d="M0,-40 V-160" fill="none" style="stroke:#6b4426;stroke-width:4.5"/><path d="M5,-156 C80,-138 80,-72 5,-52 Z" fill="#86c85a"/><path class="ns" d="M5,-156 C40,-130 42,-84 5,-52 Z" fill="#4f9a45"/><path d="M8,-148 C42,-122 42,-84 8,-58 M24,-128 l24,-8 M32,-106 l24,-2 M26,-86 l22,8" fill="none" style="stroke-width:1.1"/><path d="M-98,-42 L98,-42 C88,-6 52,2 0,2 C-52,2 -88,-6 -98,-42 Z" fill="${c||'#b97f4f'}"/><path class="ns" d="M-92,-26 C-40,-18 40,-18 92,-26 C82,-4 50,2 0,2 C-50,2 -82,-4 -92,-26 Z" fill="#3a2414" opacity=".38"/><path d="M-96,-40 L96,-40" style="stroke:#e8c79a;stroke-width:2.5"/>`;
+    case 'bridge':return `<path d="M-150,-34 C-80,-108 80,-108 150,-34" fill="none"/><path d="M-110,-66 V-28 M-55,-86 V-48 M0,-92 V-54 M55,-86 V-48 M110,-66 V-28" fill="none"/><path d="M-170,0 C-85,-74 85,-74 170,0 L170,24 C85,-50 -85,-50 -170,24 Z" fill="${c||'#c79a6b'}"/>`;
+    case 'balloon':return `<path d="M0,-104 C12,-64 -12,-40 0,0" fill="none"/><ellipse cx="0" cy="-152" rx="36" ry="44" fill="${c||'#d9644a'}"/><path d="M0,-108 l-7,11 h14 Z" fill="${c||'#d9644a'}"/>`;
+    case 'log':return `<rect x="-96" y="-48" width="186" height="48" rx="24" fill="#a87850"/><ellipse cx="90" cy="-24" rx="13" ry="23" fill="#e3c59b"/><path d="M-50,-34 h40 M-20,-18 h50" fill="none"/>${e.blocker?'<path d="M-40,-48 C-50,-80 -80,-84 -86,-70 C-70,-72 -60,-60 -56,-48" fill="#8fbf6a"/><path d="M20,-48 C24,-86 58,-92 64,-76 C48,-78 40,-62 40,-48" fill="#7fae66"/>':''}`;
+    case 'tree':return treeArt();
+    case 'mooncloud':{const ink={gh:'#4a3428',geo:'#5a2a22',bold:'#111',doodle:'#151515'}[STYLE]||'#1f3a5f',sw=(STYLE==='vec'||STYLE==='cut')?0:7;
+      return `<circle class="ns" cx="0" cy="-110" r="130" fill="#fff6c8" opacity=".18"/><path class="ns" d="M-6,-196 a50,50 0 1,0 34,86 a40,40 0 1,1 -34,-86 Z" style="fill:#fff1a8;stroke:${ink};stroke-width:${sw/2}"/>`
+       +bumpy([[0,-70,58],[-72,-52,44],[72,-52,46],[-38,-104,46],[36,-112,44],[-112,-30,32],[112,-30,34],[0,-34,48],[-60,-24,36],[60,-24,36]],'#eef2f8',sw,ink)
+       +`<path class="ns" d="M-34,-70 q8,-6 16,0 M18,-70 q8,-6 16,0 M-12,-44 q12,8 24,0" style="fill:none;stroke:${ink||'#1f3a5f'};stroke-width:3.5;stroke-linecap:round"/><circle class="ns" cx="-48" cy="-52" r="8" fill="#f4aaa2" opacity=".6"/><circle class="ns" cx="48" cy="-52" r="8" fill="#f4aaa2" opacity=".6"/>`;}
+  }
+  return e.emoji?sticker(e.emoji):sign(e.label||e.kind);
+}
+// "generated" stand-ins: a paper cut-out on a puppet stick
+function sticker(emo){return `<ellipse cx="0" cy="-2" rx="42" ry="9" fill="${INK}" opacity=".16" class="ns"/><text x="0" y="-8" font-size="96" text-anchor="middle" class="ns">${emo}</text>`}   // emoji stand-in: no white disc, no outline
+function sign(label){const w=Math.max(110,label.length*16+44);return `<path d="M0,-40 V0" fill="none"/><rect x="${-w/2+4}" y="-108" width="${w}" height="72" rx="10" fill="${INK}" opacity=".14" class="ns"/><rect x="${-w/2}" y="-112" width="${w}" height="72" rx="10" fill="#fffaf0"/><text x="0" y="-64" font-size="36" font-weight="700" text-anchor="middle" fill="${INK}" style="font-family:var(--hand)">${esc(label)}</text>`}
+function artFor(e){
+  if(e.type==='character'){const d=DRAWN_CHAR[e.kind]; if(d){const o={...d,color:e.color||d.color,scarf:e.scarf,kind:e.kind,custom:e.color}; return d.bird?bird(o.color):STYLE==='geo'?critterGeo(o):STYLE==='cut'?critterCut(o):STYLE==='vec'?critterVec(o):STYLE==='bold'?critterFlat(o,BOLDC):STYLE==='doodle'?critterFlat(o,DOODC):critter(o);} return sticker(e.emoji||'❔');}
+  return objArt(e);
+}
+
+/* ---------------------------------------------------------------- world */
+const fresh=()=>({mode:'free',env:{place:'meadow',weather:'clear',time:'day',river:null,school:false,glow:false},
+  entities:[],objective:null,obstacle:null,used:[],stage:0,beats:0,story:[],last:null,nextId:1});
+let state=fresh(), history=[];
+const ent=id=>state.entities.find(e=>e.id===id);
+const chars=()=>state.entities.filter(e=>e.type==='character');
+const hero=()=>state.entities.find(e=>e.hero);
+const nameOf=e=>e.name||('the '+e.kind);
+
+const stage=$('#stage'), layer=$('#entities'), els=new Map();
+(function buildScenery(){
+  let h='';for(let i=0;i<12;i++){const a=i*30*Math.PI/180;h+=`<line x1="${1290+Math.cos(a)*82}" y1="${160+Math.sin(a)*82}" x2="${1290+Math.cos(a)*108}" y2="${160+Math.sin(a)*108}"/>`}$('#rays').innerHTML=h;
+  h='';for(let i=0;i<14;i++){const x=40+i*118+rnd(-20,20),s=rnd(.8,1.15);h+=`<g transform="translate(${x},${596+rnd(-6,8)}) scale(${s})">${treeArt()}</g>`}$('#forestBack').innerHTML=h;
+  h='';for(const x of [70,1540,190,1420]){h+=`<g transform="translate(${x},${700+rnd(0,40)}) scale(1.5)" filter="url(#wobble)">${treeArt()}</g>`}$('#forestNear').innerHTML=h;
+  h='';const fc=['#fff','#fff','#ffe14f','#ff8fa8'];for(let i=0;i<220;i++){const y=rnd(600,890);h+=`<circle cx=\"${rnd(0,1600).toFixed(0)}\" cy=\"${y.toFixed(0)}\" r=\"${((y-480)/400*5).toFixed(1)}\" fill=\"${fc[i%4]}\"/>`}$('#flowers').innerHTML=h;
+  h='';for(let i=0;i<90;i++){const x=rnd(0,1900);h+=`<line x1="${x}" y1="-40" x2="${x-9}" y2="-10" style="animation-delay:-${rnd(0,1).toFixed(2)}s;animation-duration:${rnd(.6,1).toFixed(2)}s"/>`}$('#rain').innerHTML=h;
+  h='';for(let i=0;i<70;i++){h+=`<circle cx="${rnd(-40,1600)}" cy="-20" r="${rnd(3,7).toFixed(1)}" style="animation-delay:-${rnd(0,7).toFixed(2)}s;animation-duration:${rnd(5,9).toFixed(1)}s"/>`}$('#snow').innerHTML=h;
+  h='';for(let i=0;i<46;i++){h+=`<circle cx="${rnd(0,1600)}" cy="${rnd(10,430)}" r="${rnd(1.5,3.5).toFixed(1)}" style="animation-delay:-${rnd(0,3).toFixed(1)}s"/>`}$('#stars').innerHTML=h;
+  // painted scenery: summer clouds, tree line, grass blade by blade, light on the water
+  let sd=41;const SR=()=>(sd=sd*16807%2147483647)/2147483647;
+  const cloud=(cx,base,w,hgt,n)=>{const pf=[];for(let i=0;i<n;i++){const t=SR(),e=1-Math.pow(Math.abs(2*t-1),1.6);pf.push([cx+(t-.5)*w,base-SR()*hgt*e-4,(.07+.1*SR())*w*(.55+.45*e)])}
+    pf.sort((a,b)=>a[1]-b[1]);return pf.map(([x,y,q])=>`<circle cx="${(x-q*.1).toFixed(1)}" cy="${(y+q*.16).toFixed(1)}" r="${q.toFixed(1)}" fill="#9fb9df"/><circle cx="${(x-q*.02).toFixed(1)}" cy="${(y+q*.05).toFixed(1)}" r="${(q*.97).toFixed(1)}" fill="#dfe9f6"/><circle cx="${(x+q*.1).toFixed(1)}" cy="${(y-q*.1).toFixed(1)}" r="${(q*.86).toFixed(1)}" fill="#fff"/>`).join('')};
+  $('#cl1').innerHTML=cloud(520,570,820,400,170);$('#cl2').innerHTML=cloud(1330,570,420,170,80);$('#cl3').innerHTML=cloud(60,570,300,150,50);
+  h='';for(const [sel,dk,md,lt,st] of [['.hill','#3d7f66','#5a9f7c','#8fc79a',24],['.hill2','#256640','#3f8f4a','#a2d368',30]]){const pth=$(sel),len=pth.getTotalLength();
+    for(let l=0;l<len;l+=st){const pt=pth.getPointAtLength(l);if(l>200&&pt.x>=1639)break;const q=rnd(st*.6,st*1.05);h+=`<circle cx="${pt.x.toFixed(0)}" cy="${(pt.y+3).toFixed(0)}" r="${q.toFixed(1)}" fill="${dk}"/><circle cx="${(pt.x+q*.2).toFixed(0)}" cy="${(pt.y-q*.12).toFixed(0)}" r="${(q*.7).toFixed(1)}" fill="${md}"/><circle cx="${(pt.x+q*.38).toFixed(0)}" cy="${(pt.y-q*.36).toFixed(0)}" r="${(q*.34).toFixed(1)}" fill="${lt}"/>`}}
+  $('#ridge').innerHTML=h;
+  const g=['','','',''];for(let i=0;i<1500;i++){const y=rnd(585,905),x=rnd(-40,1640),k=(y-480)/420,hg=rnd(9,20)*k*1.6;g[i%4]+=`M${x.toFixed(0)},${y.toFixed(0)} q${(hg*.25).toFixed(1)},${(-hg*.6).toFixed(1)} ${(hg*.7+rnd(-2,2)).toFixed(1)},${(-hg).toFixed(1)} `}
+  $('#grass').innerHTML=[['#256e36',2.4],['#3f9a40',2.4],['#b9e860',2],['#e4f59a',1.5]].map(([c,w],i)=>`<path d="${g[i]}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`).join('');
+  h='';for(let i=0;i<60;i++){const y=rnd(585,900),x=rnd(848-(y-566)*.32,890+(y-566)*.24);h+=`M${x.toFixed(0)},${y.toFixed(0)} h${rnd(8,30).toFixed(0)} `}$('#glints').setAttribute('d',h);
+  h='';for(let i=0;i<90;i++){const x=i<45?rnd(-30,300):rnd(1300,1630),hg=rnd(40,110);h+=`M${x.toFixed(0)},910 q${rnd(2,14).toFixed(0)},${(-hg*.6).toFixed(0)} ${rnd(10,36).toFixed(0)},${(-hg).toFixed(0)} `}$('#fg').setAttribute('d',h);
+})();
+
+function render(){
+  const v=state.env, set=(k,val)=>val?stage.setAttribute('data-'+k,val===true?'1':val):stage.removeAttribute('data-'+k);
+  set('mode',state.mode);set('place',v.place);set('time',v.time);set('weather',v.weather==='clear'?null:v.weather);
+  set('river',v.river);set('school',v.school);set('moon',v.moon);set('mglow',v.mglow);set('lit',v.lit);set('glow',v.glow&&v.time==='night');
+  document.body.classList.toggle('night',v.time==='night');
+  // entities: keyed, so existing ones persist and only the change animates
+  const seen=new Set();
+  for(const e of state.entities){
+    seen.add(e.id);let el=els.get(e.id);
+    if(!el){
+      el=document.createElementNS('http://www.w3.org/2000/svg','g');el.setAttribute('class','ent');
+      el.innerHTML=`<g class="pop in"><g class="bob" style="animation-delay:-${rnd(0,3).toFixed(2)}s"><g class="art${e.asset==='generated'?' imagining':''}" filter="url(#wobble)"><g class="real">${artFor(e)}</g>${e.asset==='generated'?'<ellipse class="shadowblob ns" cx="0" cy="-70" rx="54" ry="62"/>':''}</g></g></g><text class="tag" y="34"></text>`;
+      layer.appendChild(el);els.set(e.id,el);
+      requestAnimationFrame(()=>requestAnimationFrame(()=>el.firstChild.classList.remove('in')));
+      if(e.asset==='generated') setTimeout(()=>el.querySelector('.art').classList.remove('imagining'),e.emoji?1100:1900);
+    }
+    let x=e.x,y=e.y,s=e.scale||1;
+    if(e.heldBy){const h=ent(e.heldBy);if(h){const hs=h.scale||1;
+      if(e.kind==='umbrella'){x=h.x+18*hs;y=h.y-92*hs;} else if(e.kind==='balloon'){x=h.x+44*hs;y=h.y-50*hs;} else {x=h.x+58*hs;y=h.y-34*hs;s=.5;}}}
+    el.style.transform=`translate(${x}px,${y}px)`;el.firstChild.style.transform=`scale(${s})`;el.dataset.z=y+(e.heldBy?1:0);
+    el.querySelector('.tag').textContent=e.type==='character'&&e.name?e.name:'';
+  }
+  for(const [id,el] of els) if(!seen.has(id)){els.delete(id);el.classList.add('gone');setTimeout(()=>el.remove(),600);}
+  const order=[...layer.children].filter(n=>!n.classList.contains('gone'));
+  const sorted=[...order].sort((a,b)=>a.dataset.z-b.dataset.z);
+  if(sorted.some((n,i)=>n!==order[i])) sorted.forEach(n=>layer.appendChild(n));
+  if(TM&&TM.armed&&TM.p==null){TM.p=performance.now()-TM.t0;showTiming();}
+  const h=hero()||chars()[0]; if(h) $('#glow').style.transform=`translate(${h.x}px,${h.y-70}px)`;
+  const ob=$('#objective'); ob.textContent=state.objective?'⚑ '+state.objective.text:''; ob.classList.toggle('on',!!state.objective); ob.classList.toggle('done',!!state.objective?.done);
+  Sound.sync(); renderWorld(); renderOps(); renderChoices();
+}
+function slot(focusX,extra=[]){
+  const taken=state.entities.concat(extra).filter(e=>!e.heldBy).map(e=>e.x);
+  const river=state.env.river&&state.env.river!=='dry';
+  for(const d of [130,-130,250,-250,370,-370,490,-490,610,-610,730,-730,850,-850,970,-970]){
+    const x=focusX+d; if(x<150||x>1450) continue; if(river&&x>715&&x<1000) continue;
+    if(taken.some(t=>Math.abs(t-x)<108)) continue; return x;
+  }
+  return rnd(140,1460);
+}
+
+/* ---------------------------------------------------------------- audio */
+const Sound={ctx:null,muted:false,loops:{},
+  init(){ if(this.ctx) return; try{const C=window.AudioContext||window.webkitAudioContext;this.ctx=new C();this.out=this.ctx.createGain();this.out.gain.value=.7;this.out.connect(this.ctx.destination);
+    const b=this.ctx.createBuffer(1,this.ctx.sampleRate*2,this.ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;this.noise=b;}catch(e){} },
+  loop(name,on,type,freq,vol,q=.7){ if(!this.ctx) return; let l=this.loops[name];
+    if(!l){const s=this.ctx.createBufferSource();s.buffer=this.noise;s.loop=true;const f=this.ctx.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q;const g=this.ctx.createGain();g.gain.value=0;s.connect(f).connect(g).connect(this.out);s.start();l=this.loops[name]={g,vol};
+      if(name==='wind'){const o=this.ctx.createOscillator(),og=this.ctx.createGain();o.frequency.value=.18;og.gain.value=260;o.connect(og).connect(f.frequency);o.start();}}
+    l.g.gain.setTargetAtTime(on&&!this.muted?vol:0,this.ctx.currentTime,.6); },
+  tone(freqs,dur=.14,vol=.16,type='sine'){ if(!this.ctx||this.muted) return; let t=this.ctx.currentTime;
+    for(const f of freqs){const o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+dur*1.6);o.connect(g).connect(this.out);o.start(t);o.stop(t+dur*1.7);t+=dur;} },
+  pop(){this.tone([420,640],.07,.14,'triangle')}, sparkle(){this.tone([660,880,990,1320],.11,.12)}, trouble(){this.tone([220,196,165],.3,.13,'triangle')}, whoosh(){this.tone([300,200],.12,.05,'sawtooth')},
+  thunder(){ if(!this.ctx||this.muted) return; const s=this.ctx.createBufferSource();s.buffer=this.noise;const f=this.ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=130;const g=this.ctx.createGain(),t=this.ctx.currentTime;g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+1.8);s.connect(f).connect(g).connect(this.out);s.start();s.stop(t+1.9); },
+  sync(){ const v=state.env; this.loop('rain',v.weather==='rain'||v.weather==='storm','highpass',1500,.22);
+    this.loop('wind',['wind','storm','snow'].includes(v.weather),'bandpass',420,v.weather==='snow'?.1:.3,1.4);
+    this.loop('river',v.river==='flowing','bandpass',760,.13,.5); this.loop('night',v.time==='night','bandpass',4600,.035,18); }
+};
+setInterval(()=>{ if(state.env.weather==='storm'&&Math.random()<.5){const f=$('#flash');f.classList.remove('on');void f.getBBox();f.classList.add('on');setTimeout(()=>Sound.thunder(),350);} },5200);
+
+// voices: browser speech synthesis stands in for ElevenLabs
+let voices=[];const NOVELTY=/Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Good News|Junior|Ralph|Fred|Kathy|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley/;
+function loadVoices(){ if(!('speechSynthesis' in window)) return; voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)&&!NOVELTY.test(v.name)); }
+loadVoices(); if('speechSynthesis' in window) speechSynthesis.onvoiceschanged=loadVoices;
+let capTimer;
+// words become spans so they can light up as they are spoken
+function wordSpans(box,text){ box.innerHTML=''; const spans=[]; const re=/\S+/g; let m,last=0;
+  while((m=re.exec(text))){ box.append(text.slice(last,m.index)); const sp=document.createElement('span'); sp.className='w'; sp.textContent=m[0]; sp.dataset.i=m.index; box.append(sp); spans.push(sp); last=m.index+m[0].length; }
+  box.append(text.slice(last)); return spans; }
+function placeBubble(el){ const c=$('#caption'), w=c.offsetWidth, h=c.offsetHeight;
+  if(!el){ c.classList.add('free'); c.style.left=(innerWidth-w)/2+'px'; c.style.top=(innerHeight-h-150)+'px'; return; }
+  c.classList.remove('free'); const r=el.querySelector('.art').getBoundingClientRect(), cx=r.left+r.width/2;
+  const left=Math.max(12,Math.min(innerWidth-w-12,cx-w/2)), top=Math.max(76,r.top-h-22);
+  c.style.left=left+'px'; c.style.top=top+'px'; c.style.setProperty('--tx',Math.max(28,Math.min(w-28,cx-left))+'px'); }
+async function speakLine(e,text,hold,quiet){
+  const el=els.get(e.id); let spans;
+  if(!quiet){ $('#who').textContent=e.name||e.kind; spans=wordSpans($('#line'),text); $('#caption').classList.add('on'); clearTimeout(capTimer); placeBubble(el); setTimeout(()=>placeBubble(els.get(e.id)),350); }
+  else spans=wordSpans($('#narration'),text);
+  const lightUp=i=>{ let hit=null; for(const sp of spans){ if(+sp.dataset.i<=i) hit=sp; } spans.forEach(sp=>sp.classList.toggle('on',sp===hit)); };
+  el&&el.classList.add('talking'); Ear.hold(true);
+  await new Promise(res=>{ const est=Math.min(9000,900+text.length*62); let done=false; const fin=()=>{if(!done){done=true;res();}};
+    if(!Sound.muted&&'speechSynthesis' in window&&!FAST){ try{const u=new SpeechSynthesisUtterance(text);u.pitch=Math.max(0,Math.min(2,e.voice?.pitch??1));u.rate=e.voice?.rate??1;
+      if(voices.length) u.voice=voices[(e.voice?.i||0)%voices.length]; u.onstart=()=>{if(TM&&TM.v==null){TM.v=performance.now()-TM.t0;showTiming();}};u.onboundary=ev=>{if(ev.name==='word'||ev.name===undefined) lightUp(ev.charIndex);};u.onend=fin;u.onerror=fin;speechSynthesis.cancel();speechSynthesis.speak(u);setTimeout(fin,est+3500);}catch(_){setTimeout(fin,est);} }
+    else { if(!FAST){ let k=0; const tick=setInterval(()=>{ if(k>=spans.length){clearInterval(tick);return;} lightUp(+spans[k++].dataset.i); },est/Math.max(1,spans.length)); } setTimeout(fin,FAST?500:est); } });
+  spans.forEach(sp=>sp.classList.remove('on')); el&&el.classList.remove('talking'); Ear.hold(false);
+  if(!hold) capTimer=setTimeout(()=>$('#caption').classList.remove('on'),2600);
+}
+let narTimer;
+function showNarration(t){const n=$('#narration');n.textContent=t;n.classList.add('on');clearTimeout(narTimer);narTimer=setTimeout(()=>n.classList.remove('on'),7500);}
+
+/* ---------------------------------------------------------------- ears (speech in) */
+const Ear={on:false,held:false,rec:null,ok:!!(window.SpeechRecognition||window.webkitSpeechRecognition),
+  start(){ if(!this.ok){this.on=false;status();return;} this.on=true;
+    if(!this.rec){const R=window.SpeechRecognition||window.webkitSpeechRecognition;const r=this.rec=new R();r.continuous=true;r.interimResults=true;r.lang='en-US';
+      r.onresult=ev=>{let it='';for(let i=ev.resultIndex;i<ev.results.length;i++){const t=ev.results[i][0].transcript.trim();if(ev.results[i].isFinal){if(t)hear(t,{stt:this.li?performance.now()-this.li:null});this.li=null;}else{it+=t+' ';this.li=performance.now();}}$('#interim').textContent=it;};
+      r.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){this.on=false;status();}};
+      r.onend=()=>{$('#interim').textContent='';if(this.on&&!this.held)this.kick();};}
+    this.kick();status(); },
+  kick(){try{this.rec.start();}catch(_){}} ,
+  stop(){this.on=false;try{this.rec&&this.rec.abort();}catch(_){} status();},
+  hold(h){this.held=h;if(!this.rec||!this.on)return; if(h){try{this.rec.abort();}catch(_){}} else this.kick();}
+};
+let idleTimer;
+function status(idle){ if(EL&&EL.on) return elMicUI();const s=$('#status');s.classList.toggle('off',!Ear.on);
+  $('#statusT').textContent=idle?'And then…?':Ear.on?'Listening to your imagination…':'Type what happens next';
+  $('#mic').classList.toggle('on',Ear.on); $('#mic').title=Ear.on?'Listening: tap to pause':'Tap to talk';
+  clearTimeout(idleTimer); if(!idle) idleTimer=setTimeout(()=>status(true),22000);}
+
+/* ---------------------------------------------------------------- DIRECTOR (mock)
+   Turns one utterance into structured events. In the real build this is one LLM
+   call with the world state as context and these event types as tools. */
+let M={mentions:[],pending:[]};
+let TM=null;   // response times for the current turn, measured from the moment the words arrive
+function showTiming(){ if(!TM) return; const f=v=>v<0?'…':v<10?v.toFixed(1)+' ms':Math.round(v)+' ms', a=[];
+  if(TM.stt!=null) a.push('speech finalised '+f(TM.stt));
+  a.push('understood '+f(TM.u)); a.push(TM.none?'nothing to draw':'world changed '+(TM.p==null?'…':f(TM.p))); if(TM.v!=null) a.push('voice started '+f(TM.v));
+  const t=a.join(' · '); $('#timing').textContent='⏱ '+t+'  (mock director, no AI call)'; if(TM.el) TM.el.textContent='⏱ '+t; }
+function mkEntity(hit,o={}){
+  const id='e'+(state.nextId++), n=+id.slice(1);
+  const e={id,type:hit.type,kind:hit.kind,name:o.name||null,x:o.x,y:o.y??(716+(n*37%3)*22),scale:(o.scale||1)*(DRAWN_CHAR[hit.kind]?.scale||1),
+    asset:(DRAWN_CHAR[hit.kind]||DRAWN_OBJ.includes(hit.kind))?'preloaded':'generated'};
+  if(hit.emoji) e.emoji=hit.emoji; if(hit.label) e.label=hit.label; if(o.color) e.color=o.color; if(o.heldBy) e.heldBy=o.heldBy;
+  if(e.type==='character'){const d=DRAWN_CHAR[e.kind];e.voice={pitch:d?d.pitch:+(0.5+((n*53)%13)/10).toFixed(2),rate:+(0.95+((n*7)%3)*.06).toFixed(2),i:chars().length+M.pending.filter(p=>p.type==='character').length};}
+  return e;
+}
+function scan(text,evs,speaker,hold){
+  const toks=text.match(/[A-Za-zÀ-ÿ'’-]+/g)||[], low=toks.map(t=>t.toLowerCase());
+  const NUM={two:2,three:3,four:4,five:5,some:3,many:4,lots:4,several:3};
+  for(let i=0;i<toks.length;i++){
+    const all=state.entities.concat(M.pending);
+    const named=all.find(e=>e.name&&e.name.toLowerCase()===low[i]); if(named){M.mentions.push(named.id);continue;}
+    let hit=null,len=1; if(i+1<toks.length&&(hit=lex(low[i]+' '+low[i+1]))) len=2; else hit=lex(low[i]);
+    if(!hit) continue;
+    if(low[i]==='saw'&&!/^(a|an|the|his|her|my)$/.test(low[i-1]||'')) continue;       // "saw" the verb
+    if(low[i]==='duck'&&i===0) continue;
+    if(low[i-1]==='from'||(low[i-1]==='of'&&/^(made|out)$/.test(low[i-2]||''))) continue;   // a material, not a new thing
+    if(hit.kind==='scarf'&&hero()?.scarf) continue;
+    const back=low.slice(Math.max(0,i-3),i); let name=null,skip=0;
+    for(let j=i+len;j<Math.min(toks.length-1,i+len+3);j++) if(/^(called|named)$/.test(low[j])){name=cap(toks[j+1]);skip=j+1-i;break;}
+    if(!name&&low[i-1]==='the'&&i>=2&&/^[A-Z]/.test(toks[i-2])&&!/^(Once|The|And|Then|One|But|So|Suddenly|When|After)$/.test(toks[i-2])) name=toks[i-2];
+    const more=back.some(w=>/^(another|second|new|more|other)$/.test(w));
+    let n=1; if(hit.plural){n=2;for(const w of back) if(NUM[w]) n=NUM[w];}
+    let scale=1,color=null; for(const w of back){ if(/^(little|tiny|small|baby|wee)$/.test(w))scale=.8; if(/^(big|huge|giant|enormous|large|gigantic)$/.test(w))scale=1.45; if(COLORS[w])color=COLORS[w]; }
+    const same=all.filter(e=>e.kind===hit.kind&&!e.blocker);
+    if(hit.type==='character'&&name){ const ex=all.find(e=>e.name===name); if(ex){M.mentions.push(ex.id);i+=skip;continue;}
+      const anon=same.find(e=>!e.name); if(anon&&!more){evs.push({type:'name_character',id:anon.id,name});anon.name=anon.name; M.mentions.push(anon.id);i+=skip;continue;} }
+    else if(same.length&&!more&&n===1){ M.mentions.push(same[same.length-1].id); i+=len-1; continue; }
+    const focus=ent(speaker)||ent(state.last)||hero()||chars()[0];
+    for(let k=0;k<n;k++){
+      const held=hold&&speaker&&hit.type==='object'&&!BIG.has(hit.kind)&&k===0;
+      const e=mkEntity(hit,{name:k===0?name:null,scale,color,x:slot(focus?focus.x:670,M.pending),heldBy:held?speaker:null});
+      M.pending.push(e); M.mentions.push(e.id); evs.push({type:hit.type==='character'?'spawn_character':'spawn_object',ent:e});
+    }
+    i+=Math.max(skip,len-1);
+  }
+}
+function unknownThing(low){
+  const m=low.match(/\b(?:build|built|make|made|use|used|using|find|found|get|got|ride|rode|riding|call|called|with|on|in|into|invent\w*|draw|drew|grow|grew|throw|threw|bring|brought|have|has|had|was|were|appeared|came|take|took|need|needs|by|drive|drove|wear|wore|open\w*|is|saw|there's)\s+(?:a|an|some|the|his|her|my|our|their|two|three)\s+([a-z' -]+?)(?=\s+(?:from|of|to|and|that|which|so|across|over|out|made|then|who|for|until|because|through|into|on|in|up|down|with|called|named|appeared|came|is|was)\b|[,.!?]|$)/);
+  if(!m) return null; const words=m[1].trim().split(/\s+/).slice(-3), head=words[words.length-1];
+  if(!head||head.length<3||STOP.has(head)||lex(head)) return null; return words.join(' ');
+}
+function interpret(text){
+  const evs=[]; M={mentions:[],pending:[]}; const low=text.toLowerCase();
+  let narr=text,line=null;
+  const dm=text.match(/^(.*?)\b(said|says|shouted|shouts|whispered|whispers|asked|asks|replied|replies|cried|yelled|sang|answered)\b[\s,:]*(?:that\s+)?["“”']?(.+)$/i);
+  if(dm&&dm[3].trim().length>1){narr=dm[1];line=dm[3].replace(/["“”]+\s*$/,'').trim();}
+  scan(narr,evs,null,false);
+  // weather, time of day, place
+  const w=state.env; let weather=null,time=null,place=null;
+  if(/\b(stopp?ed raining|rain (stopped|ended|went away)|after the rain|no more rain|sun came out|sunny|sunshine|sun (was|is) shining|cleared up|stopp?ed snowing)\b/.test(low)) weather='clear';
+  else if(/\b(storm\w*|thunder\w*|lightning)\b/.test(low)) weather='storm';
+  else if(/\b(rain\w*|drizzl\w*|pouring)\b/.test(low)) weather='rain';
+  else if(/\b(snow\w*|blizzard)\b/.test(low)) weather='snow';
+  else if(/\b(wind\w*|breez\w*|gust\w*)\b/.test(low)) weather='wind';
+  if(/\b(morning|sunrise|daytime|next day|sun came (up|out)|sunny|sun (was|is) shining|woke up|sun rose)\b/.test(low)) time='day';
+  else if(/\b(night|nighttime|dark|midnight|moon|sunset|evening|bedtime|stars came out)\b/.test(low)) time='night';
+  if(/\b(farm|barn)\b/.test(low)) place='farm'; else if(/\b(forest|woods|jungle)\b/.test(low)) place='forest';
+  else if(/\b(beach|sea|ocean|seaside|island)\b/.test(low)) place='seaside'; else if(/\b(mountains?)\b/.test(low)) place='mountain';
+  else if(/\b(meadow|field|garden|park)\b/.test(low)) place='meadow';
+  if(place&&place!==w.place) evs.push({type:'change_environment',place});
+  if(weather&&weather!==w.weather) evs.push({type:'change_weather',weather});
+  if(time&&time!==w.time) evs.push({type:'change_time',time});
+  if(state.mode==='free'&&!w.river&&/\b(river|stream|creek)\b/.test(low)) evs.push({type:'add_feature',feature:'river'});
+  const narrMentions=[...M.mentions];
+  // things nobody has drawn yet
+  if(!state.obstacle?.open&&!evs.some(e=>/^spawn/.test(e.type))&&/\b(there (was|were|is)|appeared|found|built|made|invented|drew|came|has|had|have)\b/.test(narr.toLowerCase())){
+    const u=unknownThing(narr.toLowerCase()); if(u){const f=ent(state.last)||hero()||chars()[0];const e=mkEntity({type:'object',kind:u.split(' ').pop(),label:u},{x:slot(f?f.x:670,M.pending)});M.pending.push(e);M.mentions.push(e.id);evs.push({type:'spawn_object',ent:e});}
+  }
+  // dialogue
+  if(line){
+    const all=state.entities.concat(M.pending); let sp=[...narrMentions].reverse().map(id=>all.find(e=>e.id===id)).find(e=>e&&e.type==='character');
+    if(!sp) sp=ent(state.last)||hero()||chars()[0];
+    if(sp){ if(/\b(i have|i've got|i got|i brought|here is|here's|take (my|this)|look,? an?|let's|we (can|could|should)|i (found|made|built|know)|use (my|the|a))\b/i.test(line))
+        scan(line,evs,sp.id,/\b(i have|i've got|i got|i brought|my)\b/i.test(line));
+      evs.push({type:'character_speak',who:sp.id,text:cap(line),fromUser:true}); M.mentions.push(sp.id); }
+  }
+  // movement and leaving
+  const all=state.entities.concat(M.pending), ms=narrMentions.map(id=>all.find(e=>e.id===id)).filter(Boolean);
+  const subj=ms.find(e=>e.type==='character')||(!line&&(ent(state.last)||hero()));
+  if(subj&&!line){
+    const tgt=[...ms].reverse().find(e=>e.id!==subj.id);
+    if(/\b(disappear\w*|vanish\w*|went away|flew away|ran away|went home|was gone|popped|blew away)\b/.test(low)){const gone=tgt||(!subj.hero&&subj);if(gone&&!gone.hero)evs.push({type:'remove_entity',id:gone.id});}
+    else{
+      if(/\b(jump\w*|hopp?\w*|danc\w*|skipp\w*|bounc\w*)\b/.test(low)) evs.push({type:'animate',id:subj.id,anim:'jump'});
+      if(tgt&&/\b(to|toward|towards|onto|on|into|beside|under|over|up)\b/.test(low)&&/\b(walk\w*|ran|run\w*|went|go\w*|hopp\w*|jump\w*|flew|fl(y|ies)|climb\w*|swam|rode|sail\w*|rush\w*|hurr\w*|came|sat)\b/.test(low))
+        evs.push({type:'move_character',id:subj.id,near:tgt.id});
+      else if(state.mode==='adventure'&&subj.hero&&!state.obstacle&&state.stage===0&&subj.x<560&&/\b(walk\w*|ran|run\w*|went|set off|skipp\w*|hurr\w*|march\w*)\b/.test(low))
+        evs.push({type:'move_character',id:subj.id,x:subj.x+90});
+    }
+  }
+  const lastChar=[...M.mentions].reverse().map(id=>all.find(e=>e.id===id)).find(e=>e&&e.type==='character'); if(lastChar) state.last=lastChar.id;
+  return evs;
+}
+
+/* ------- adventure: objective, obstacles, open questions, invented solutions */
+const OBST={
+  river:{label:'flooded river',intro:'But then the path ended at a wide, rushing river.',ask:'Oh dear! The road is flooded. How do you think we could get across?'},
+  log:{label:'fallen tree',intro:'Just then, a giant tree came crashing down across the path.',ask:'Uh oh. A giant tree is blocking the way! What should we do?'},
+  dark:{label:'darkness',intro:'The sun slipped behind the hills, and the path disappeared into the dark.',ask:'It is so dark, I can\'t see the path any more! What could help us?'}
+};
+const D=e=>({...e,src:'director'});
+function obstacleOptions(){const h=hero();if(!h||state.obstacle||state.objective?.done) return [];
+  return ['river','log','dark'].filter(k=>!state.used.includes(k)&&(k!=='river'||h.x<690)&&(k!=='log'||h.x<1250)&&(k!=='dark'||state.env.time!=='night'));}
+function obstacleEvents(kind){
+  const h=hero(),o=OBST[kind],evs=[D({type:'narrate',text:o.intro})];
+  if(kind==='river'){evs.push(D({type:'introduce_obstacle',kind}),D({type:'move_character',id:h.id,x:672}));}
+  if(kind==='log'){const lx=Math.min(1250,Math.max(...chars().map(c=>c.x),h.x)+170);const e=mkEntity({type:'object',kind:'log'},{x:lx,y:750,scale:1.55});e.blocker=true;
+    evs.push(D({type:'introduce_obstacle',kind,ent:e}),D({type:'move_character',id:h.id,x:lx-190}));}
+  if(kind==='dark') evs.push(D({type:'introduce_obstacle',kind}));
+  evs.push(D({type:'ask_open_question',who:h.id,text:o.ask})); return evs;
+}
+function solve(text,evs){
+  const low=text.toLowerCase(),h=hero(),kind=state.obstacle.kind,out=[];
+  const all=state.entities.concat(M.pending);
+  const spawnO=evs.find(e=>e.type==='spawn_object'), spawnC=evs.find(e=>e.type==='spawn_character');
+  const ment=M.mentions.map(id=>all.find(e=>e.id===id)).filter(e=>e&&!e.hero&&!e.blocker);
+  const verb=low.match(/\b(swim|swam|jump|hop|leap|fly|flew|flies|climb|build|built|make|made|use|ride|rode|dig|freez|froze|frozen|push|pull|lift|carr|sail|float|throw|cut|chop|eat|ate|ask|call|sing|wait|go around|walk around|drink|drank|dry|dried|light|shine|glow|magic|wish|roll|tunnel|bounce|slide|help|blow|blew|paint|tickle|hug|dance|wake|whistl)\w*/);
+  let thing=null,helper=null,idea=null,how='crossed';
+  const made=(low.match(/\b(?:from|made of|out of|made from)\s+([a-z]+)/)||[])[1];
+  const spot=kind==='river'?{x:860,y:752}:kind==='log'?{x:(all.find(e=>e.blocker)?.x||1200)-120,y:745}:null;
+  if(spawnO){ const e=spawnO.ent; thing=(e.label||e.kind)+(made&&made!==e.kind?' made of '+made:''); if(!e.heldBy){ if(kind==='dark'&&!BIG.has(e.kind)) e.heldBy=h.id; else if(spot){e.x=spot.x;e.y=e.kind==='bridge'?726:spot.y;} } }
+  else{ const u=unknownThing(low);
+    if(u){ const e=mkEntity({type:'object',kind:u.split(' ').pop(),label:u},{x:spot?spot.x:slot(h.x,M.pending),y:spot?spot.y:undefined}); if(kind==='dark') e.heldBy=h.id; M.pending.push(e); out.push({type:'spawn_object',ent:e,src:'you'}); thing=u; }
+    else if(ment.find(e=>e.type==='object')){ const e=ment.find(e=>e.type==='object'); thing=e.label||e.kind; if(spot&&!e.heldBy) out.push(D({type:'move_character',id:e.id,x:spot.x,y:spot.y})); }
+    else if(ment.find(e=>e.type==='character')&&verb){ helper=ment.find(e=>e.type==='character'); }
+    else if(spawnC&&!verb){ return [D({type:'character_speak',who:h.id,text:`Hello, ${nameOf(spawnC.ent)}! Do you have an idea how we could get past this?`})]; }
+    else if(verb){ idea=verb[0]; }
+    else if(evs.some(e=>/^change_/.test(e.type))&&!(kind==='dark'&&evs.some(e=>e.type==='change_time'&&e.time==='day'))) { if(!/fr[eo]z|ice\b/.test(low)) return []; }
+    else if(low.split(/\s+/).length<2) return [];
+    else idea=text.replace(/[.!?]+$/,'');
+  }
+  if(kind==='river'){ if(/\b(fr[eo]z\w*|ice|icy)\b/.test(low)) how='frozen'; else if(/\b(dr(y|ied|ank|ink|ies)|evaporat\w*|disappear\w*|soak\w*|sponge)\b/.test(low)) how='dry'; }
+  if(kind==='log'&&/\b(cut|chop|saw|eat|ate|push|move|lift|roll|burn|carr|remove|magic|disappear|pull|blew|blow)\w*/.test(low)) how='removed';
+  if(kind==='dark'&&evs.some(e=>e.type==='change_time'&&e.time==='day')) how='morning';
+  // the hero reacts to exactly what was said, in his own voice
+  const pick=a=>a[(state.nextId+state.story.length)%a.length]; let say;
+  if(how==='frozen') say='Brrr! The river is turning to ice. I can slide across! Wheee!';
+  else if(how==='dry') say='Look, the water is going away! Now I can just walk across.';
+  else if(how==='morning') say='Oh! The sun is coming back. I can see the path again!';
+  else if(thing) say=pick([`${cap(an(thing))}! I would never have thought of that!`,`${cap(an(thing))}? That is brilliant. Let's try it!`,`Ooh, ${an(thing)}! Hold on tight, here we go!`]);
+  else if(helper) say=pick([`${cap(nameOf(helper))}, would you really help me? Thank you!`,`Good idea! ${cap(nameOf(helper))} will know what to do.`]);
+  else if(/^(swim|swam)/.test(idea)) say='Swim? Brrr… okay. I will be brave. One, two, three!';
+  else if(/^(jump|hop|leap|bounce)/.test(idea)) say='A really, really big jump? Okay… here I go!';
+  else if(/^(fly|flew|flies)/.test(idea)) say='Fly?! I have always wanted to fly. Up we go!';
+  else say=pick([`“${cap(idea)}”… what an idea! Let's try it!`,`I would never have thought of that. Let's do it!`]);
+  out.push(D({type:'character_speak',who:h.id,text:say}));
+  if(/jump|hop|leap|bounce|fly|flew|flies/.test(idea||'')||how==='frozen') out.push(D({type:'animate',id:h.id,anim:'jump'}));
+  out.push(D({type:'resolve_obstacle',kind,how,helper:helper?.id}));
+  const after=how==='frozen'?'Brrr, that was slippery. We made it!':kind==='dark'?'Now I can see where we are going!':how==='removed'?'The path is clear!':'We made it!';
+  if(state.stage===0) out.push(D({type:'reveal',what:'school'}),D({type:'character_speak',who:h.id,text:after+' Look, I can see my school over the hill! And then…?'}));
+  else out.push(D({type:'character_speak',who:h.id,text:after+' And then… what happens next?'}));
+  return out;
+}
+function finale(){const h=hero();return [D({type:'narrate',text:'And there, just over the hill, stood the little school.'}),D({type:'reveal',what:'school'}),
+  D({type:'move_character',id:h.id,x:1290,y:730,friends:true}),D({type:'objective_done'}),
+  D({type:'character_speak',who:h.id,text:'We made it! Thank you for imagining with me. Is this the end… or does something else happen?'})];}
+function adventureBeat(text,evs){
+  if(state.objective?.done) return [];
+  if(state.obstacle?.open) return solve(text,evs);
+  state.beats++;
+  if(state.stage>=1&&/\b(arriv\w*|got to|reached|made it to|walked to|went to|ran to|at)\b.{0,12}\bschool\b/.test(text.toLowerCase())) return finale();
+  if(state.beats>=2){ const opts=obstacleOptions(); if(state.stage>=2||!opts.length) return finale();
+    return obstacleEvents(opts.includes('river')?'river':opts[Math.floor(Math.random()*opts.length)]); }
+  return [];
+}
+
+/* ---------------------------------------------------------------- apply events to the world */
+async function apply(e){
+  const wait=ms=>sleep(FAST?Math.min(ms,120):ms);
+  switch(e.type){
+    case 'spawn_character':case 'spawn_object': state.entities.push(e.ent); render(); Sound.pop(); await wait(e.ent.asset==='generated'?900:420); break;
+    case 'name_character': {const c=ent(e.id); if(c) c.name=e.name; render(); break;}
+    case 'move_character': {const c=ent(e.id); if(!c) break; const from=c.x;
+      if(e.near){const t=ent(e.near); if(t){const tx=t.heldBy?ent(t.heldBy).x:t.x; c.x=Math.max(110,Math.min(1490,tx+(c.x<tx?-115:115)));}} else {c.x=e.x; if(e.y) c.y=e.y;}
+      if(e.friends) follow(c,from); render(); Sound.whoosh(); await wait(1300); break;}
+    case 'animate': {const el=els.get(e.id); if(el){el.classList.add(e.anim);setTimeout(()=>el.classList.remove(e.anim),1500);} await wait(500); break;}
+    case 'remove_entity': state.entities=state.entities.filter(x=>x.id!==e.id&&x.heldBy!==e.id); render(); await wait(400); break;
+    case 'change_environment': state.env.place=e.place; render(); Sound.whoosh(); await wait(900); break;
+    case 'change_weather': state.env.weather=e.weather; render(); await wait(700); break;
+    case 'change_time': state.env.time=e.time; render(); await wait(900); break;
+    case 'add_feature': state.env.river='flowing'; for(const c of state.entities) if(!c.heldBy&&c.x>715&&c.x<1000) c.x=c.x<860?slot(600):slot(1100); render(); await wait(900); break;
+    case 'narrate': showNarration(e.text); render(); state.story.push({who:'story',text:e.text}); await wait(1700); break;
+    case 'introduce_obstacle': state.obstacle={kind:e.kind,open:true}; state.used.push(e.kind);
+      if(e.kind==='river'){state.env.river='flowing'; for(const c of state.entities) if(!c.heldBy&&!c.hero&&c.x>715&&c.x<1000) c.x=slot(560);}
+      if(e.kind==='log') state.entities.push(e.ent);
+      if(e.kind==='dark') state.env.time='night';
+      render(); Sound.trouble(); await wait(1200); break;
+    case 'ask_open_question':case 'character_speak': {const c=ent(e.who); if(!c) break; if(!e.fromUser) state.story.push({who:c.name||cap(c.kind),text:e.text}); render(); await speakLine(c,e.text,e.type==='ask_open_question'); break;}
+    case 'resolve_obstacle': {const h=hero(),from=h.x;
+      if(e.kind==='river'){ if(e.how==='frozen'){state.env.river='frozen';if(state.env.weather==='clear')state.env.weather='snow';} if(e.how==='dry')state.env.river='dry'; h.x=1070; }
+      if(e.kind==='log'){ const b=state.entities.find(x=>x.blocker); if(b){ if(e.how==='removed') state.entities=state.entities.filter(x=>x!==b); else {const el=els.get(h.id);el&&el.classList.add('jump');setTimeout(()=>el&&el.classList.remove('jump'),1500);} h.x=Math.min(1380,b.x+175);} }
+      if(e.kind==='dark'){ if(e.how==='morning') state.env.time='day'; else state.env.glow=true; }
+      if(e.kind!=='dark') follow(h,from);
+      state.obstacle=null; state.stage++; state.beats=0; render(); Sound.sparkle(); await wait(1500); break;}
+    case 'reveal': state.env.school=true; render(); await wait(800); break;
+    case 'objective_done': state.objective.done=true; render(); Sound.sparkle(); await wait(500); break;
+    case 'conclude_story': await wait(1800); showEnd(); break;
+    case 'set_env': state.env[e.key]=e.val; render(); await wait(500); break;
+    case 'clear_items': state.entities=state.entities.filter(x=>!x.sceneItem); render(); await wait(400); break;
+    case 'sfx': Sound[e.name]&&Sound[e.name](); await wait(250); break;
+    case 'narrate_voice': showNarration(e.text); state.story.push({who:'story',text:e.text}); render(); $('#caption').classList.remove('on'); await speakLine(NARR,e.text,false,true); break;
+    case 'ask_choices': {const c=ent(e.who); state.moonStory.awaiting=e.scene; state.story.push({who:c.name,text:e.text}); render(); await speakLine(c,e.text,true); break;}
+  }
+}
+function follow(leader,fromX){ // friends who were with the hero come along
+  for(const c of chars()){ if(c===leader||c.blocker) continue; if(Math.abs(c.x-fromX)<420||c.x<leader.x){ c.x=-999; c.x=slot(leader.x); } }
+}
+let queue=Promise.resolve();
+function hear(text,meta){ text=text.trim(); if(!text) return; status(); const t0=performance.now(); queue=queue.then(()=>turn(text,t0,meta)).catch(err=>console.error(err)); return queue; }
+async function turn(text,t0,meta){
+  let low=text.toLowerCase();
+  if(RT.on){ if(/^(undo|oops)\b/.test(low)){ undo(); return; } if(/\b(the end)\b/.test(low)) RT.ending=true; rtTurn(text); return; }
+  if(/^(undo|oops|no wait|take that back|go back)\b/.test(low)||/\bundo that\b/.test(low)){ undo(); return; }
+  const fix=low.match(/^(no|actually|wait)[, ]+(.{6,})$/); if(fix){ undo(true); text=cap(text.slice(text.length-fix[2].length)); low=text.toLowerCase(); }
+  if(state.mode==='moon'&&!/\b(the end|happily ever after)\b/.test(low)){ await moonTurn(text,t0); return; }
+  history.push(JSON.stringify(state)); if(history.length>40) history.shift();
+  state.story.push({who:'you',text}); showNarration(text); $('#caption').classList.remove('on');
+  if(/\b(the end|happily ever after)\b/.test(low)){ logTurn(text,[{type:'conclude_story',src:'you'}]); await sleep(900); showEnd(); return; }
+  let evs=interpret(text).map(e=>({src:'you',...e}));
+  if(state.mode==='adventure') evs=evs.concat(adventureBeat(text,evs));
+  TM={t0:t0??performance.now(),stt:meta?.stt,none:!evs.length,armed:true}; TM.u=performance.now()-TM.t0;
+  TM.el=logTurn(text,evs).querySelector('.tm'); showTiming();
+  for(const e of evs) await apply(e);
+  render();
+}
+function undo(quiet){
+  if(!history.length) return; state=JSON.parse(history.pop()); if('speechSynthesis' in window) speechSynthesis.cancel();
+  $('#caption').classList.remove('on'); if(!quiet) showNarration('…let\'s take that back.'); render(); Sound.whoosh(); logTurn(quiet?'(correction)':'undo',[{type:'undo_event',src:'you'}]);
+}
+function operatorObstacle(kind){ queue=queue.then(async()=>{ if(!obstacleOptions().includes(kind)) return; history.push(JSON.stringify(state)); const evs=obstacleEvents(kind); logTurn('(operator: introduce obstacle)',evs); for(const e of evs) await apply(e); }); }
+
+/* ---------------------------------------------------------------- The Missing Moon: four moments, four predefined choices each.
+   Every choice leads back to the same storyline; only the props, Dimi's lines and the final narration change. */
+const NARR={id:'narrator',name:'Narrator',kind:'narrator',voice:{pitch:.95,rate:.92,i:3}};
+let MP=[], HX=330;
+function mObj(kind,o={}){
+  const h=hero(); let hit=lex(kind); hit=hit?{...hit}:{type:'object',kind}; if(o.emoji) hit.emoji=o.emoji;
+  const e=mkEntity(hit,{x:o.x??(o.held?h.x:slot(HX,MP)),y:o.y,scale:o.scale,heldBy:o.held?h.id:null,name:o.name});
+  e.asset='preloaded'; if(!o.keep) e.sceneItem=true; if(o.voice) e.voice=o.voice; MP.push(e);
+  return D({type:hit.type==='character'?'spawn_character':'spawn_object',ent:e});
+}
+const say=(id,text)=>D({type:'character_speak',who:id,text}), narr=text=>D({type:'narrate_voice',text});
+const mv=(x,y,friends)=>{const h=hero();if(x!=null)HX=x;return D({type:'move_character',id:h.id,x:HX,y:y??730,friends})};
+const jump=id=>D({type:'animate',id,anim:'jump'}), env=(key,val)=>D({type:'set_env',key,val}), sfx=name=>D({type:'sfx',name});
+const MOON=[
+ {q:p=>'Where did the moon go? How should we look for it?', opts:[
+  ['🔭','Telescope',/telescope|binocular|look/,h=>[mObj('telescope',{held:1}),say(h,'Let me look… wait! I can see a tiny glow, far, far away!')]],
+  ['🦉','Ask the owl',/owl|ask/,h=>{const o=mObj('owl',{keep:1,name:'Olive',voice:{pitch:.6,rate:.9,i:6}});return [o,say(h,'Excuse me, Olive the owl, have you seen the moon?'),say(o.ent.id,'Hoo-hoo! I saw it float away, toward the big mountain!')]}],
+  ['🎈','Balloon',/balloon|fly|float/,h=>[mObj('balloon',{held:1}),say(h,'Up we go! Wheee!'),mv(null,600),say(h,'From up here I can see something glowing!'),mv(null,730)]],
+  ['🔦','Flashlight',/flash ?light|torch|search|lamp/,h=>[mObj('flashlight',{held:1}),env('glow',true),say(h,'My flashlight is pointing at something shiny over there!')]]],
+  out:p=>[narr('Far away, behind a tall mountain, something mysterious was glowing.'),D({type:'clear_items'}),env('glow',false),D({type:'change_environment',place:'mountain'}),env('mglow',true)]},
+ {q:p=>`Look! Something is glowing behind that mountain, ${['just like I saw in my telescope','just like Olive said','just like I saw from my balloon','right where my flashlight is pointing'][p[0]]}. How should we get there?`, opts:[
+  ['🪜','Ladder',/ladder|climb/,h=>[mObj('ladder'),say(h,'A ladder! One step, two steps, three steps…'),mv(HX+110),jump(h)]],
+  ['🚀','Rocket',/rocket|blast|space/,h=>[mObj('rocket',{scale:1.2}),say(h,'Three, two, one… blast off!'),sfx('whoosh'),jump(h)]],
+  ['🪽','Wings',/wing/,h=>[mObj('wings',{held:1}),say(h,'Look, I have wings! Flap, flap, flap!'),mv(null,600),mv(null,730)]],
+  ['🚂','Train',/train|choo|rail/,h=>[mObj('train'),say(h,'Choo choo! All aboard the little train!'),sfx('whoosh')]]],
+  out:p=>{const c=mObj('mooncloud',{keep:1,x:1080,y:540,scale:1.25,name:'Cloud',voice:{pitch:1.7,rate:1.05,i:2}});state.moonStory.cloud=c.ent.id;
+   return [narr('Up, up, up they went, all the way to the top of the mountain. And there was the moon, stuck inside a giant cloud!'),D({type:'clear_items'}),env('mglow',false),mv(620,730,true),env('moon','cloud'),c,say(c.ent.id,'Mmm… the moon is so cosy in here. I don\'t want to let go…')]}},
+ {q:p=>`${['We climbed all the way up!','What a rocket ride!','Phew, my wings are tired!','Thank you, little train!'][p[1]]} Oh no! The moon is stuck! How can we help?`, opts:[
+  ['🪶','Tickle it',/tickl|feather|giggl/,h=>{const c=state.moonStory.cloud;return [mObj('feather',{held:1}),say(h,'Tickle, tickle, tickle!'),jump(c),say(c,'Hee hee hee! Stop, that tickles!')]}],
+  ['🪄','Magic wand',/wand|magic|spell/,h=>{const c=state.moonStory.cloud;return [mObj('wand',{held:1}),sfx('sparkle'),say(h,'Abracadabra! Cloud, please let the moon go!'),jump(c)]}],
+  ['🪭','Blow it away',/blow|wind|fan|puff/,h=>{const c=state.moonStory.cloud;return [mObj('fan',{held:1,emoji:'🪭'}),D({type:'change_weather',weather:'wind'}),say(h,'Whoooosh! Off you go, cloud!'),say(c,'Whoa, whoa, I\'m floating away!')]}],
+  ['🎵','Sing a song',/sing|song|music|la la/,h=>{const c=state.moonStory.cloud;return [mObj('song',{emoji:'🎵'}),say(h,'La la la, little cloud, please let the moon go home…'),say(c,'What a lovely song. All right, I\'ll let go.')]}]],
+  out:p=>[D({type:'remove_entity',id:state.moonStory.cloud}),D({type:'change_weather',weather:'clear'}),env('moon','back'),env('lit',true),sfx('sparkle'),
+   narr('The cloud let go, the moon floated back into the sky, and the whole world lit up!'),D({type:'clear_items'})]},
+ {q:p=>`${['That cloud is still giggling.','That was real magic!','Bye bye, cloud!','The cloud loved your song.'][p[2]]} We did it! The moon is back! How should we celebrate?`, opts:[
+  ['🎆','Fireworks',/firework|bang|sparkl/,h=>[mObj('fireworks',{emoji:'🎆',x:HX+220,y:520}),mObj('sparkler',{emoji:'🎇',x:HX+460,y:470}),sfx('sparkle'),say(h,'Boom! Fizz! Look at all the colours!'),sfx('sparkle')]],
+  ['💃','Dance',/danc|star/,h=>[mObj('star',{x:HX+150,y:600}),mObj('star',{x:HX+300,y:560}),mObj('star',{x:HX+450,y:600}),say(h,'Dance with me, stars! Twirl, twirl!'),jump(h)]],
+  ['🧺','Picnic',/picnic|eat|food|basket/,h=>[mObj('basket',{emoji:'🧺'}),mObj('cheese'),say(h,'A moonlight picnic! There is cheese for everyone.')]],
+  ['💤','Sleep',/home|dream|sleep|bed/,h=>[mObj('zzz',{emoji:'💤',x:HX+60,y:600}),say(h,'Yawn… what an adventure. Goodnight, moon.')]]],
+  out:p=>[narr(`That night, Dimi ${['looked through a telescope','asked a wise old owl for help','flew up in a balloon','searched with a flashlight'][p[0]]}, ${['climbed a tall ladder','built a rocket','grew magical wings','rode a little train'][p[1]]} to reach the top of the mountain, and ${['tickled the cloud until it giggled','waved a magic wand','blew the cloud away','sang the cloud a song'][p[2]]} to set the moon free. ${['Then they celebrated with magical fireworks.','Then they danced with the stars.','Then they had a moonlight picnic.','Then they went home and dreamed sweet dreams.'][p[3]]} And thanks to Dimi and his imaginative little friend, the moon shone brighter than ever.`),
+   D({type:'objective_done'}),say(hero().id,'Thank you for imagining with me!'),D({type:'conclude_story'})]}
+];
+function moonBegin(){
+  Object.assign(state.env,{time:'night',moon:'gone'}); MP=[]; HX=330;
+  const t=mkEntity({type:'character',kind:'mouse'},{name:'Dimi',x:HX,y:730}); t.hero=true; t.scarf=true; state.last=t.id;
+  state.objective={text:'Find the missing moon',done:false}; state.moonStory={awaiting:null,picks:[],cloud:null};
+  const evs=[D({type:'spawn_character',ent:t}),narr('Once upon a time, Dimi looked outside his window and noticed something strange. The moon was gone!'),D({type:'ask_choices',scene:0,who:t.id,text:MOON[0].q([])})];
+  logTurn('(The Missing Moon begins)',evs); render();
+  queue=queue.then(async()=>{await sleep(FAST?50:700); for(const e of evs) await apply(e);});
+}
+function renderChoices(){
+  const m=state.moonStory, on=state.mode==='moon'&&m&&m.awaiting!=null, box=$('#choices');
+  document.body.classList.toggle('choosing',!!on); if(!on){box.dataset.scene='';return;}
+  if(box.dataset.scene!==String(m.awaiting)){ box.dataset.scene=m.awaiting;
+    box.innerHTML=MOON[m.awaiting].opts.map((o,i)=>`<button class="choice" data-c="${i}"><em>${i+1}</em><i>${o[0]}</i><span>${esc(o[1])}</span></button>`).join(''); }
+  $('#statusT').textContent=Ear.on?'Listening… say a choice, or tap a card':'Tap a card, press 1–4, or type a choice';
+}
+$('#choices').onclick=e=>{const b=e.target.closest('[data-c]'); if(b) choose(+b.dataset.c);};
+function choose(i){ hear(String(i+1)); }
+function matchChoice(text,n){
+  const low=text.toLowerCase(), num=[/^\s*(1|one|first)\b/,/^\s*(2|two|second)\b/,/^\s*(3|three|third)\b/,/^\s*(4|four|fourth|last)\b/].findIndex(r=>r.test(low));
+  if(num>=0) return num; return MOON[n].opts.findIndex(o=>o[2].test(low));
+}
+async function moonTurn(text,t0){
+  const m=state.moonStory; if(!m||m.awaiting==null) return;
+  const n=m.awaiting, i=matchChoice(text,n), h=hero();
+  if(i<0){ logTurn(text,[]); await speakLine(h,'Hmm, which one should we try? You can pick any of the four.',true); return; }
+  history.push(JSON.stringify(state)); const o=MOON[n].opts[i];
+  m.awaiting=null; m.picks.push(i); state.story.push({who:'choice',text:o[1]}); MP=[]; render(); $('#caption').classList.remove('on');
+  const evs=[...o[3](h.id),...MOON[n].out(m.picks)]; if(n<3) evs.push(D({type:'ask_choices',scene:n+1,who:h.id,text:MOON[n+1].q(m.picks)}));
+  TM={t0:t0??performance.now(),none:false,armed:true}; TM.u=performance.now()-TM.t0;
+  TM.el=logTurn(`${text}  →  choice ${n+1}: ${o[1]}`,evs.map(e=>({...e,src:e.src==='director'?'director':'you'}))).querySelector('.tm'); showTiming();
+  for(const e of evs) await apply(e); render();
+}
+
+/* ---------------------------------------------------------------- LIVE DIRECTOR: OpenAI gpt-realtime (Adventure mode, ?director=realtime)
+   Typed input only for now (no mic, no speech-to-text). The model speaks out loud and changes the
+   world ONLY through tools whose arguments are enums of things we can draw. Everything goes through
+   the same apply() as the mock director. The API key stays in server.mjs; we get a short-lived ek_ key. */
+const QS=new URLSearchParams(location.search);
+const RT={want:QS.get('director')==='realtime', model:QS.get('model')==='mini'?'mini':'full', on:false, pc:null, dc:null, audio:null,
+  calls:[], pend:[], ob:null, used:[], solved:0, arrived:false, ended:false, cap:'', capOn:false, cost:0, usage:{ai:0,ac:0,at:0,ao:0,to:0}, cutoff:null, turnEl:null, busy:false};
+const RT_PRICE={full:{ai:32,ac:.4,at:4,ao:64,to:16}, mini:{ai:10,ac:.3,at:.6,ao:20,to:2.4}};   // $ per 1M tokens, approx.
+const CATALOG=[...Object.keys(DRAWN_CHAR),...DRAWN_OBJ,...Object.keys(EMO_CHAR),...Object.keys(EMO_OBJ)].filter((k,i,a)=>a.indexOf(k)===i&&!['log','tree'].includes(k));
+const RT_TOOLS=[
+ {type:'function',name:'spawn',description:'Draw a new character or thing into the picture. Only kinds from the list exist; pick the closest one if the child names something else.',
+  parameters:{type:'object',properties:{kind:{type:'string',enum:CATALOG},name:{type:'string',description:'Only if the child gave the character a name, e.g. Pip. Never invent names.'},
+   color:{type:'string',enum:Object.keys(COLORS)},size:{type:'string',enum:['small','normal','big']},held_by_timmy:{type:'boolean',description:'Small things Timmy carries (umbrella, flashlight, wand)'}},required:['kind']}},
+ {type:'function',name:'set_weather',description:'Change the weather.',parameters:{type:'object',properties:{weather:{type:'string',enum:['clear','rain','snow','wind','storm']}},required:['weather']}},
+ {type:'function',name:'set_time',description:'Day or night.',parameters:{type:'object',properties:{time:{type:'string',enum:['day','night']}},required:['time']}},
+ {type:'function',name:'set_place',description:'Change the landscape around the path.',parameters:{type:'object',properties:{place:{type:'string',enum:['meadow','farm','forest','seaside','mountain']}},required:['place']}},
+ {type:'function',name:'move',description:'Move a character next to someone/something, or a little further along the path.',parameters:{type:'object',properties:{who:{type:'string',description:'Name or kind, e.g. Timmy, Pip, dragon'},to:{type:'string',description:'Name or kind to go next to, or "ahead"'}},required:['who','to']}},
+ {type:'function',name:'jump',description:'Make a character jump, hop, dance or fly up for a moment.',parameters:{type:'object',properties:{who:{type:'string'}},required:['who']}},
+ {type:'function',name:'remove',description:'Something or someone leaves the picture.',parameters:{type:'object',properties:{who:{type:'string'}},required:['who']}},
+ {type:'function',name:'introduce_obstacle',description:'Put a problem in Timmy\'s way. Only kinds listed as available in the last tool result or the start message work.',parameters:{type:'object',properties:{kind:{type:'string',enum:['river','log','dark']}},required:['kind']}},
+ {type:'function',name:'resolve_obstacle',description:'The child\'s idea solves the current obstacle. Spawn the helpful thing first if there is one.',parameters:{type:'object',properties:{how:{type:'string',enum:['crossed','frozen','dried_up','removed','light','morning'],description:'crossed = jumped/flew/boat/bridge/swam over; frozen/dried_up only for the river; removed only for the log; light/morning only for the dark'},jump:{type:'boolean'}},required:['how']}},
+ {type:'function',name:'arrive_at_school',description:'Timmy (and friends) reach the school. Use after two obstacles are solved.',parameters:{type:'object',properties:{}}},
+ {type:'function',name:'end_story',description:'Finish the story with a short recap that retells the child\'s ideas.',parameters:{type:'object',properties:{recap:{type:'string'}},required:['recap']}}
+];
+const RT_PROMPT=`You are the voice of a picture-book game called "And Then…". You play Timmy, a small, brave, cheerful mouse with a red scarf, and you also narrate.
+The player is a child aged 5 to 8 who TYPES what happens next (a grown-up may type for them). The picture on screen only changes when you call tools.
+
+THE STORY SPINE (fixed): Timmy has to get to school. Along the way there are exactly two obstacles, then he arrives at school.
+"We decide WHAT happens, the child decides HOW." Never solve an obstacle yourself: ask, then use the child's idea.
+
+EACH TURN
+- First call the tools for what the child said (spawn the things they mention, weather, moving, jumping), THEN speak.
+- Speak at most two short sentences, about 20 words in total, in Timmy's voice, warm and playful, English only.
+- End with one open question ("And then…?", "How could we get across?").
+- Say "yes, and" to every idea. Never say no. If something is impossible, make it a little magical, and draw the closest thing from the catalogue.
+- Keep it kind and safe: nothing scary, violent or sad; gently turn such ideas into something friendly.
+- Don't describe the tools or mention that you are an AI.
+
+PACING
+- Obstacle 1: after the child's first or second idea, call introduce_obstacle with "river", describe it, ask how to get past, and STOP. Never introduce and resolve in the same turn.
+- Obstacle 2: after the river is solved and the child adds one more idea, call introduce_obstacle with "log" (a fallen tree) or "dark" (night falls). If the child already mentions a tree or the dark, use that one.
+- If a tool returns ok:false, read the error, fix the call and try again in the same turn. Never tell the child something is not possible.
+- When an obstacle is on screen, the child's next idea solves it: spawn the helpful thing if there is one, call resolve_obstacle, then cheer briefly and ask what happens next.
+- After the second obstacle is solved and the child adds one more idea, call arrive_at_school, then end_story with a two-sentence recap using the child's own ideas, then say goodbye: "Thank you for imagining with me!"
+- If the child types "the end", call arrive_at_school if needed, then end_story.`;
+
+const RT_PROMPT_FREE=`You are the storyteller voice of a picture-book game called "And Then…", in FREE PLAY.
+The player is a child aged 5 to 8 who TYPES the story (a grown-up may type for them). There is no set goal: the child is the author, you are the illustrator and storyteller who brings their ideas to life. The picture only changes when you call tools.
+
+EACH TURN
+- First call tools for EVERYTHING the child mentions: spawn each character and thing (with the name and colour they give), weather, day or night, the landscape, a river, moving, jumping, leaving. Then speak.
+- Speak at most two short sentences, about 20 words in total, warm and playful, English only. Retell their idea vividly; you may give a character one short line in a funny voice.
+- End with an open nudge such as "And then…?" or a tiny question about their world ("What does Bo say?").
+- Follow the child. Never take over the plot, never add big events of your own. A small, gentle surprise every few turns is fine (a butterfly, the wind picks up).
+- Say "yes, and" to every idea. Never say no. If something isn't in the catalogue, draw the closest thing and keep the child's word for it when you talk.
+- Keep it kind and safe: nothing scary, violent or sad; gently turn such ideas into something friendly.
+- Don't describe the tools or mention that you are an AI.
+- Only when the child types "the end": call end_story with a two-sentence retelling of their story, then say "Thank you for imagining with me!"`;
+const RT_TOOLS_FREE=[...RT_TOOLS.filter(t=>!['introduce_obstacle','resolve_obstacle','arrive_at_school'].includes(t.name)).map(t=>t.name==='move'?{...t,description:'Move a character next to someone/something, or a little further along.'}:t.name==='spawn'?{...t,parameters:{...t.parameters,properties:Object.fromEntries(Object.entries(t.parameters.properties).filter(([k])=>k!=='held_by_timmy'))}}:t),
+ {type:'function',name:'add_river',description:'A river or stream appears across the middle of the picture.',parameters:{type:'object',properties:{}}}];
+function rtFind(q){ if(!q) return hero(); const s=String(q).toLowerCase().replace(/^the /,'').trim(), all=state.entities.concat(RT.pend);
+  return all.find(e=>(e.name||'').toLowerCase()===s)||[...all].reverse().find(e=>e.kind===s||(e.label||'').toLowerCase()===s)||(/timmy|mouse|me|hero/.test(s)?hero():null); }
+function rtOpts(){ if(RT.ob||RT.arrived) return []; return ['river','log','dark'].filter(k=>!RT.used.includes(k)&&(k!=='river'||RT.solved===0)&&(k!=='dark'||state.env.time!=='night')); }
+function rtWorld(){ const h=hero(); return {timmy_x:h?Math.round(h.x):null, obstacle:RT.ob||null, obstacles_solved:RT.solved, available_obstacles:rtOpts(),
+  at_school:RT.arrived, weather:state.env.weather, time:state.env.time, place:state.env.place,
+  on_screen:state.entities.filter(e=>!e.blocker).map(e=>e.name?`${e.name} (${e.kind})`:e.kind)}; }
+// one tool call -> the same structured events the mock director emits
+function rtEvents(name,a){
+  const h=hero()||chars()[0]||{x:670,id:null};
+  switch(name){
+    case 'spawn':{ const hit=lex(a.kind); if(!hit) return {err:'unknown kind'}; const sk=(RT.turn||0)+':'+hit.kind+':'+(a.name||''); RT.seen=RT.seen||{}; RT.seen[sk]=(RT.seen[sk]||0)+1; if(!a.name&&hit.type==='object'&&RT.seen[sk]>1&&!/\b(two|three|four|five|some|many|lots)\b/i.test(RT.lastText||'')) return {evs:[],note:'already drawn'}; M={mentions:[],pending:[]};
+      const held=a.held_by_timmy&&h.id&&hit.type==='object'&&!BIG.has(hit.kind);
+      let x=slot(h.x??670,RT.pend);
+      let nm=a.name&&hit.type==='character'?cap(String(a.name).trim()):null; if(nm&&(nm.toLowerCase().includes(hit.kind)||/^(little|big|friendly|giant|the|a|an) /i.test(nm))) nm=null; const ob=state.obstacle?.kind; if(!held&&BIG.has(hit.kind)&&ob==='river') x=860;
+      const e=mkEntity(hit,{name:nm,color:COLORS[a.color],scale:a.size==='small'?.8:a.size==='big'?1.45:1,x,y:BIG.has(hit.kind)&&ob==='river'?(hit.kind==='bridge'?726:752):undefined,heldBy:held?h.id:null});
+      return {evs:[D({type:hit.type==='character'?'spawn_character':'spawn_object',ent:e})]}; }
+    case 'set_weather': if(state.env.weather===a.weather) return {evs:[]}; return {evs:[D({type:'change_weather',weather:a.weather})]};
+    case 'set_time': if(state.env.time===a.time) return {evs:[]}; return {evs:[D({type:'change_time',time:a.time})]};
+    case 'set_place': return {evs:[D({type:'change_environment',place:a.place==='meadow'?'meadow':a.place})]};
+    case 'move':{ const c=rtFind(a.who); if(!c) return {err:'no one called '+a.who};
+      if(/^(ahead|forward|along|on|onward)$/.test(String(a.to).toLowerCase().trim())){ if(state.obstacle) return {err:'an obstacle is in the way; it must be solved first'}; return {evs:[D({type:'move_character',id:c.id,x:RT.mode==='free'?Math.min(c.x+160,1440):Math.min(c.x+140,state.stage>=1?1180:640)})]}; }
+      const t=rtFind(a.to); if(!t) return {err:'nothing called '+a.to}; return {evs:[D({type:'move_character',id:c.id,near:t.id})]}; }
+    case 'jump':{ const c=rtFind(a.who); return c?{evs:[D({type:'animate',id:c.id,anim:'jump'})]}:{err:'no one called '+a.who}; }
+    case 'remove':{ const c=rtFind(a.who); if(!c||c.hero) return {err:'cannot remove that'}; return {evs:[D({type:'remove_entity',id:c.id})]}; }
+    case 'introduce_obstacle':{ if(RT.ob) return {err:'there is already an obstacle'}; if(RT.solved>=2) return {err:'Both obstacles are done: time to arrive at school.'}; if(!rtOpts().includes(a.kind)) return {err:'Not available. Call introduce_obstacle again with one of: '+rtOpts().join(', ')}; RT.used.push(a.kind);
+      RT.obTurn=RT.turn||0; RT.ob=a.kind; const oe=obstacleEvents(a.kind).filter(e=>!/narrate|ask_open_question/.test(e.type));
+      if(a.kind==='log'){ const lx=oe.find(e=>e.ent)?.ent.x||1200; chars().filter(c=>!c.hero&&c.x>lx-330).forEach((c,i)=>oe.push(D({type:'move_character',id:c.id,x:Math.max(140,lx-330-i*120)}))); }
+      return {evs:oe,note:'Now STOP: describe the problem in one sentence and ask the child how to get past it. Do not solve it yourself.'}; }
+    case 'resolve_obstacle':{ const k=RT.ob; if(!k) return {err:'there is no obstacle right now'};
+      if((RT.turn||0)<=(RT.obTurn??-1)) return {err:'The child has not answered yet. Ask them how Timmy could get past it, then wait for their idea.'};
+      let how={crossed:'crossed',frozen:'frozen',dried_up:'dry',removed:'removed',light:'crossed',morning:'morning'}[a.how]||'crossed';
+      if(k!=='river'&&(how==='frozen'||how==='dry')) how='crossed'; if(k!=='log'&&how==='removed') how='crossed'; if(k==='dark'&&a.how==='light') how='light';
+      const evs=[]; if(a.jump||how==='frozen') evs.push(D({type:'animate',id:h.id,anim:'jump'}));
+      evs.push(D({type:'resolve_obstacle',kind:k,how})); if(RT.solved===0) evs.push(D({type:'reveal',what:'school'})); RT.ob=null; RT.solved++; return {evs}; }
+    case 'arrive_at_school':{ if(RT.arrived) return {evs:[]}; if(RT.ob&&!RT.ending) return {err:'Solve the obstacle first: ask the child how.'};
+      const pre=[]; if(RT.ob){ pre.push(D({type:'resolve_obstacle',kind:RT.ob,how:'crossed'})); RT.ob=null; } if(RT.solved<2&&!RT.ending) return {err:'Not yet: Timmy has solved '+RT.solved+' of 2 obstacles. Keep the story going.'}; RT.arrived=true; return {evs:pre.concat(finale().filter(e=>e.type!=='character_speak'&&e.type!=='narrate'))}; }
+    case 'add_river': if(state.env.river) return {evs:[]}; return {evs:[D({type:'add_feature',feature:'river'})]};
+    case 'end_story': if(RT.ended) return {evs:[]}; if(RT.mode==='free'?!RT.ending:(!RT.arrived&&!RT.ending)) return {err:RT.mode==='free'?'Only when the child says the end.':'Arrive at school first.'}; RT.ended=true; return {evs:[{type:'narrate',text:a.recap||'And that was the story.',src:'director'}], end:true};
+  }
+  return {err:'unknown tool'};
+}
+function rtLabel(t){ $('#rtLabel').innerHTML=t; $('#rtLabel').classList.toggle('on',!!t); }
+function rtSend(o){ if(RT.dc&&RT.dc.readyState==='open') RT.dc.send(JSON.stringify(o)); }
+async function rtConnect(){
+  rtLabel('<b>LIVE</b> connecting…');
+  const r=await fetch('/session?model='+RT.model,{method:'POST'}); const s=await r.json().catch(()=>({}));
+  if(!r.ok||!s.value) throw new Error(s.error||('server said '+r.status+' (run start.command, not a plain file server)'));
+  const pc=RT.pc=new RTCPeerConnection(); const au=RT.audio=document.createElement('audio'); au.autoplay=true; au.muted=Sound.muted; document.body.appendChild(au);
+  pc.ontrack=e=>{au.srcObject=e.streams[0];};
+  pc.addTransceiver('audio',{direction:'recvonly'});            // we only listen: typed input, no mic
+  const dc=RT.dc=pc.createDataChannel('oai-events'); dc.onmessage=e=>rtOn(JSON.parse(e.data));
+  const opened=new Promise((res,rej)=>{dc.onopen=res;setTimeout(()=>rej(new Error('timed out opening the data channel')),12000);}); opened.catch(()=>{});
+  const offer=await pc.createOffer(); await pc.setLocalDescription(offer);
+  const a=await fetch('https://api.openai.com/v1/realtime/calls',{method:'POST',body:offer.sdp,headers:{Authorization:'Bearer '+s.value,'Content-Type':'application/sdp'}});
+  if(!a.ok) throw new Error('OpenAI call failed: '+a.status+' '+(await a.text()).slice(0,160));
+  await pc.setRemoteDescription({type:'answer',sdp:await a.text()}); await opened;
+  rtSend({type:'session.update',session:{type:'realtime',instructions:RT.mode==='free'?RT_PROMPT_FREE:RT_PROMPT,tools:RT.mode==='free'?RT_TOOLS_FREE:RT_TOOLS,tool_choice:'auto',
+    audio:{input:{turn_detection:null},output:{voice:'marin'}}}});
+  RT.on=true; RT.modelName=s.model; rtLabel(`<b>LIVE</b> ${s.model} · type to play`);
+  RT.cutoff=setTimeout(()=>{ rtLabel('<b>LIVE</b> 5-minute cap reached'); rtHang(); showEnd(); },5*60*1000);
+}
+function rtFinish(){ if(!RT.endAfterAudio) return; RT.endAfterAudio=false; queue=queue.then(async()=>{ rtHang(); showEnd(); }); }
+function rtHang(){ clearTimeout(RT.cutoff); if(!RT.pc) return; try{RT.dc&&RT.dc.close();}catch(_){} try{RT.pc&&RT.pc.close();}catch(_){} if(RT.audio) RT.audio.remove(); RT.on=false; RT.pc=null;
+  console.log(`[live] session cost ≈ $${RT.cost.toFixed(3)}`, RT.usage); }
+// typed line from the child -> model
+function rtTurn(text){ if(EL.on) return elTurn(text);
+  RT.turn=(RT.turn||0)+1; RT.lastText=text;
+  history.push(JSON.stringify(state)); if(history.length>40) history.shift();
+  state.story.push({who:'you',text}); showNarration(text); $('#caption').classList.remove('on');
+  TM={t0:performance.now(),none:false,armed:false}; TM.el=(RT.turnEl=logTurn(text,[])).querySelector('.tm'); rtShowTiming();
+  if(RT.resp) rtSend({type:'response.cancel'}); if(RT.speaking) rtSend({type:'output_audio_buffer.clear'});
+  rtSend({type:'conversation.item.create',item:{type:'message',role:'user',content:[{type:'input_text',text}]}});
+  rtSend({type:'response.create'});
+}
+function rtShowTiming(){ if(!TM||!TM.el) return; const f=v=>v==null?'…':Math.round(v)+' ms';
+  TM.el.textContent=`⏱ first tool call ${TM.u==null?'(none)':f(TM.u)} · world changed ${f(TM.p)} · voice started ${f(TM.v)} · ≈ $${RT.cost.toFixed(3)} so far`; }
+function rtAddEvs(evs){ if(!RT.turnEl||!evs.length) return; [...RT.turnEl.querySelectorAll('.ev')].forEach(n=>{ if(/director stays silent/.test(n.textContent)) n.remove(); }); const tmp=logTurn('',evs); tmp.querySelectorAll('.ev:not(.tm)').forEach(n=>RT.turnEl.insertBefore(n,RT.turnEl.querySelector('.tm'))); tmp.remove(); }
+function rtCaption(t,fin){ if(RT.mode==='free'){ const n=$('#narration'), sp=wordSpans(n,t); if(!fin&&sp.length) sp[sp.length-1].classList.add('on'); n.classList.add('on'); clearTimeout(narTimer); if(fin) narTimer=setTimeout(()=>n.classList.remove('on'),9000); return; }
+  const h=hero(); if(!h) return; $('#who').textContent=h.name; const spans=wordSpans($('#line'),t); if(!fin&&spans.length) spans[spans.length-1].classList.add('on');
+  const c=$('#caption'); if(!c.classList.contains('on')){ c.classList.add('on'); clearTimeout(capTimer); } placeBubble(els.get(h.id)); }
+function rtOn(m){
+  switch(m.type){
+    case 'response.function_call_arguments.done': {
+      if(TM&&TM.u==null){TM.u=performance.now()-TM.t0;}
+      let a={}; try{a=JSON.parse(m.arguments||'{}');}catch(_){}
+      // decide the events right away (against the world plus anything spawned but not yet drawn) and answer the
+      // model at once, so it can start talking while the animations play one after another in the world queue
+      let r; try{ r=rtEvents(m.name,a); }catch(err){ console.error(err); r={err:'something went wrong'}; }
+      const w=rtWorld(); let out;
+      if(r.err) out={ok:false,error:r.err,world:w};
+      else{ out={ok:true,world:w}; if(r.note) out.note=r.note; if(r.end) RT.ending=true; rtAddEvs(r.evs);
+        const born=r.evs.filter(e=>e.ent).map(e=>e.ent); RT.pend.push(...born);
+        queue=queue.then(async()=>{ for(const e of r.evs) await apply(e); RT.pend=RT.pend.filter(x=>!born.includes(x)); if(TM&&TM.p==null){TM.p=performance.now()-TM.t0;} rtShowTiming(); }).catch(err=>console.error(err)); }
+      console.log('[live] tool',m.name,JSON.stringify(a),out.ok?'':out.error);
+      RT.calls.push(Promise.resolve({type:'conversation.item.create',item:{type:'function_call_output',call_id:m.call_id,output:JSON.stringify(out)}}));
+      rtShowTiming(); break; }
+    case 'response.created': RT.resp=true; break;
+    case 'response.done': { RT.resp=false;
+      const u=m.response?.usage; if(u){ const i=u.input_token_details||{}, o=u.output_token_details||{}, P=RT_PRICE[RT.model];
+        const d={ai:(i.audio_tokens||0)-(i.cached_tokens_details?.audio_tokens||0), ac:i.cached_tokens||0, at:(i.text_tokens||0)-(i.cached_tokens_details?.text_tokens||0), ao:o.audio_tokens||0, to:o.text_tokens||0};
+        for(const k in d){RT.usage[k]+=d[k]; RT.cost+=Math.max(0,d[k])*P[k]/1e6;} rtShowTiming(); }
+      if(m.response?.status==='cancelled'){ RT.calls=[]; break; }
+      if(RT.calls.length){ const c=RT.calls; RT.calls=[]; Promise.all(c).then(outs=>{ outs.forEach(rtSend); rtSend({type:'response.create'}); }); }
+      else if(RT.ending){ RT.ending=false; RT.endAfterAudio=true; setTimeout(()=>{ if(RT.endAfterAudio) rtFinish(); },20000); }
+      break; }
+    case 'response.output_audio_transcript.delta': case 'response.audio_transcript.delta':
+      RT.cap+=m.delta; rtCaption(RT.cap); break;
+    case 'response.output_audio_transcript.done': case 'response.audio_transcript.done':
+      if(m.transcript){ state.story.push({who:RT.mode==='free'?'story':(hero()?.name||'Timmy'),text:m.transcript}); rtCaption(m.transcript,true); } RT.cap=''; break;
+    case 'output_audio_buffer.started': { RT.speaking=true; if(TM&&TM.v==null){TM.v=performance.now()-TM.t0; rtShowTiming();} const el=els.get(hero()?.id); el&&el.classList.add('talking'); break; }
+    case 'output_audio_buffer.stopped': case 'output_audio_buffer.cleared': { RT.speaking=false; if(RT.endAfterAudio) setTimeout(rtFinish,1200); const el=els.get(hero()?.id); el&&el.classList.remove('talking'); clearTimeout(capTimer); capTimer=setTimeout(()=>$('#caption').classList.remove('on'),3500); break; }
+    case 'error': console.warn('[live]',m.error); if(!/no active response|cancel/i.test(m.error?.message||'')) rtLabel('<b>LIVE</b> error: '+esc(m.error?.message||'unknown')); break;
+  }
+}
+async function rtBegin(mode){
+  RT.mode=mode; if(mode==='free') return rtBeginFree();
+  const t=mkEntity({type:'character',kind:'mouse'},{name:'Timmy',x:400,y:730}); t.hero=true; t.scarf=true; state.objective={text:'Timmy needs to get to school',done:false}; state.last=t.id;
+  document.body.classList.add('typing','live'); logTurn('(live adventure begins)',[]);
+  queue=queue.then(()=>apply(D({type:'spawn_character',ent:t})));
+  try{ await rtConnect(); }
+  catch(err){ console.warn('[live] falling back to the mock director:',err); rtHang(); rtLabel(''); RT.on=false; document.body.classList.remove('live');
+    showNarration('Live AI voice unavailable ('+err.message+'). Using the stand-in director.');
+    const evs=[D({type:'character_speak',who:t.id,text:'Hello! I\'m Timmy. I need to get to school today. Will you tell my story?'})];
+    queue=queue.then(async()=>{ for(const e of evs) await apply(e); }); return; }
+  TM={t0:performance.now(),armed:false}; RT.turnEl=logTurn('(Timmy says hello)',[]); TM.el=RT.turnEl.querySelector('.tm');
+  rtSend({type:'conversation.item.create',item:{type:'message',role:'user',content:[{type:'input_text',text:'(The game starts. Greet the child as Timmy in one or two short sentences, say you need to get to school, and ask them to tell your story. Do not call tools yet.)'}]}});
+  rtSend({type:'response.create'}); $('#say').focus();
+}
+
+async function rtBeginFree(){
+  document.body.classList.add('typing','live'); logTurn('(live free play begins)',[]); showNarration('Once upon a time…');
+  try{ await rtConnect(); }
+  catch(err){ console.warn('[live] falling back to the mock director:',err); rtHang(); rtLabel(''); RT.on=false; document.body.classList.remove('live');
+    showNarration('Live AI voice unavailable ('+err.message+'). Using the stand-in director.'); return; }
+  TM={t0:performance.now(),armed:false}; RT.turnEl=logTurn('(storyteller says hello)',[]); TM.el=RT.turnEl.querySelector('.tm');
+  rtSend({type:'conversation.item.create',item:{type:'message',role:'user',content:[{type:'input_text',text:'(The game starts. In one short sentence, invite the child to begin their story, ending with "Once upon a time…?" Do not call tools yet.)'}]}});
+  rtSend({type:'response.create'}); $('#say').focus();
+}
+
+/* ---------------------------------------------------------------- LIVE DIRECTOR: ElevenLabs Agent (?director=elevenlabs)
+   Same contract as the gpt-realtime director above: the agent changes the world ONLY through client tools whose
+   handlers call rtEvents() and then apply(). Differences: the child can TALK (mic → agent ASR, or type), and the
+   agent has several voices (Timmy by default, <Narrator>…</Narrator>, <Friend>…</Friend>).
+   Raw WebSocket protocol, no SDK: mic → 16 kHz PCM → user_audio_chunk; agent audio (16 kHz PCM) → WebAudio.
+   server.mjs creates/updates the agent from elSpec() and returns a signed URL; the API key never reaches the page. */
+var EL={want:QS.get('director')==='elevenlabs', on:false, ws:null, ctx:null, stream:null, proc:null, micOn:true,
+  playAt:0, srcs:[], align:[], t0:0, started:0, cutoff:null, endTimer:null, typed:false};
+const EL_PRICE_MIN=0.08;   // $ per connected minute (list price, LLM extra)
+function elSpec(mode){
+  const free=mode==='free';
+  const said=s=>s.replace(/\bwho TYPES\b/,'who SPEAKS (or a grown-up types)').replace(/\bTYPES\b/g,'SAYS').replace(/\btypes "the end"/g,'says "the end"').replace(/\(a grown-up may type for them\)/,'');
+  const voices=free
+    ? `\n\nVOICES\n- Your normal voice is the storyteller.\n- When a character the child invented speaks, wrap ONLY their words in <Friend>…</Friend>. Never nest tags; always close them.`
+    : `\n\nVOICES\n- Your normal voice is Timmy.\n- Short scene descriptions go in <Narrator>…</Narrator> (one sentence at most per turn, optional).\n- When a friend the child invented speaks, wrap ONLY their words in <Friend>…</Friend>.\n- Never nest tags; always close them. Never say the tag names out loud.\n\nLISTENING\n- The child talks, often slowly and with pauses. If what you heard is unclear, guess kindly from the story so far instead of asking them to repeat.`;
+  return {mode, prompt:said(free?RT_PROMPT_FREE:RT_PROMPT)+voices,
+    tools:(free?RT_TOOLS_FREE:RT_TOOLS).map(t=>({name:t.name,description:t.description,parameters:t.parameters}))};
+}
+function elSend(o){ if(EL.ws&&EL.ws.readyState===1) EL.ws.send(JSON.stringify(o)); }
+function elB64(i16){ const u=new Uint8Array(i16.buffer); let s=''; for(let i=0;i<u.length;i+=0x8000) s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000)); return btoa(s); }
+function elPlaying(){ return EL.ctx&&EL.ctx.currentTime<EL.playAt+0.25; }
+async function elConnect(mode){
+  rtLabel('<b>LIVE</b> connecting…');
+  const r=await fetch('/el-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(elSpec(mode))});
+  const s=await r.json().catch(()=>({}));
+  if(!r.ok||!s.signed_url) throw new Error(s.error||('server said '+r.status+' (run start.command, not a plain file server)'));
+  const ctx=EL.ctx=new AudioContext({sampleRate:16000}); await ctx.resume();
+  try{ EL.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}); }
+  catch(err){ console.warn('[el] no microphone, typing only:',err.message); EL.stream=null; }
+  const ws=EL.ws=new WebSocket(s.signed_url);
+  await new Promise((res,rej)=>{ ws.onopen=res; ws.onerror=()=>rej(new Error('could not open the ElevenLabs socket')); setTimeout(()=>rej(new Error('timed out connecting')),12000); });
+  ws.onmessage=e=>{ try{ elOn(JSON.parse(e.data)); }catch(err){ console.error(err); } };
+  ws.onclose=e=>{ console.log('[el] socket closed',e.code,e.reason||''); if(EL.on){ elHang(); if(!RT.ended) rtLabel('<b>LIVE</b> disconnected'); } };
+  elSend({type:'conversation_initiation_client_data'});
+  if(EL.stream){   // mic → 16 kHz int16 chunks. Half duplex: while the agent's voice plays we send silence, so it never hears itself.
+    const src=ctx.createMediaStreamSource(EL.stream), proc=EL.proc=ctx.createScriptProcessor(2048,1,1), mute=ctx.createGain(); mute.gain.value=0;
+    proc.onaudioprocess=ev=>{ if(!EL.on) return; const f=ev.inputBuffer.getChannelData(0), o=new Int16Array(f.length);
+      if(EL.micOn&&!elPlaying()) for(let i=0;i<f.length;i++) o[i]=Math.max(-1,Math.min(1,f[i]))*0x7fff;
+      elSend({user_audio_chunk:elB64(o)}); };
+    src.connect(proc); proc.connect(mute); mute.connect(ctx.destination);
+  }
+  EL.on=true; RT.on=true; EL.started=performance.now(); RT.modelName='ElevenLabs Agent'; document.body.classList.add('el');
+  rtLabel(`<b>LIVE</b> ElevenLabs · ${EL.stream?'talk or type':'type to play'}`); elMicUI();
+  RT.cutoff=setTimeout(()=>{ rtLabel('<b>LIVE</b> 5-minute cap reached'); elHang(); showEnd(); },5*60*1000);
+  requestAnimationFrame(elTick);
+}
+function elMicUI(){ const on=EL.on&&EL.stream&&EL.micOn; $('#mic').classList.toggle('on',!!on); $('#mic').title=on?'Listening: tap to pause':'Tap to talk';
+  $('#statusT').textContent=on?'Listening to your imagination…':'Type what happens next'; $('#status').classList.toggle('off',!on); }
+function elCost(){ return (performance.now()-EL.started)/60000*EL_PRICE_MIN; }
+function elHang(){ clearTimeout(RT.cutoff); clearTimeout(EL.endTimer); if(!EL.ws&&!EL.ctx) return; const wasOn=EL.on; EL.on=false; RT.on=false;
+  try{ EL.ws&&EL.ws.close(); }catch(_){} try{ EL.stream&&EL.stream.getTracks().forEach(t=>t.stop()); }catch(_){} try{ EL.ctx&&EL.ctx.close(); }catch(_){}
+  EL.ws=null; EL.ctx=null; EL.stream=null; document.body.classList.remove('el');
+  if(wasOn) console.log(`[el] session ≈ $${elCost().toFixed(3)} (voice minutes at list price, LLM not included)`); }
+function elStopVoice(){ EL.srcs.forEach(s=>{ try{s.stop();}catch(_){} }); EL.srcs=[]; EL.align=[]; if(EL.ctx) EL.playAt=EL.ctx.currentTime; }
+// a new turn: the child spoke (transcript) or typed
+function elStartTurn(text,typed){
+  RT.turn=(RT.turn||0)+1; RT.lastText=text; if(/\b(the end)\b/i.test(text)) RT.ending=true;
+  history.push(JSON.stringify(state)); if(history.length>40) history.shift();
+  state.story.push({who:'you',text}); showNarration(text); $('#caption').classList.remove('on'); $('#interim').textContent='';
+  TM={t0:performance.now(),none:false,armed:false}; TM.el=(RT.turnEl=logTurn(text,[])).querySelector('.tm'); elShowTiming(); EL.typed=typed;
+}
+function elTurn(text){ elStopVoice(); elStartTurn(text,true); elSend({type:'user_message',text}); }
+function elShowTiming(){ if(!TM||!TM.el) return; const f=v=>v==null?'…':Math.round(v)+' ms';
+  TM.el.textContent=`⏱ ${EL.typed?'typed':'heard'} → first tool call ${TM.u==null?'(none)':f(TM.u)} · world changed ${f(TM.p)} · voice started ${f(TM.v)} · ≈ $${elCost().toFixed(3)} so far`; }
+// agent text: "<Narrator>…</Narrator> Hi! <Friend>…</Friend>" → caption text without tags + who speaks first
+function elParse(t){ const segs=[]; t.replace(/<(\w+)>([\s\S]*?)<\/\1>|([^<]+)/g,(m,tag,inner,plain)=>{ const x=(inner??plain??'').trim(); if(x) segs.push({who:tag||'',text:x}); return m; });
+  return {text:segs.map(s=>s.text).join(' ').replace(/\s+/g,' ').trim(), segs}; }
+function elCaption(raw){
+  const {text,segs}=elParse(raw); if(!text) return; console.log('[el] says',raw);
+  // recap: one entry per voice (Narrator lines read as story text, Friend lines as the friend)
+  for(const g of segs) state.story.push({who:g.who==='Narrator'||(RT.mode==='free'&&!g.who)?'story':g.who==='Friend'?'Friend':(hero()?.name||'Timmy'),text:g.text});
+  if(RT.mode!=='free'&&segs.length&&segs.every(s=>s.who==='Narrator')){ EL.box=wordSpans($('#narration'),text); $('#narration').classList.add('on'); clearTimeout(narTimer); narTimer=setTimeout(()=>$('#narration').classList.remove('on'),9000); return; }
+  rtCaption(text,true); EL.box=[...(RT.mode==='free'?$('#narration'):$('#line')).querySelectorAll('span')];
+  EL.box.forEach(s=>s.classList.remove('on'));
+}
+// highlight the word being spoken, from the audio events' character alignment
+function elTick(){
+  if(!EL.on&&!EL.ctx) return; requestAnimationFrame(elTick); if(!EL.ctx||!EL.box||!EL.box.length) return;
+  const now=EL.ctx.currentTime; let words=-1, inWord=false;
+  for(const a of EL.align){ if(a.at>now) break; const sp=/\s/.test(a.ch); if(!sp&&!inWord) words++; inWord=!sp; }
+  EL.box.forEach((s,i)=>s.classList.toggle('on',i===words&&now<EL.playAt));
+  const talking=now<EL.playAt; const el=els.get(hero()?.id); el&&el.classList.toggle('talking',talking&&RT.mode!=='free');
+  if(EL.wasTalking&&!talking){ clearTimeout(capTimer); capTimer=setTimeout(()=>$('#caption').classList.remove('on'),3500); if(RT.ending&&RT.ended) elFinishSoon(); }
+  EL.wasTalking=talking;
+}
+function elFinishSoon(){ clearTimeout(EL.endTimer); EL.endTimer=setTimeout(()=>{ if(elPlaying()) return elFinishSoon(); queue=queue.then(async()=>{ elHang(); showEnd(); }); },1500); }
+function elPlay(b64,al){
+  const u=Uint8Array.from(atob(b64),c=>c.charCodeAt(0)), i16=new Int16Array(u.buffer,0,u.length>>1);
+  if(!i16.length||!EL.ctx) return; const ctx=EL.ctx, buf=ctx.createBuffer(1,i16.length,16000), ch=buf.getChannelData(0);
+  for(let i=0;i<i16.length;i++) ch[i]=i16[i]/0x8000;
+  const src=ctx.createBufferSource(); src.buffer=buf; const g=ctx.createGain(); g.gain.value=Sound.muted?0:1; src.connect(g); g.connect(ctx.destination);
+  const at=Math.max(ctx.currentTime+0.03,EL.playAt); src.start(at); EL.playAt=at+buf.duration; EL.srcs.push(src); src.onended=()=>{ EL.srcs=EL.srcs.filter(x=>x!==src); };
+  if(al&&al.chars) al.chars.forEach((c,i)=>EL.align.push({ch:c,at:at+(al.char_start_times_ms?.[i]||0)/1000}));
+  if(TM&&TM.v==null){ TM.v=performance.now()-TM.t0; elShowTiming(); }
+}
+function elOn(m){
+  switch(m.type){
+    case 'conversation_initiation_metadata': console.log('[el] conversation',m.conversation_initiation_metadata_event?.conversation_id); break;
+    case 'ping': setTimeout(()=>elSend({type:'pong',event_id:m.ping_event.event_id}),m.ping_event.ping_ms||0); break;
+    case 'user_transcript': { const t=(m.user_transcription_event?.user_transcript||'').trim(); if(/[a-z0-9]/i.test(t)&&!(EL.typed&&t===RT.lastText)) elStartTurn(t,false); break; }   // "..." = silence timeout, not a turn
+    case 'agent_response': EL.align=[]; elCaption(m.agent_response_event?.agent_response||''); break;
+    case 'agent_response_correction': break;   // the child interrupted: the shown caption is good enough
+    case 'audio': elPlay(m.audio_event.audio_base_64,m.audio_event.alignment); break;
+    case 'interruption': elStopVoice(); break;
+    case 'client_tool_call': {
+      const c=m.client_tool_call; if(TM&&TM.u==null){ TM.u=performance.now()-TM.t0; }
+      let r; try{ r=rtEvents(c.tool_name,c.parameters||{}); }catch(err){ console.error(err); r={err:'something went wrong'}; }
+      const w=rtWorld(); let out;
+      if(r.err) out={ok:false,error:r.err,world:w};
+      else{ out={ok:true,world:w}; if(r.note) out.note=r.note; if(r.end){ RT.ending=true; RT.ended=true; clearTimeout(EL.endTimer); EL.endTimer=setTimeout(elFinishSoon,20000); } rtAddEvs(r.evs);
+        const born=r.evs.filter(e=>e.ent).map(e=>e.ent); RT.pend.push(...born);
+        queue=queue.then(async()=>{ for(const e of r.evs) await apply(e); RT.pend=RT.pend.filter(x=>!born.includes(x)); if(TM&&TM.p==null){TM.p=performance.now()-TM.t0;} elShowTiming(); }).catch(err=>console.error(err)); }
+      console.log('[el] tool',c.tool_name,JSON.stringify(c.parameters),out.ok?'':out.error);
+      if(c.expects_response!==false) elSend({type:'client_tool_result',tool_call_id:c.tool_call_id,result:JSON.stringify(out),is_error:!!r.err});
+      elShowTiming(); break; }
+  }
+}
+async function elBegin(mode){
+  RT.mode=mode; document.body.classList.add('live');
+  if(mode==='adventure'){ const t=mkEntity({type:'character',kind:'mouse'},{name:'Timmy',x:400,y:730}); t.hero=true; t.scarf=true; state.objective={text:'Timmy needs to get to school',done:false}; state.last=t.id;
+    logTurn('(live adventure begins · ElevenLabs)',[]); queue=queue.then(()=>apply(D({type:'spawn_character',ent:t}))); }
+  else { logTurn('(live free play begins · ElevenLabs)',[]); showNarration('Once upon a time…'); }
+  try{ await elConnect(mode); }
+  catch(err){ console.warn('[el] falling back to the mock director:',err); elHang(); rtLabel(''); RT.on=false; document.body.classList.remove('live','el');
+    showNarration('Live AI voice unavailable ('+err.message+'). Using the stand-in director.'); Ear.start();
+    if(mode==='adventure'){ const t=hero(); queue=queue.then(()=>apply(D({type:'character_speak',who:t.id,text:'Hello! I\'m Timmy. I need to get to school today. Will you tell my story?'}))); }
+    return; }
+  TM={t0:performance.now(),armed:false}; EL.typed=true; RT.turnEl=logTurn(mode==='free'?'(storyteller says hello)':'(Timmy says hello)',[]); TM.el=RT.turnEl.querySelector('.tm');
+}
+
+/* ---------------------------------------------------------------- start, end, controls */
+let FAST=false;
+async function begin(mode,demo){
+  Sound.init(); state=fresh(); state.mode=mode; history=[]; $('#start').classList.add('hide'); render();
+  if((mode==='adventure'||mode==='free')&&EL.want&&!demo){ elBegin(mode); return; }
+  if((mode==='adventure'||mode==='free')&&RT.want&&!demo){ status(); rtBegin(mode); return; }
+  if(!demo) Ear.start(); else status();
+  if(mode==='adventure'){
+    const t=mkEntity({type:'character',kind:'mouse'},{name:'Timmy',x:400,y:730}); t.hero=true; t.scarf=true; state.objective={text:'Timmy needs to get to school',done:false}; state.last=t.id;
+    const evs=[D({type:'spawn_character',ent:t}),D({type:'character_speak',who:t.id,text:'Hello! I\'m Timmy. I need to get to school today. Will you tell my story?'})];
+    logTurn('(adventure begins)',evs); queue=queue.then(async()=>{await sleep(FAST?50:900); for(const e of evs) await apply(e);});
+  }else if(mode==='moon'){ moonBegin(); }
+  else{ showNarration('Once upon a time…'); logTurn('(free play begins)',[]); }
+  if(demo) playDemo();
+}
+async function playDemo(){
+  const lines=state.mode==='moon'?['ask the owl','rocket','sing a song','dance']:state.mode==='free'?['Once upon a time, there was a little rabbit living on a farm.','His best friend was a mouse called Timmy.','One day, it started raining.','Timmy said, don\'t worry, I have an umbrella!','Then three balloons and a giant dragon called Bo appeared.','Bo found a flying bathtub.']:['Timmy put on his red scarf and set off down the path.','The sun was shining and a little bird called Pip flew by.','Let\'s build a boat made of leaves!','Then it started to rain.','Pip said don\'t worry, I have an umbrella!','A friendly dragon lifted it out of the way.','It stopped raining and they all walked on together.','The end.'];
+  if(/noend/.test(location.hash)) lines.pop();
+  await queue; document.body.classList.add('typing'); for(const l of lines){ const inp=$('#say'); inp.value=''; for(const ch of l){inp.value+=ch; if(!FAST) await sleep(28);} await sleep(FAST?30:500); inp.value=''; await hear(l); await sleep(FAST?30:900); }
+}
+function showEnd(){
+  Ear.stop(); if('speechSynthesis' in window) speechSynthesis.cancel(); Sound.sparkle();
+  $('#recap').innerHTML=state.story.map(s=>s.who==='choice'?`<p class="d">→ you chose <b style="color:inherit">${esc(s.text)}</b></p>`:s.who==='you'?`<p>${esc(s.text)}</p>`:s.who==='story'?`<p class="d">${esc(s.text)}</p>`:`<p><b>${esc(s.who)}</b> “${esc(s.text)}”</p>`).join('')||'<p class="d">A very short story.</p>';
+  $('#end').classList.remove('hide'); for(const k in Sound.loops) Sound.loops[k].g.gain.setTargetAtTime(0,Sound.ctx.currentTime,.5);
+}
+$$('.mode').forEach(b=>b.onclick=()=>begin(b.dataset.mode));
+$('#demo').onclick=()=>begin('adventure',true);
+$('#again').onclick=()=>{location.hash='';location.reload();};
+$('#say').addEventListener('keydown',e=>{ if(e.key==='Enter'){const v=e.target.value;e.target.value='';hear(v);} });
+$('#say').placeholder='Type what happens next, then Enter';
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(!b) return; const a=b.dataset.a;
+  if(a==='listen'){ if(EL.on){ EL.micOn=!EL.micOn; elMicUI(); } else Ear.on?Ear.stop():Ear.start(); }
+  if(a==='kbd'){ document.body.classList.toggle('typing'); if(document.body.classList.contains('typing')) $('#say').focus(); }
+  if(a==='mute'){ Sound.muted=!Sound.muted; b.classList.toggle('off',Sound.muted); b.textContent=Sound.muted?'🔇':'🔊'; if(Sound.muted&&'speechSynthesis' in window) speechSynthesis.cancel(); if(RT.audio) RT.audio.muted=Sound.muted; Sound.sync(); }
+  if(a==='undo') queue=queue.then(()=>undo());
+  if(a==='end'){ if(EL.on){ elHang(); showEnd(); } else if(RT.on){ rtHang(); showEnd(); } else hear('The end.'); }
+  if(a==='curtain') $('#curtain').classList.toggle('open');
+  if(a==='style') setStyle(STYLES[(STYLES.findIndex(x=>x[0]===STYLE)+1)%STYLES.length][0]);
+});
+document.addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey) return;
+  if(e.key==='d'||e.key==='D') $('#curtain').classList.toggle('open');
+  if(e.key==='p'||e.key==='P') document.body.classList.toggle('stage'); if(e.key==='Escape') $('#curtain').classList.remove('open');
+  if(document.body.classList.contains('choosing')&&/^[1-4]$/.test(e.key)) choose(+e.key-1);
+  if(e.key==='s'||e.key==='S') setStyle(STYLES[(STYLES.findIndex(x=>x[0]===STYLE)+1)%STYLES.length][0]);
+  if(e.key==='o'||e.key==='O'){const o=obstacleOptions(); if(o.length) operatorObstacle(o[0]);} });
+addEventListener('mousemove',e=>stage.style.setProperty('--px',(e.clientX/innerWidth-.5).toFixed(3)));
+
+/* ---------------------------------------------------------------- behind the curtain */
+$$('#tabs button').forEach(b=>b.onclick=()=>{$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.tab').forEach(t=>t.classList.toggle('on',t.id==='t-'+b.dataset.t));});
+function logTurn(heard,evs){
+  const d=document.createElement('div');d.className='turn';
+  d.innerHTML=`<q>“${esc(heard)}”</q>`+(evs.length?evs.map(e=>{const {type,src,...rest}=e; if(rest.ent) rest.ent={id:rest.ent.id,kind:rest.ent.kind,name:rest.ent.name||undefined,asset:rest.ent.asset,heldBy:rest.ent.heldBy};
+    return `<span class="ev"><i class="${src==='director'?'d':''}">${src==='director'?'director':'you'}</i>${type} ${esc(JSON.stringify(rest))}</span>`}).join(''):'<span class="ev" style="color:#9b8f84">(no events: the director stays silent)</span>');
+  d.insertAdjacentHTML('beforeend','<span class="ev tm"></span>'); $('#log').prepend(d); return d;
+}
+function renderWorld(){ if($('#curtain').classList.contains('open')||FAST){ const {story,...rest}=state; $('#world').textContent=JSON.stringify({...rest,story:story.length+' lines'},null,1); } }
+$('#curtain').addEventListener('transitionend',renderWorld);
+function renderOps(){ const o=state.mode==='adventure'?obstacleOptions():[];
+  $('#ops').innerHTML=state.mode==='adventure'?['river','log','dark'].map(k=>`<button data-o="${k}" ${o.includes(k)?'':'disabled'}>+ ${OBST[k].label}</button>`).join(''):''; }
+$('#ops').onclick=e=>{const k=e.target.dataset.o; if(k) operatorObstacle(k);};
+
+const SCOPE=[
+ ['P0 · Prove the magic',[
+  ['p0a','Speak and receive a transcription','works','Browser speech recognition (Chrome only, needs internet). Real build: a streaming STT we choose and test in a noisy room.'],
+  ['p0b','Interpret narration into structured events','faked','Keyword rules, about 200 known words. Real build: one LLM call per sentence with the world state and these event types as tools.'],
+  ['p0c','Add characters and objects to a persistent canvas','works','Nothing is redrawn. New things join what is already there, and undo restores the previous world.'],
+  ['p0d','Change weather and scenery','works','Rain, storm, snow, wind, day/night, five places.'],
+  ['p0e','Make characters speak using ElevenLabs','faked','Browser voices with a different pitch per character. No ElevenLabs call yet.']]],
+ ['P1 · Make it a game',[
+  ['p1a','Give Timmy an objective','works','“Timmy needs to get to school”, shown top left, crossed out when reached.'],
+  ['p1b','Introduce a dynamic obstacle','faked','Three hand-written obstacles (river, fallen tree, darkness) that appear after two contributions. Operator can trigger them from the Events tab or with the O key.'],
+  ['p1c','Ask the user an open-ended question','works','Timmy asks, the caption stays up, and the world waits.'],
+  ['p1d','Accept an invented solution','faked','Any idea is accepted. Nothing judges whether it makes sense or pushes back. That judgement is the LLM director\'s job.'],
+  ['p1e','Show the consequences and continue the story','faked','Timmy reacts to the exact idea, crosses, friends follow, the school comes into view. Consequences do not carry further than that.']]],
+ ['P2 · Make it ours',[
+  ['p2a','Integrate Sevde\'s original artwork','missing','All drawings are stand-ins. Each character is one drawing function, so a PNG per character slots in.'],
+  ['p2b','Establish consistent character voices','faked','A character keeps the same pitch and voice for the whole story.'],
+  ['p2c','Add environmental sound and subtle animation','works','Synthesised rain, wind, river, night and thunder. Idle bobbing, talking wiggle, parallax.'],
+  ['p2d','Generate an unfamiliar object in our illustration style','faked','Unknown things arrive as a shadow, then resolve into an emoji cut-out or a hand-lettered sign on a stick. No image generation.']]],
+ ['P3 · Make it stage-ready',[
+  ['p3a','Test unexpected audience contributions','missing','Try to break it today: that is the fastest way to see what the real director must handle.'],
+  ['p3b','Handle interruptions and undo','faked','Undo works by voice, button and “actually, …”. Interrupting a character mid-sentence does not.'],
+  ['p3c','Rehearse the live demo','missing',''],
+  ['p3d','Record a backup demonstration','missing','“Watch an example” on the start page is a self-playing run that could be screen-recorded.'],
+  ['p3e','Write the final pitch script','missing','']]]
+];
+const QUESTIONS=[
+ ['Is live image generation in the demo?','The brief already calls it the biggest uncertainty. Suggested: no. Use Sevde\'s preloaded set, and the shadow-then-sign reveal for everything else.'],
+ ['How fast does the director answer?','An LLM call plus a voice call per sentence. If it is over about two seconds, the “continuous” feeling is gone. Measure this first.'],
+ ['Can we hear an audience member?','Room noise, distance from the mic, accents. A handheld mic or the typed fallback may be the honest answer for stage.'],
+ ['Who decides when Timmy speaks?','Here he only speaks when asked, or at an obstacle. How much initiative the AI takes is a product decision, not a technical one.'],
+ ['How many of Sevde\'s characters by demo time?','Each needs a drawing, a name, a personality line and a voice. Three good ones beat ten rough ones.']
+];
+let votes={}; try{votes=JSON.parse(localStorage.getItem('andthen-scope')||'{}')}catch(_){}
+function renderScope(){
+  const all=SCOPE.flatMap(g=>g[1]), c=k=>all.filter(i=>votes[i[0]]===k).length;
+  let h=`<p class="note">Play first, then decide together. Each line says what this prototype really does, so nobody argues about a feature they have not seen.</p>
+   <div id="tally">Must ${c('must')} · Nice ${c('nice')} · Later ${c('later')} · open ${all.length-c('must')-c('nice')-c('later')}<button class="copy" id="copy">Copy decisions</button></div>`;
+  for(const [g,items] of SCOPE){ h+=`<div class="grp">${g}</div>`;
+    for(const [id,t,s,n] of items) h+=`<div class="item"><div class="t">${esc(t)}</div><div class="n"><span class="s ${s}">${s==='works'?'works here':s==='faked'?'faked here':'not here'}</span>${esc(n)}</div>
+      <div class="vote">${['must','nice','later'].map(k=>`<button data-v="${id}:${k}" class="${votes[id]===k?'on':''}">${k==='must'?'Must for demo':k==='nice'?'Nice to have':'Later'}</button>`).join('')}</div></div>`; }
+  h+=`<div class="grp">Open questions to settle</div>`+QUESTIONS.map(q=>`<div class="q"><b>${esc(q[0])}</b>${esc(q[1])}</div>`).join('');
+  $('#t-scope').innerHTML=h;
+}
+$('#t-scope').onclick=e=>{
+  const v=e.target.dataset.v; if(v){const [id,k]=v.split(':'); votes[id]===k?delete votes[id]:votes[id]=k; localStorage.setItem('andthen-scope',JSON.stringify(votes)); const top=$('#t-scope').scrollTop; renderScope(); $('#t-scope').scrollTop=top; }
+  if(e.target.id==='copy'){ const L={must:'MUST',nice:'NICE',later:'LATER'}; const txt='And Then… scope decisions\n'+SCOPE.map(([g,items])=>'\n'+g+'\n'+items.map(i=>`  [${L[votes[i[0]]]||'OPEN'}] ${i[1]}`).join('\n')).join('\n');
+    navigator.clipboard?.writeText(txt); e.target.textContent='Copied'; setTimeout(()=>e.target.textContent='Copy decisions',1400); }
+};
+if(new URLSearchParams(location.search).get('stage')) document.body.classList.add('stage');
+renderScope(); buildExtras(); setStyle(new URLSearchParams(location.search).get('style')||localStorage.getItem('andthen-style')||'gh'); status();
+
+// #demo plays the example; #fast-demo is the same without waiting (used for testing)
+if(/demo/.test(location.hash)){ FAST=/fast/.test(location.hash); if(FAST) document.documentElement.classList.add('fast'); begin(/moon/.test(location.hash)?'moon':/free/.test(location.hash)?'free':'adventure',true); if(/curtain/.test(location.hash)) $('#curtain').classList.add('open'); }
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+.env
+node_modules/
+tools/test-output/
+.DS_Store
+.el-agents.json
