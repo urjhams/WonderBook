@@ -12,7 +12,7 @@ export const STYLE = 'clean black outline drawing for a children\'s picture book
 const MODELS = ['gemini-3.1-flash-lite-image', 'gemini-3.1-flash-image'];
 // IMAGE_MODE=live uses the Image API (Pro plan); default "sketch" picks the closest hand-drawn library sketch.
 const IMAGE_MODE = process.env.IMAGE_MODE === 'live' ? 'live' : 'sketch';
-const stats = { liveImages: 0, cachedImages: 0, failedImages: 0, agentSeconds: 0 };
+const stats = { liveImages: 0, cachedImages: 0, failedImages: 0, agentSeconds: 0, musicTracks: 0 };
 const agentId = async () => process.env.STORYTELLER_AGENT_ID
   || JSON.parse(await readFile(new URL('../agent/agent-id.json', import.meta.url), 'utf8').catch(() => '{}')).agent_id;
 
@@ -83,6 +83,31 @@ async function tts(text) {
   return { audio: '/api/cache/rehearsal/' + hash + '.mp3', alignment: JSON.parse(await readFile(al, 'utf8')) };
 }
 
+// Text to music: a short instrumental lullaby for the story idea (ElevenLabs Music), cached by prompt hash.
+// The idea text goes to ElevenLabs only to compose; what is stored is the generated instrumental, never the child's words.
+const MUSIC = new URL('music/', CACHE);
+const MUSIC_STYLE = 'Gentle instrumental lullaby for a children\'s bedtime picture book: soft music box, celesta, warm strings and light piano, slow and dreamy, calm, no vocals, seamless loop. Mood and instruments inspired by this story: ';
+async function music(idea) {
+  const prompt = MUSIC_STYLE + idea;
+  const hash = createHash('sha256').update('music_v2_5|30000|' + prompt).digest('hex').slice(0, 20);
+  const file = new URL(hash + '.mp3', MUSIC), url = '/api/cache/music/' + hash + '.mp3';
+  if (await exists(file)) return { url, cached: true, ms: 0 };
+  if (inflight.has(hash)) return inflight.get(hash);
+  const job = (async () => {
+    if (!key) throw new HttpError(503, { detail: { code: 'no_key', message: 'ELEVENLABS_API_KEY missing in MVP/.env' } });
+    const t0 = Date.now();
+    const r = await fetch(API + '/v1/music?output_format=mp3_44100_128', { method: 'POST', headers: { 'xi-api-key': key, 'content-type': 'application/json' },
+      body: JSON.stringify({ prompt, music_length_ms: 30000, model_id: 'music_v2_5', force_instrumental: true }) });
+    if (!r.ok) { const t = await r.text(); let b; try { b = JSON.parse(t); } catch { b = { detail: { message: t.slice(0, 300) } }; } throw new HttpError(r.status, b); }
+    await mkdir(MUSIC, { recursive: true });
+    await writeFile(file, Buffer.from(await r.arrayBuffer()));
+    stats.musicTracks++;
+    return { url, cached: false, ms: Date.now() - t0 };
+  })().finally(() => inflight.delete(hash));
+  inflight.set(hash, job);
+  return job;
+}
+
 const routes = {
   'POST /api/rehearsal': async req => {
     const { seed, beats } = await body(req);
@@ -97,6 +122,11 @@ const routes = {
     const f = await readFile(new URL(slug(seed) + '.json', REH), 'utf8').catch(() => null);
     if (!f) throw new HttpError(404, { detail: { message: 'no rehearsal for this seed' } });
     return JSON.parse(f);
+  },
+  'POST /api/music': async req => {
+    const { idea } = await body(req);
+    if (typeof idea !== 'string' || !idea.trim() || idea.length > 400) throw new HttpError(400, { detail: { message: 'idea: 1-400 chars' } });
+    return music(idea.trim());
   },
   'GET /api/health': async () => ({ ok: true, elevenlabs: Boolean(key), agent: Boolean(await agentId()), images: IMAGE_MODE }),
   'GET /api/stats': async () => stats,
@@ -129,7 +159,7 @@ const routes = {
 createServer(async (req, res) => {
   const send = (code, obj) => { res.statusCode = code; res.setHeader('content-type', 'application/json'); res.end(JSON.stringify(obj)); };
   try {
-    const m = req.url.match(/^\/api\/cache\/((?:rehearsal\/)?[a-z0-9-]{20,40}\.(png|mp3))$/);
+    const m = req.url.match(/^\/api\/cache\/((?:rehearsal\/|music\/)?[a-z0-9-]{20,40}\.(png|mp3))$/);
     if (req.method === 'GET' && m) {
       const png = await readFile(new URL(m[1], CACHE)).catch(() => null);
       if (!png) return send(404, { error: 'not cached' });

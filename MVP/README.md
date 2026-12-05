@@ -15,4 +15,6 @@ URL flags: `?lab` draw-on technique comparison (phase 0) · `?speed=3` faster pl
 - Story: `src/story.json` (narration, question, 4 options with reaction + recap clip, outcome; ending line).
 - Art: `public/art/*.svg` placeholders. Contract checked by `npm run check:art`: a `<g class="wash">` of flat fills, then a `<g class="ink">` of stroke-only `<path>`s in drawing order.
 - Voice: browser speech synthesis as an offline stand-in. ElevenLabs (images, TTS with timestamps, Scribe) is deferred; keys stay in `.env` on the server only.
+- Story music (ElevenLabs text to music): when a Create story starts, `POST /api/music {idea}` composes a 30 s instrumental lullaby from the idea (`music_v2_5`, about 5 s) and the music button crossfades to it. Cached per idea in `server/cache/music/`; falls back to `public/music/background.mp3`.
+- Own ElevenLabs account: `agent/agent-id.json` points at the team agent. With a different key, create the same agent under your account and put `STORYTELLER_AGENT_ID=agent_…` in `.env` (the server prefers it).
 - Docs: `docs/STATE.md` (what we have, what's next), `docs/BRIEF.md`, `docs/REVIEW.md`, `docs/ART-BRIEF.md`, `docs/phase-log.md`, demo media in `docs/media/`.

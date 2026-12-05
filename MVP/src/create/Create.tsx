@@ -6,6 +6,7 @@ import { fetchArt } from './art';
 import { DEMO } from './demo';
 import { DrawPad } from './DrawPad';
 import { BackButton } from '../Corner';
+import { composeStoryMusic, setStoryMusic } from '../Music';
 import { EffectLayer, actionClass, cuesFromText, EFFECTS, ACTIONS, type Effect, type Action } from './effects';
 import { tracePhoto, traceImage } from '../vectorise';
 import { styleOf, isDrawing, PENCIL, type BookStyle } from './style';
@@ -135,6 +136,7 @@ function Studio({ onExit }: { onExit: () => void }) {
     setPages(ps => [...ps, { beat: b, input, text: '', layers: carry, effects: [], acts: {} }]);
     setCards(null); setOwnIdea(false); setIdea('');
     rec.current.beats.push({ input, text: '', draws: [], choices: null, end: false });
+    if (b === 1) composeStoryMusic(input, () => mounted.current); // text to music: a lullaby for this story
     if (replayRef.current) { pickRef.current?.(input); return; }
     conv.sendContextualUpdate(`Beat ${b} of ${LAST}: ${ARC[b - 1]}.` + (b === 1 && fixed.current.hero?.key === 'my-hero' ? ' The child drew the main character themselves; it is already on the page. Do not draw a hero.' : ''));
     if (send) conv.sendUserMessage(input);
@@ -200,6 +202,8 @@ function Studio({ onExit }: { onExit: () => void }) {
     }
   }
   useEffect(() => () => { if (conv.status === 'connected') conv.endSession(); }, []); // leave = hang up
+  const mounted = useRef(true);
+  useEffect(() => () => { mounted.current = false; setStoryMusic(null); }, []); // back to the default lullaby
 
   const page = pages[pages.length - 1];
   // caption word highlight, timed to the text length (voice audio and text mode alike)

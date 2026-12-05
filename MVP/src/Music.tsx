@@ -2,12 +2,23 @@ import { useEffect, useRef, useState } from 'react';
 
 // Background music: plays public/music/background.mp3 if it exists, otherwise a soft generated music-box lullaby.
 const FILE = '/music/background.mp3';
+// Story music (ElevenLabs text to music): Create mode asks the server for a lullaby composed from the story idea;
+// once it arrives the music button switches to it. Default lullaby until then and after leaving.
+let track = FILE;
+const EVT = 'wunderbuch:music';
+export function setStoryMusic(url: string | null) { track = url || FILE; window.dispatchEvent(new Event(EVT)); }
+/** Ask the server to compose music for this idea (cached per idea); switch to it when ready. Silent on failure. */
+export function composeStoryMusic(idea: string, live: () => boolean = () => true) {
+  if (!idea.trim() || !navigator.onLine) return;
+  fetch('/api/music', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ idea }) })
+    .then(r => (r.ok ? r.json() : null)).then(d => { if (d?.url && live()) setStoryMusic(d.url); }).catch(() => {});
+}
 const VOL = 0.22;
 
 type Player = { stop: () => void };
 
-function filePlayer(onFail: () => void): Player {
-  const a = new Audio(FILE); a.loop = true; a.volume = 0;
+function filePlayer(onFail: () => void, src = track): Player {
+  const a = new Audio(src); a.loop = true; a.volume = 0;
   a.play().catch(onFail); // started inside the tap: iPad Safari only allows audio from a gesture
   a.onerror = onFail;
   const up = setInterval(() => { a.volume = Math.min(VOL, a.volume + 0.02); if (a.volume >= VOL) clearInterval(up); }, 80);
@@ -50,7 +61,16 @@ function musicBox(): Player {
 export function Music() {
   const [on, setOn] = useState(false);
   const player = useRef<Player | null>(null);
+  const onRef = useRef(false); onRef.current = on;
   useEffect(() => () => player.current?.stop(), []);
+  // a new story track arrived: crossfade to it if music is playing
+  useEffect(() => {
+    const swap = () => {
+      if (!onRef.current) return;
+      const old = player.current; const p = filePlayer(() => {}, track); player.current = p; old?.stop();
+    };
+    window.addEventListener(EVT, swap); return () => window.removeEventListener(EVT, swap);
+  }, []);
   const toggle = () => {
     if (on) { player.current?.stop(); player.current = null; setOn(false); return; }
     setOn(true);
