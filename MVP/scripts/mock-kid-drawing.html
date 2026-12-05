@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- Generates a MOCK child's drawing (synthetic, made by code: no real child's work).
+     Render: chrome --headless=new --window-size=600,600 --screenshot=public/mock/kid-drawing-mock.png scripts/mock-kid-drawing.html -->
+<html><body style="margin:0;background:#fff"><canvas id="c" width="600" height="600"></canvas><script>
+let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const g = document.getElementById('c').getContext('2d');
+g.fillStyle = '#fdfcf8'; g.fillRect(0, 0, 600, 600);
+g.lineCap = g.lineJoin = 'round';
+// shaky pencil line through points, drawn twice slightly offset like a child retracing
+function pencil(pts, width = 4, again = rnd() < .5) {
+  for (let pass = 0; pass < (again ? 2 : 1); pass++) {
+    g.strokeStyle = 'rgba(40,36,34,' + (0.75 + rnd() * .2) + ')'; g.lineWidth = width + rnd() * 1.5;
+    g.beginPath(); pts.forEach(([x, y], i) => { const jx = x + (rnd() - .5) * 3 + pass * 2, jy = y + (rnd() - .5) * 3 + pass * 1.5; i ? g.lineTo(jx, jy) : g.moveTo(jx, jy); }); g.stroke();
+  }
+}
+const circle = (cx, cy, r, over = .15) => { const p = []; for (let a = -.3; a < Math.PI * 2 + over; a += .12) { const rr = r * (1 + (rnd() - .5) * .08); p.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]); } return p; };
+const line = (x1, y1, x2, y2, n = 12) => Array.from({ length: n + 1 }, (_, i) => [x1 + (x2 - x1) * i / n + (rnd() - .5) * 4, y1 + (y2 - y1) * i / n + (rnd() - .5) * 4]);
+function crayon(color, x, y, w, h) { g.strokeStyle = color; g.lineWidth = 7; g.globalAlpha = .55; g.beginPath(); for (let i = 0; i < 26; i++) { g.moveTo(x + rnd() * w * .2, y + i * h / 26); g.lineTo(x + w * (.8 + rnd() * .2), y + i * h / 26 + (rnd() - .5) * 8); } g.stroke(); g.globalAlpha = 1; }
+// colour first (crayon scribbles), lines on top
+crayon('#f2c94c', 400, 70, 120, 120); crayon('#e57373', 205, 300, 110, 120); crayon('#7fb3e6', 0, 0, 0, 0);
+// moon
+pencil(circle(460, 130, 62));
+pencil([[438, 112], [446, 104], [452, 114]], 3); pencil([[472, 112], [480, 104], [486, 114]], 3); pencil([[445, 150], [465, 162], [485, 148]], 3);
+// child figure: head, hair, face
+pencil(circle(260, 230, 58));
+pencil([[228, 180], [236, 150], [248, 178], [258, 145], [268, 176], [282, 150], [288, 182]], 4, false);
+pencil(circle(240, 225, 5, 0), 4, false); pencil(circle(280, 225, 5, 0), 4, false); pencil([[238, 252], [260, 268], [284, 250]]);
+// body, arms (one pointing at moon), legs
+pencil([[215, 292], [205, 420], [320, 420], [305, 292], [215, 292]]);
+pencil(line(305, 310, 395, 200)); pencil(line(215, 310, 160, 380));
+pencil(line(235, 420, 228, 520)); pencil(line(290, 420, 298, 520)); pencil(line(212, 522, 240, 520, 4)); pencil(line(290, 522, 322, 520, 4));
+// stars
+for (const [sx, sy] of [[90, 90], [170, 60], [80, 230], [540, 300]]) { pencil(line(sx - 14, sy, sx + 14, sy, 4), 3, false); pencil(line(sx, sy - 14, sx, sy + 14, 4), 3, false); }
+// ground
+pencil(line(20, 540, 580, 535, 30), 4, false);
+</script></body></html>

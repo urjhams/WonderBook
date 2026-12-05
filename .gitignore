@@ -1,0 +1,12 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+# never store children's voices, photos or drawings
+recordings/
+uploads/
+# synthetic mock drawing, regenerate with MVP/scripts/mock-kid-drawing.html
+MVP/public/mock/
+.DS_Store
+.show-your-work

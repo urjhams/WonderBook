@@ -1,0 +1,151 @@
+{
+  "title": "Dimi and the Missing Moon",
+  "scenes": [
+    {
+      "id": "s1",
+      "background": "bg-bedroom",
+      "dimi": "dimi-looking",
+      "narration": "Once upon a time, Dimi looked outside his window and noticed something strange. The moon was gone!",
+      "question": "Where did the moon go? How should we look for it?",
+      "options": [
+        {
+          "id": "telescope",
+          "label": "Use a telescope",
+          "reaction": "I can see every single star... but where is the moon? Wait, what's that?",
+          "recap": "Dimi looked through a telescope,"
+        },
+        {
+          "id": "owl",
+          "label": "Ask an owl",
+          "reaction": "Mister Owl says he saw something shiny fly over the hills!",
+          "recap": "Dimi asked a wise old owl,"
+        },
+        {
+          "id": "balloon",
+          "label": "Fly in a balloon",
+          "reaction": "Up, up, up we go! I can see so far from here!",
+          "recap": "Dimi flew up in a balloon,"
+        },
+        {
+          "id": "flashlight",
+          "label": "Search with a flashlight",
+          "reaction": "Click! Let's shine our light into every dark corner.",
+          "recap": "Dimi searched with a flashlight,"
+        }
+      ],
+      "outcome": "Dimi discovers a mysterious glowing light behind a mountain."
+    },
+    {
+      "id": "s2",
+      "background": "bg-mountain",
+      "dimi": "dimi-asking",
+      "narration": "Dimi followed the strange glow across the sleepy hills, all the way to a tall, dark mountain.",
+      "question": "Look! Something is glowing behind that mountain. How should we get there?",
+      "options": [
+        {
+          "id": "ladder",
+          "label": "Climb a ladder",
+          "reaction": "One step, two steps... a hundred steps! Almost there!",
+          "recap": "climbed a very tall ladder,"
+        },
+        {
+          "id": "rocket",
+          "label": "Build a rocket",
+          "reaction": "Three, two, one... whoooosh!",
+          "recap": "zoomed off in a rocket,"
+        },
+        {
+          "id": "wings",
+          "label": "Grow magical wings",
+          "reaction": "Look, I'm flying! Hold on tight!",
+          "recap": "flew on magical wings,"
+        },
+        {
+          "id": "train",
+          "label": "Ride a little train",
+          "reaction": "Choo choo! All aboard the mountain train!",
+          "recap": "rode a little train,"
+        }
+      ],
+      "outcome": "Dimi reaches the mountaintop and discovers the moon trapped inside a giant cloud."
+    },
+    {
+      "id": "s3",
+      "background": "bg-mountaintop",
+      "dimi": "dimi-asking",
+      "scenery": "moon-cloud",
+      "outcomeArt": "moon-free",
+      "narration": "At the very top, a big grey cloud was hugging the moon so tightly that it could not shine.",
+      "question": "Oh no! The moon is stuck! How can we help?",
+      "options": [
+        {
+          "id": "feather",
+          "label": "Tickle the cloud",
+          "reaction": "Tickle, tickle! Hee hee, the cloud is giggling!",
+          "recap": "tickled the cloud with a feather,"
+        },
+        {
+          "id": "wand",
+          "label": "Use a magic wand",
+          "reaction": "Abracadabra, cloud, please let the moon go!",
+          "recap": "waved a magic wand,"
+        },
+        {
+          "id": "fan",
+          "label": "Blow the cloud away",
+          "reaction": "Whoosh! Swish! Off you go, big grey cloud!",
+          "recap": "blew the cloud away with a fan,"
+        },
+        {
+          "id": "music",
+          "label": "Sing it a song",
+          "reaction": "La la laaa... the cloud is getting soft and sleepy.",
+          "recap": "sang the cloud a gentle song,"
+        }
+      ],
+      "outcome": "The moon is freed, and the entire world lights up."
+    },
+    {
+      "id": "s4",
+      "background": "bg-mountaintop",
+      "dimi": "dimi-celebrating",
+      "scenery": "moon-free",
+      "narration": "The moon floated back up into the sky, round and bright and happy.",
+      "question": "We did it! The moon is back! How should we celebrate?",
+      "options": [
+        {
+          "id": "fireworks",
+          "label": "Magical fireworks",
+          "reaction": "Boom! Pop! Sparkles everywhere!",
+          "recap": "and lit magical fireworks."
+        },
+        {
+          "id": "stars-dance",
+          "label": "Dance with the stars",
+          "reaction": "Twirl with me, little stars!",
+          "recap": "and danced with the stars."
+        },
+        {
+          "id": "picnic",
+          "label": "Have a moonlight picnic",
+          "reaction": "One moon-cake for you, and one moon-cake for me!",
+          "recap": "and had a moonlight picnic."
+        },
+        {
+          "id": "dream",
+          "label": "Go home and dream",
+          "reaction": "Goodnight, moon. Goodnight, sky.",
+          "recap": "and went home to dream."
+        }
+      ],
+      "outcome": "And the moon smiled down on Dimi all night long."
+    }
+  ],
+  "ending": {
+    "background": "bg-mountaintop",
+    "dimi": "dimi-celebrating",
+    "scenery": "moon-free",
+    "line": "And that night, thanks to Dimi and his imaginative little friend, the moon shone brighter than ever.",
+    "theEnd": "The end."
+  }
+}

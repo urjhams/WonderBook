@@ -1,0 +1,70 @@
+:root {
+  --paper: #f7f0e1;
+  --ink: #2b2724;
+  font-family: 'Iowan Old Style', 'Baskerville', Georgia, serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh;
+  /* warm paper: grain + soft vignette */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .34 0 0 0 0 .22 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at center, #fbf6ea 40%, #eadcbf 100%);
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+button.big { font-size: 1.4rem; padding: .6em 1.6em; border: 2.5px solid var(--ink); border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; background: #fffdf6aa; }
+button.big:hover { background: #fbe9a6aa; }
+
+/* every drawing sits on the paper like pencil on a page */
+.drawing { mix-blend-mode: multiply; }
+.drawing svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.drawing .wash { filter: url(#wc); }
+
+.cover, .reader, .bookview, .lab { display: flex; flex-direction: column; align-items: center; gap: .8rem; padding: 1.2rem; }
+h1 { font-weight: normal; font-style: italic; font-size: clamp(1.8rem, 4vw, 3rem); margin: .3em 0; }
+.cover-art { display: flex; gap: 1rem; }
+.cover-art .drawing { width: min(36vw, 300px); aspect-ratio: 1; }
+
+.stage { position: relative; width: min(96vw, 1100px, max(calc((100dvh - 360px) * 1.6), min(96vw, 440px))); aspect-ratio: 16 / 10; }
+.stage.small, .page .stage { width: 100%; }
+.layer { position: absolute; }
+.layer.bg { inset: 0; }
+/* background drawn in lighter pencil + paler wash so Dimi and props read in front (everything still multiplies) */
+.layer.bg svg { overflow: hidden; }
+.layer.bg .ink { stroke: #8a8077; }
+.layer.bg .wash { filter: url(#wc) opacity(.5); }
+.layer.dimi { left: 4%; bottom: 1%; width: 31%; aspect-ratio: 1; }
+.layer.prop { left: 36%; bottom: 4%; width: 31%; aspect-ratio: 1; }
+.layer.sky { right: 3%; top: 2%; width: 34%; aspect-ratio: 1; }
+
+.caption { max-width: 46rem; min-height: 3.2em; font-size: clamp(1.15rem, 2.4vw, 1.6rem); line-height: 1.5; text-align: center; margin: 0; }
+.caption.dimi { font-family: 'Chalkboard SE', 'Marker Felt', 'Comic Sans MS', cursive; }
+.caption span { transition: color .2s, background .2s; border-radius: .3em; }
+.caption .todo { color: #6f6862; }
+.caption .now { background: #f4dc8acc; box-shadow: 0 0 0 .12em #f4dc8acc; }
+
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.5rem, 2vw, 1.5rem); width: min(96vw, 760px); }
+.card { aspect-ratio: 1; padding: 6%; background: #fffdf8; border: 2.5px solid var(--ink); border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; box-shadow: 3px 4px 0 #2b272422; transition: transform .15s; }
+.card:hover, .card:focus-visible { transform: scale(1.05) rotate(0deg); background: #fffbea; }
+.card:focus-visible { outline: 4px solid #e0b84a; outline-offset: 4px; }
+.card .drawing { width: 100%; height: 100%; }
+
+.corner { align-self: flex-end; display: flex; gap: .8rem; align-items: center; font-size: .9rem; margin-bottom: -.4rem; }
+.corner button { background: none; border: 1.5px solid #2b272466; border-radius: 1em; padding: .1em .8em; }
+.toggle { font-size: .95rem; opacity: .8; }
+
+.pages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; width: min(96vw, 1100px); }
+.page { margin: 0; padding: 1rem; background: #fffdf6; box-shadow: 0 1px 2px #0002, 4px 6px 0 #2b272411; }
+.page:nth-child(odd) { rotate: -.6deg; } .page:nth-child(even) { rotate: .6deg; }
+.page figcaption { margin-top: .6rem; text-align: center; line-height: 1.4; }
+
+.lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 3rem; width: min(96vw, 1000px); }
+.lab-grid h2 { font-weight: normal; font-size: 1.1rem; margin: 0; text-align: center; }
+.lab-cell { display: flex; flex-direction: column; align-items: center; background: #fffdf6; padding: .8rem; }
+.lab-cell .drawing, .lab-png { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; }
+.lab-png { mix-blend-mode: multiply; }
+.lab-drop { font-size: .95rem; }
+@media (max-width: 700px) { .pages { grid-template-columns: 1fr; } .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(92vw, 420px); } }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
