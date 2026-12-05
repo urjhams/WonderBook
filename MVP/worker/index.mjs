@@ -79,6 +79,19 @@ const routes = {
     if (typeof text !== 'string' || !text.trim() || text.length > 1200) throw new HttpError(400, { detail: { message: 'text: 1-1200 chars' } });
     return { audio: (await tts(env, text.trim())).audio_base64 };
   },
+  // Read a story: spoken choice → text with ElevenLabs Scribe. The audio is forwarded, never stored.
+  'POST /api/stt': async (req, env) => {
+    const audio = await req.arrayBuffer();
+    if (!audio.byteLength) throw new HttpError(400, { detail: { message: 'no audio' } });
+    if (audio.byteLength > 2_000_000) throw new HttpError(413, { detail: { message: 'audio too long' } });
+    const f = new FormData();
+    f.append('model_id', 'scribe_v2'); f.append('language_code', 'en'); f.append('tag_audio_events', 'false');
+    f.append('file', new Blob([audio], { type: req.headers.get('content-type') || 'audio/webm' }), 'choice.webm');
+    const r = await fetch(API + '/v1/speech-to-text', { method: 'POST', headers: { 'xi-api-key': env.ELEVENLABS_API_KEY }, body: f });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new HttpError(r.status, d);
+    return { text: d.text || '' };
+  },
   'POST /api/music': async (req, env) => {
     const { idea } = await body(req);
     if (typeof idea !== 'string' || !idea.trim() || idea.length > 400) throw new HttpError(400, { detail: { message: 'idea: 1-400 chars' } });

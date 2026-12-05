@@ -361,3 +361,8 @@ main.create-seed ~ .music, main.drawpad ~ .music, main.describe-scene ~ .music, 
 
 /* home card titles in the WUNDERBUCH pink, with the same pencil outline */
 .home .mode strong { color: #e9a7a0; -webkit-text-stroke: 1.6px var(--ink); paint-order: stroke fill; letter-spacing: .02em; }
+/* Read a story: say your choice (mic beside the picture cards) */
+.record-dock.say-choice { position: static; display: flex; flex-direction: row-reverse; align-items: center; justify-content: center; gap: .9rem; margin-top: .6rem; }
+.say-choice .record { width: clamp(64px, 8vw, 88px); }
+.record-dock.say-choice .record-label { font-size: 1rem; max-width: 16rem; text-align: left; }
+.say-choice q { font-style: italic; }

@@ -7,6 +7,7 @@ import { Create } from './create/Create';
 import { Logo } from './Logo';
 import { RestartButton } from './Corner';
 import { Music } from './Music';
+import { SayChoice } from './SayChoice';
 
 type Option = { id: string; label: string; reaction: string; recap: string };
 type Scene = { id: string; background: string; dimi: string; scenery?: string; outcomeArt?: string; narration: string; question: string; options: Option[]; outcome: string };
@@ -116,6 +117,7 @@ function Book({ onCreate }: { onCreate: () => void }) {
           ))}
         </div>
       )}
+      {phase === 'choose' && s && <SayChoice key={s.id} options={s.options} onPick={o => pick.current(o)} />}
     </main>
   );
 }

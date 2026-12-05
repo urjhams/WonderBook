@@ -131,6 +131,20 @@ const routes = {
     const r = await el('/v1/text-to-speech/' + tts.voice_id + '/with-timestamps?output_format=mp3_44100_128', { method: 'POST', body: JSON.stringify({ text: text.trim(), model_id: tts.model_id || 'eleven_v4_turbo' }) });
     return { audio: r.audio_base64 };
   },
+  // Read a story: the child says their choice; ElevenLabs Scribe turns it into text. The audio is forwarded, never stored.
+  'POST /api/stt': async req => {
+    const chunks = []; let n = 0;
+    for await (const c of req) { n += c.length; if (n > 2_000_000) throw new HttpError(413, { detail: { message: 'audio too long' } }); chunks.push(c); }
+    if (!n) throw new HttpError(400, { detail: { message: 'no audio' } });
+    if (!key) throw new HttpError(503, { detail: { code: 'no_key', message: 'ELEVENLABS_API_KEY missing in MVP/.env' } });
+    const f = new FormData();
+    f.append('model_id', 'scribe_v2'); f.append('language_code', 'en'); f.append('tag_audio_events', 'false');
+    f.append('file', new Blob([Buffer.concat(chunks)], { type: req.headers['content-type'] || 'audio/webm' }), 'choice.webm');
+    const r = await fetch(API + '/v1/speech-to-text', { method: 'POST', headers: { 'xi-api-key': key }, body: f });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new HttpError(r.status, d);
+    return { text: d.text || '' };
+  },
   'POST /api/music': async req => {
     const { idea } = await body(req);
     if (typeof idea !== 'string' || !idea.trim() || idea.length > 400) throw new HttpError(400, { detail: { message: 'idea: 1-400 chars' } });
