@@ -1,0 +1,12 @@
+{
+  "model": "gpt-image-2.6-flare",
+  "models": ["gpt-image-2.6-flare", "gpt-image-2.6-sunburst"],
+  "quality": "medium",
+  "size": "1024x1024",
+  "budgetUSD": 10,
+  "maxRequests": 170,
+  "concurrency": 3,
+  "timeoutSeconds": 240,
+  "pricingPer1M": { "textInput": 5, "imageInput": 8, "imageOutput": 30, "note": "OpenAI pricing page, Dec 2026, same for gpt-image-2 / 2.5 / 2.6 sunburst and flare" },
+  "reserveUSD": { "low": 0.03, "medium": 0.1, "high": 0.3, "xhigh": 0.5, "max": 0.8, "auto": 0.3 }
+}

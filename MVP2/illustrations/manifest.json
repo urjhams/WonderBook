@@ -1,0 +1,7622 @@
+{
+ "assets": [
+  {
+   "id": "wooden-bridge--2.6-flare--medium--3fae09",
+   "specId": "wooden-bridge",
+   "name": "wooden bridge",
+   "category": "tools",
+   "kind": "object",
+   "description": "a small arched wooden plank bridge with rope railings, seen from the side",
+   "tags": [
+    "bridge",
+    "cross",
+    "river",
+    "planks",
+    "wooden",
+    "tool",
+    "object"
+   ],
+   "file": "illustrations/assets/wooden-bridge--2.6-flare--medium--3fae09.png",
+   "raw": "illustrations/raw/wooden-bridge--2.6-flare--medium--3fae09.png",
+   "width": 849,
+   "height": 381,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 7675,
+   "inputTokens": 1183,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 83.7,
+     "softEdgePct": 0.9,
+     "opaqueWhitePct": 0.2,
+     "bbox": {
+      "x": 104,
+      "y": 338,
+      "w": 817,
+      "h": 349
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "3fae0982d2f9",
+   "createdAt": "2026-12-05T14:00:00.810Z",
+   "reviewedAt": "2026-12-05T14:02:41.074Z"
+  },
+  {
+   "id": "apple-tree--2.6-flare--medium--c807fb",
+   "specId": "apple-tree",
+   "name": "apple tree",
+   "category": "nature",
+   "kind": "object",
+   "description": "a single round leafy apple tree with a short brown trunk and a few red apples",
+   "tags": [
+    "tree",
+    "apple",
+    "fruit",
+    "orchard",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "file": "illustrations/assets/apple-tree--2.6-flare--medium--c807fb.png",
+   "raw": "illustrations/raw/apple-tree--2.6-flare--medium--c807fb.png",
+   "width": 710,
+   "height": 811,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.2,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 9432,
+   "inputTokens": 1183,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 69.4,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 0.1,
+     "bbox": {
+      "x": 173,
+      "y": 111,
+      "w": 678,
+      "h": 779
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "c807fb4f9f0a",
+   "createdAt": "2026-12-05T14:00:02.586Z",
+   "reviewedAt": "2026-12-05T14:02:43.122Z"
+  },
+  {
+   "id": "friendly-cloud--2.6-flare--low--c608a3",
+   "specId": "friendly-cloud",
+   "name": "friendly cloud",
+   "category": "weather",
+   "kind": "object",
+   "description": "a single fluffy white cloud with a small happy face",
+   "tags": [
+    "cloud",
+    "sky",
+    "happy",
+    "friendly",
+    "weather"
+   ],
+   "file": "illustrations/assets/friendly-cloud--2.6-flare--low--c608a3.png",
+   "raw": "illustrations/raw/friendly-cloud--2.6-flare--low--c608a3.png",
+   "width": 880,
+   "height": 571,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "low",
+   "latencyMs": 6634,
+   "inputTokens": 1177,
+   "outputTokens": 824,
+   "costUSD": 0.0337,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 69.9,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 22.4,
+     "bbox": {
+      "x": 85,
+      "y": 229,
+      "w": 848,
+      "h": 539
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "c608a33c15f9",
+   "createdAt": "2026-12-05T14:00:07.552Z",
+   "reviewedAt": "2026-12-05T14:03:05.654Z"
+  },
+  {
+   "id": "little-bird--2.6-flare--medium--a5f46f",
+   "specId": "little-bird",
+   "name": "little bird",
+   "category": "animals",
+   "kind": "character",
+   "description": "a little round bird, red body, white belly, tiny dot eye, small yellow beak, standing",
+   "tags": [
+    "bird",
+    "robin",
+    "fly",
+    "tweet",
+    "little",
+    "animal",
+    "friend",
+    "character"
+   ],
+   "file": "illustrations/assets/little-bird--2.6-flare--medium--a5f46f.png",
+   "raw": "illustrations/raw/little-bird--2.6-flare--medium--a5f46f.png",
+   "width": 508,
+   "height": 631,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.6,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 8961,
+   "inputTokens": 1179,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 83.2,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 4.4,
+     "bbox": {
+      "x": 274,
+      "y": 226,
+      "w": 476,
+      "h": 599
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "a5f46fad2cef",
+   "createdAt": "2026-12-05T14:00:11.849Z",
+   "reviewedAt": "2026-12-05T14:02:48.329Z"
+  },
+  {
+   "id": "rocket--2.6-flare--medium--a87498",
+   "specId": "rocket",
+   "name": "rocket",
+   "category": "transport",
+   "kind": "object",
+   "description": "a red and white rocket with a round blue window and small flames at the bottom",
+   "tags": [
+    "rocket",
+    "space",
+    "spaceship",
+    "fly",
+    "moon",
+    "vehicle",
+    "travel",
+    "transport"
+   ],
+   "file": "illustrations/assets/rocket--2.6-flare--medium--a87498.png",
+   "raw": "illustrations/raw/rocket--2.6-flare--medium--a87498.png",
+   "width": 484,
+   "height": 886,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 7469,
+   "inputTokens": 1183,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 79.9,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 6.4,
+     "bbox": {
+      "x": 286,
+      "y": 80,
+      "w": 452,
+      "h": 854
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "a874989166bb",
+   "createdAt": "2026-12-05T14:00:15.570Z",
+   "reviewedAt": "2026-12-05T14:02:49.021Z"
+  },
+  {
+   "id": "bush--2.6-flare--medium--3748c8",
+   "specId": "bush",
+   "name": "bush",
+   "category": "nature",
+   "kind": "object",
+   "description": "a small round green bush",
+   "tags": [
+    "shrub",
+    "hedge",
+    "hide",
+    "bush",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "file": "illustrations/assets/bush--2.6-flare--medium--3748c8.png",
+   "raw": "illustrations/raw/bush--2.6-flare--medium--3748c8.png",
+   "width": 620,
+   "height": 497,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.2,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 5938,
+   "inputTokens": 1172,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 81.7,
+     "softEdgePct": 0.3,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 223,
+      "y": 279,
+      "w": 588,
+      "h": 465
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "3748c8ad714c",
+   "createdAt": "2026-12-05T14:04:08.891Z",
+   "reviewedAt": "2026-12-05T14:10:47.119Z"
+  },
+  {
+   "id": "pine-tree--2.6-flare--medium--6e86ef",
+   "specId": "pine-tree",
+   "name": "pine tree",
+   "category": "nature",
+   "kind": "object",
+   "description": "a single tall pine tree, stacked zigzag green layers, short brown trunk",
+   "tags": [
+    "tree",
+    "fir",
+    "christmas tree",
+    "conifer",
+    "forest",
+    "pine",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "file": "illustrations/assets/pine-tree--2.6-flare--medium--6e86ef.png",
+   "raw": "illustrations/raw/pine-tree--2.6-flare--medium--6e86ef.png",
+   "width": 538,
+   "height": 897,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.2,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 8011,
+   "inputTokens": 1182,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 77.5,
+     "softEdgePct": 0.5,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 259,
+      "y": 76,
+      "w": 506,
+      "h": 865
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "6e86ef82b851",
+   "createdAt": "2026-12-05T14:04:10.953Z",
+   "reviewedAt": "2026-12-05T14:10:47.883Z"
+  },
+  {
+   "id": "oak-tree--2.6-flare--medium--6271e1",
+   "specId": "oak-tree",
+   "name": "oak tree",
+   "category": "nature",
+   "kind": "object",
+   "description": "a single big oak tree with a wide bumpy green crown and thick brown trunk",
+   "tags": [
+    "tree",
+    "big tree",
+    "oak",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "file": "illustrations/assets/oak-tree--2.6-flare--medium--6271e1.png",
+   "raw": "illustrations/raw/oak-tree--2.6-flare--medium--6271e1.png",
+   "width": 959,
+   "height": 965,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.2,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 8242,
+   "inputTokens": 1183,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 51.1,
+     "softEdgePct": 0.6,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 49,
+      "y": 33,
+      "w": 927,
+      "h": 933
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "6271e17c199d",
+   "createdAt": "2026-12-05T14:04:11.192Z",
+   "reviewedAt": "2026-12-05T14:10:48.634Z"
+  },
+  {
+   "id": "grass-patch--2.6-flare--medium--ab6ac7",
+   "specId": "grass-patch",
+   "name": "grass patch",
+   "category": "nature",
+   "kind": "object",
+   "description": "a small patch of green grass blades",
+   "tags": [
+    "grass",
+    "lawn",
+    "meadow",
+    "patch",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "file": "illustrations/assets/grass-patch--2.6-flare--medium--ab6ac7.png",
+   "raw": "illustrations/raw/grass-patch--2.6-flare--medium--ab6ac7.png",
+   "width": 513,
+   "height": 456,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.2,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6117,
+   "inputTokens": 1174,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 89.8,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 277,
+      "y": 287,
+      "w": 481,
+      "h": 424
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "ab6ac77300a2",
+   "createdAt": "2026-12-05T14:04:15.166Z",
+   "reviewedAt": "2026-12-05T14:10:49.523Z"
+  },
+  {
+   "id": "flowers--2.6-flare--medium--299f71",
+   "specId": "flowers",
+   "name": "flowers",
+   "category": "nature",
+   "kind": "object",
+   "description": "a small cluster of three simple flowers in red, yellow and blue",
+   "tags": [
+    "flower",
+    "bloom",
+    "garden",
+    "petals",
+    "flowers",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "file": "illustrations/assets/flowers--2.6-flare--medium--299f71.png",
+   "raw": "illustrations/raw/flowers--2.6-flare--medium--299f71.png",
+   "width": 653,
+   "height": 726,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.2,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6435,
+   "inputTokens": 1180,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 79.5,
+     "softEdgePct": 0.7,
+     "opaqueWhitePct": 1,
+     "bbox": {
+      "x": 208,
+      "y": 158,
+      "w": 621,
+      "h": 694
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "299f712efb48",
+   "createdAt": "2026-12-05T14:04:17.626Z",
+   "reviewedAt": "2026-12-05T14:10:50.874Z"
+  },
+  {
+   "id": "mushroom--2.6-flare--medium--3125ed",
+   "specId": "mushroom",
+   "name": "mushroom",
+   "category": "nature",
+   "kind": "object",
+   "description": "a single small mushroom with a red cap and white dots",
+   "tags": [
+    "toadstool",
+    "fungus",
+    "mushroom",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "file": "illustrations/assets/mushroom--2.6-flare--medium--3125ed.png",
+   "raw": "illustrations/raw/mushroom--2.6-flare--medium--3125ed.png",
+   "width": 639,
+   "height": 645,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.2,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6417,
+   "inputTokens": 1178,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 79.7,
+     "softEdgePct": 0.3,
+     "opaqueWhitePct": 5.7,
+     "bbox": {
+      "x": 209,
+      "y": 193,
+      "w": 607,
+      "h": 613
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "3125edbd132a",
+   "createdAt": "2026-12-05T14:04:18.049Z",
+   "reviewedAt": "2026-12-05T14:10:52.606Z"
+  },
+  {
+   "id": "fallen-leaves--2.6-flare--medium--f85b0d",
+   "specId": "fallen-leaves",
+   "name": "fallen leaves",
+   "category": "nature",
+   "kind": "object",
+   "description": "a small pile of fallen autumn leaves in red, yellow and brown",
+   "tags": [
+    "leaves",
+    "autumn",
+    "fall",
+    "fallen",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "file": "illustrations/assets/fallen-leaves--2.6-flare--medium--f85b0d.png",
+   "raw": "illustrations/raw/fallen-leaves--2.6-flare--medium--f85b0d.png",
+   "width": 844,
+   "height": 538,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.2,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6731,
+   "inputTokens": 1180,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 75.7,
+     "softEdgePct": 0.6,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 107,
+      "y": 265,
+      "w": 812,
+      "h": 506
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "f85b0d293c93",
+   "createdAt": "2026-12-05T14:04:24.597Z",
+   "reviewedAt": "2026-12-05T14:10:57.238Z"
+  },
+  {
+   "id": "log--2.6-flare--medium--8746a6",
+   "specId": "log",
+   "name": "log",
+   "category": "nature",
+   "kind": "object",
+   "description": "a single short brown wooden log lying on its side with ring end",
+   "tags": [
+    "wood",
+    "trunk",
+    "timber",
+    "log",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "file": "illustrations/assets/log--2.6-flare--medium--8746a6.png",
+   "raw": "illustrations/raw/log--2.6-flare--medium--8746a6.png",
+   "width": 692,
+   "height": 386,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.2,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6777,
+   "inputTokens": 1180,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 83.3,
+     "softEdgePct": 0.3,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 186,
+      "y": 341,
+      "w": 660,
+      "h": 354
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "8746a641242c",
+   "createdAt": "2026-12-05T14:04:25.050Z",
+   "reviewedAt": "2026-12-05T14:10:58.229Z"
+  },
+  {
+   "id": "giant-flower--2.6-flare--medium--6d1f9f",
+   "specId": "giant-flower",
+   "name": "giant flower",
+   "category": "nature",
+   "kind": "object",
+   "description": "one very tall single flower with a big yellow centre and red petals",
+   "tags": [
+    "flower",
+    "huge",
+    "magic",
+    "giant",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "file": "illustrations/assets/giant-flower--2.6-flare--medium--6d1f9f.png",
+   "raw": "illustrations/raw/giant-flower--2.6-flare--medium--6d1f9f.png",
+   "width": 500,
+   "height": 1022,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.2,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 9885,
+   "inputTokens": 1180,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 80.7,
+     "softEdgePct": 0.7,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 278,
+      "y": 6,
+      "w": 468,
+      "h": 1000
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "6d1f9f68625c",
+   "createdAt": "2026-12-05T14:04:25.173Z",
+   "reviewedAt": "2026-12-05T14:10:58.901Z"
+  },
+  {
+   "id": "mountain--2.6-flare--medium--e7d4dc",
+   "specId": "mountain",
+   "name": "mountain",
+   "category": "nature",
+   "kind": "object",
+   "description": "a single mountain with a white snowy top",
+   "tags": [
+    "peak",
+    "summit",
+    "alps",
+    "mountain",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "file": "illustrations/assets/mountain--2.6-flare--medium--e7d4dc.png",
+   "raw": "illustrations/raw/mountain--2.6-flare--medium--e7d4dc.png",
+   "width": 789,
+   "height": 551,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.2,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 7111,
+   "inputTokens": 1175,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 77.9,
+     "softEdgePct": 0.3,
+     "opaqueWhitePct": 3.6,
+     "bbox": {
+      "x": 134,
+      "y": 243,
+      "w": 757,
+      "h": 519
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "e7d4dc97c68d",
+   "createdAt": "2026-12-05T14:04:32.468Z",
+   "reviewedAt": "2026-12-05T14:10:59.596Z"
+  },
+  {
+   "id": "rock--2.6-flare--medium--4ab26c",
+   "specId": "rock",
+   "name": "rock",
+   "category": "nature",
+   "kind": "object",
+   "description": "a single grey rounded rock",
+   "tags": [
+    "stone",
+    "boulder",
+    "rock",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "file": "illustrations/assets/rock--2.6-flare--medium--4ab26c.png",
+   "raw": "illustrations/raw/rock--2.6-flare--medium--4ab26c.png",
+   "width": 671,
+   "height": 498,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.2,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 7602,
+   "inputTokens": 1172,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 78.5,
+     "softEdgePct": 0.3,
+     "opaqueWhitePct": 0.5,
+     "bbox": {
+      "x": 205,
+      "y": 283,
+      "w": 639,
+      "h": 466
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "4ab26cdab66d",
+   "createdAt": "2026-12-05T14:04:32.772Z",
+   "reviewedAt": "2026-12-05T14:11:09.170Z"
+  },
+  {
+   "id": "fallen-tree--2.6-flare--medium--0f6d90",
+   "specId": "fallen-tree",
+   "name": "fallen tree",
+   "category": "nature",
+   "kind": "object",
+   "description": "a long fallen tree trunk lying across the ground with a few broken branches",
+   "tags": [
+    "log",
+    "blocked",
+    "obstacle",
+    "trunk",
+    "fallen",
+    "tree",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "file": "illustrations/assets/fallen-tree--2.6-flare--medium--0f6d90.png",
+   "raw": "illustrations/raw/fallen-tree--2.6-flare--medium--0f6d90.png",
+   "width": 951,
+   "height": 536,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.2,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 8310,
+   "inputTokens": 1181,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 82.8,
+     "softEdgePct": 0.6,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 58,
+      "y": 248,
+      "w": 919,
+      "h": 504
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "0f6d905bea20",
+   "createdAt": "2026-12-05T14:04:33.041Z",
+   "reviewedAt": "2026-12-05T14:11:09.175Z"
+  },
+  {
+   "id": "cave--2.6-flare--medium--bea47f",
+   "specId": "cave",
+   "name": "cave",
+   "category": "nature",
+   "kind": "object",
+   "description": "a rocky grey hill with a dark round cave opening",
+   "tags": [
+    "cavern",
+    "hole",
+    "den",
+    "cave",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "file": "illustrations/assets/cave--2.6-flare--medium--bea47f.png",
+   "raw": "illustrations/raw/cave--2.6-flare--medium--bea47f.png",
+   "width": 927,
+   "height": 573,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.2,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 7342,
+   "inputTokens": 1177,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 69.5,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 65,
+      "y": 229,
+      "w": 895,
+      "h": 541
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "bea47f5faac8",
+   "createdAt": "2026-12-05T14:04:40.377Z",
+   "reviewedAt": "2026-12-05T14:11:09.177Z"
+  },
+  {
+   "id": "hill--2.6-flare--medium--6304a1",
+   "specId": "hill",
+   "name": "hill",
+   "category": "nature",
+   "kind": "object",
+   "description": "a single gentle rounded green hill",
+   "tags": [
+    "slope",
+    "meadow",
+    "hill",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "file": "illustrations/assets/hill--2.6-flare--medium--6304a1.png",
+   "raw": "illustrations/raw/hill--2.6-flare--medium--6304a1.png",
+   "width": 898,
+   "height": 353,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.2,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 7935,
+   "inputTokens": 1173,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 82.6,
+     "softEdgePct": 0.3,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 83,
+      "y": 332,
+      "w": 866,
+      "h": 321
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "6304a1b7ff33",
+   "createdAt": "2026-12-05T14:04:40.701Z",
+   "reviewedAt": "2026-12-05T14:11:09.179Z"
+  },
+  {
+   "id": "forest--2.6-flare--medium--3befa4",
+   "specId": "forest",
+   "name": "forest",
+   "category": "nature",
+   "kind": "object",
+   "description": "a small group of four trees standing close together",
+   "tags": [
+    "woods",
+    "trees",
+    "woodland",
+    "forest",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "file": "illustrations/assets/forest--2.6-flare--medium--3befa4.png",
+   "raw": "illustrations/raw/forest--2.6-flare--medium--3befa4.png",
+   "width": 887,
+   "height": 714,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.2,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 7749,
+   "inputTokens": 1176,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 67.5,
+     "softEdgePct": 0.8,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 90,
+      "y": 148,
+      "w": 855,
+      "h": 682
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "3befa49e97ed",
+   "createdAt": "2026-12-05T14:04:40.956Z",
+   "reviewedAt": "2026-12-05T14:11:01.922Z"
+  },
+  {
+   "id": "river--2.6-flare--medium--ef2924",
+   "specId": "river",
+   "name": "river",
+   "category": "water",
+   "kind": "object",
+   "description": "a short stretch of blue river winding from back to front, seen from a low angle",
+   "tags": [
+    "stream",
+    "flow",
+    "water",
+    "river",
+    "terrain",
+    "landscape"
+   ],
+   "file": "illustrations/assets/river--2.6-flare--medium--ef2924.png",
+   "raw": "illustrations/raw/river--2.6-flare--medium--ef2924.png",
+   "width": 747,
+   "height": 552,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.4,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 5996,
+   "inputTokens": 1184,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 78.1,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 1.6,
+     "bbox": {
+      "x": 154,
+      "y": 266,
+      "w": 715,
+      "h": 520
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "ef2924547551",
+   "createdAt": "2026-12-05T14:04:46.881Z",
+   "reviewedAt": "2026-12-05T14:11:09.181Z"
+  },
+  {
+   "id": "lake--2.6-flare--medium--0413cf",
+   "specId": "lake",
+   "name": "lake",
+   "category": "water",
+   "kind": "object",
+   "description": "a flat oval blue lake with a green grassy rim",
+   "tags": [
+    "water",
+    "pond",
+    "lake",
+    "terrain",
+    "landscape"
+   ],
+   "file": "illustrations/assets/lake--2.6-flare--medium--0413cf.png",
+   "raw": "illustrations/raw/lake--2.6-flare--medium--0413cf.png",
+   "width": 906,
+   "height": 422,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.4,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 7614,
+   "inputTokens": 1177,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 74.8,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 0.3,
+     "bbox": {
+      "x": 75,
+      "y": 305,
+      "w": 874,
+      "h": 390
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "0413cf4eb95a",
+   "createdAt": "2026-12-05T14:04:48.773Z",
+   "reviewedAt": "2026-12-05T14:11:09.183Z"
+  },
+  {
+   "id": "island--2.6-flare--medium--98a1d7",
+   "specId": "island",
+   "name": "island",
+   "category": "nature",
+   "kind": "object",
+   "description": "a small sandy island with one palm tree, sitting on a little wave of blue water",
+   "tags": [
+    "beach",
+    "palm",
+    "sea",
+    "island",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "file": "illustrations/assets/island--2.6-flare--medium--98a1d7.png",
+   "raw": "illustrations/raw/island--2.6-flare--medium--98a1d7.png",
+   "width": 635,
+   "height": 706,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.2,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 11009,
+   "inputTokens": 1184,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 81.1,
+     "softEdgePct": 0.7,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 212,
+      "y": 161,
+      "w": 603,
+      "h": 674
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "98a1d726da2c",
+   "createdAt": "2026-12-05T14:04:51.622Z",
+   "reviewedAt": "2026-12-05T14:11:09.184Z"
+  },
+  {
+   "id": "pond--2.6-flare--medium--4b248d",
+   "specId": "pond",
+   "name": "pond",
+   "category": "water",
+   "kind": "object",
+   "description": "a small round blue pond with two lily pads",
+   "tags": [
+    "lily",
+    "frog",
+    "water",
+    "pond",
+    "terrain",
+    "landscape"
+   ],
+   "file": "illustrations/assets/pond--2.6-flare--medium--4b248d.png",
+   "raw": "illustrations/raw/pond--2.6-flare--medium--4b248d.png",
+   "width": 781,
+   "height": 396,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.4,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6281,
+   "inputTokens": 1176,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 78.9,
+     "softEdgePct": 0.3,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 138,
+      "y": 324,
+      "w": 749,
+      "h": 364
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "4b248d46b499",
+   "createdAt": "2026-12-05T14:04:53.380Z",
+   "reviewedAt": "2026-12-05T14:11:09.186Z"
+  },
+  {
+   "id": "puddle--2.6-flare--medium--1c3bbd",
+   "specId": "puddle",
+   "name": "puddle",
+   "category": "water",
+   "kind": "object",
+   "description": "a small flat blue puddle",
+   "tags": [
+    "rain",
+    "splash",
+    "puddle",
+    "water",
+    "terrain",
+    "landscape"
+   ],
+   "file": "illustrations/assets/puddle--2.6-flare--medium--1c3bbd.png",
+   "raw": "illustrations/raw/puddle--2.6-flare--medium--1c3bbd.png",
+   "width": 675,
+   "height": 248,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.4,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6799,
+   "inputTokens": 1173,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 90.6,
+     "softEdgePct": 0.3,
+     "opaqueWhitePct": 0.3,
+     "bbox": {
+      "x": 197,
+      "y": 398,
+      "w": 643,
+      "h": 216
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "1c3bbdc29ee1",
+   "createdAt": "2026-12-05T14:04:55.814Z",
+   "reviewedAt": "2026-12-05T14:11:09.187Z"
+  },
+  {
+   "id": "waterfall--2.6-flare--medium--2b3e4b",
+   "specId": "waterfall",
+   "name": "waterfall",
+   "category": "water",
+   "kind": "object",
+   "description": "a small waterfall pouring over grey rocks into a little pool",
+   "tags": [
+    "cascade",
+    "falls",
+    "waterfall",
+    "water",
+    "terrain",
+    "landscape"
+   ],
+   "file": "illustrations/assets/waterfall--2.6-flare--medium--2b3e4b.png",
+   "raw": "illustrations/raw/waterfall--2.6-flare--medium--2b3e4b.png",
+   "width": 827,
+   "height": 583,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.4,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 7274,
+   "inputTokens": 1178,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 67.3,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 1.7,
+     "bbox": {
+      "x": 114,
+      "y": 238,
+      "w": 795,
+      "h": 551
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "2b3e4bcc203a",
+   "createdAt": "2026-12-05T14:04:59.046Z",
+   "reviewedAt": "2026-12-05T14:11:09.189Z"
+  },
+  {
+   "id": "stream--2.6-flare--medium--81b0cf",
+   "specId": "stream",
+   "name": "stream",
+   "category": "water",
+   "kind": "object",
+   "description": "a thin narrow blue stream with a few pebbles",
+   "tags": [
+    "brook",
+    "creek",
+    "stream",
+    "water",
+    "terrain",
+    "landscape"
+   ],
+   "file": "illustrations/assets/stream--2.6-flare--medium--81b0cf.png",
+   "raw": "illustrations/raw/stream--2.6-flare--medium--81b0cf.png",
+   "width": 629,
+   "height": 472,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.4,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 7103,
+   "inputTokens": 1178,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 89.9,
+     "softEdgePct": 0.3,
+     "opaqueWhitePct": 5.3,
+     "bbox": {
+      "x": 230,
+      "y": 293,
+      "w": 597,
+      "h": 440
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "81b0cf5748b0",
+   "createdAt": "2026-12-05T14:05:00.624Z",
+   "reviewedAt": "2026-12-05T14:11:09.190Z"
+  },
+  {
+   "id": "ocean-waves--2.6-flare--medium--15e373",
+   "specId": "ocean-waves",
+   "name": "ocean waves",
+   "category": "water",
+   "kind": "object",
+   "description": "a row of three rounded blue sea waves with white curly tops",
+   "tags": [
+    "sea",
+    "ocean",
+    "surf",
+    "waves",
+    "water",
+    "terrain",
+    "landscape"
+   ],
+   "file": "illustrations/assets/ocean-waves--2.6-flare--medium--15e373.png",
+   "raw": "illustrations/raw/ocean-waves--2.6-flare--medium--15e373.png",
+   "width": 981,
+   "height": 344,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.4,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 8810,
+   "inputTokens": 1179,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 78.4,
+     "softEdgePct": 0.6,
+     "opaqueWhitePct": 5.9,
+     "bbox": {
+      "x": 45,
+      "y": 359,
+      "w": 949,
+      "h": 312
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "15e37311cd92",
+   "createdAt": "2026-12-05T14:05:04.744Z",
+   "reviewedAt": "2026-12-05T14:11:09.191Z"
+  },
+  {
+   "id": "sandy-beach--2.6-flare--medium--12f473",
+   "specId": "sandy-beach",
+   "name": "sandy beach",
+   "category": "water",
+   "kind": "object",
+   "description": "a small flat stretch of yellow sand meeting blue water",
+   "tags": [
+    "beach",
+    "sand",
+    "shore",
+    "seaside",
+    "sandy",
+    "water",
+    "terrain",
+    "landscape"
+   ],
+   "file": "illustrations/assets/sandy-beach--2.6-flare--medium--12f473.png",
+   "raw": "illustrations/raw/sandy-beach--2.6-flare--medium--12f473.png",
+   "width": 830,
+   "height": 329,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.4,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6106,
+   "inputTokens": 1177,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 81.4,
+     "softEdgePct": 0.3,
+     "opaqueWhitePct": 1.6,
+     "bbox": {
+      "x": 113,
+      "y": 367,
+      "w": 798,
+      "h": 297
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "12f473d50a3e",
+   "createdAt": "2026-12-05T14:05:05.296Z",
+   "reviewedAt": "2026-12-05T14:11:09.193Z"
+  },
+  {
+   "id": "winding-path--2.6-flare--medium--77f3ca",
+   "specId": "winding-path",
+   "name": "winding path",
+   "category": "water",
+   "kind": "object",
+   "description": "a winding light-brown dirt path seen from above, narrowing into the distance",
+   "tags": [
+    "path",
+    "trail",
+    "way",
+    "road",
+    "winding",
+    "water",
+    "terrain",
+    "landscape"
+   ],
+   "file": "illustrations/assets/winding-path--2.6-flare--medium--77f3ca.png",
+   "raw": "illustrations/raw/winding-path--2.6-flare--medium--77f3ca.png",
+   "width": 543,
+   "height": 777,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.4,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6267,
+   "inputTokens": 1182,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 81.5,
+     "softEdgePct": 0.5,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 256,
+      "y": 112,
+      "w": 511,
+      "h": 745
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "77f3cae1a855",
+   "createdAt": "2026-12-05T14:05:07.021Z",
+   "reviewedAt": "2026-12-05T14:11:09.194Z"
+  },
+  {
+   "id": "snowy-path--2.6-flare--medium--9ad38a",
+   "specId": "snowy-path",
+   "name": "snowy path",
+   "category": "water",
+   "kind": "object",
+   "description": "a winding white snowy path with blue edges",
+   "tags": [
+    "snow",
+    "winter",
+    "path",
+    "snowy",
+    "water",
+    "terrain",
+    "landscape"
+   ],
+   "file": "illustrations/assets/snowy-path--2.6-flare--medium--9ad38a.png",
+   "raw": "illustrations/raw/snowy-path--2.6-flare--medium--9ad38a.png",
+   "width": 755,
+   "height": 668,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.4,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 5878,
+   "inputTokens": 1175,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 74.4,
+     "softEdgePct": 0.5,
+     "opaqueWhitePct": 15.9,
+     "bbox": {
+      "x": 142,
+      "y": 196,
+      "w": 723,
+      "h": 636
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "9ad38a130981",
+   "createdAt": "2026-12-05T14:05:11.295Z",
+   "reviewedAt": "2026-12-05T14:11:09.196Z"
+  },
+  {
+   "id": "dirt-road--2.6-flare--medium--71498f",
+   "specId": "dirt-road",
+   "name": "dirt road",
+   "category": "water",
+   "kind": "object",
+   "description": "a straight brown dirt road with two wheel tracks",
+   "tags": [
+    "road",
+    "track",
+    "dirt",
+    "water",
+    "terrain",
+    "landscape"
+   ],
+   "file": "illustrations/assets/dirt-road--2.6-flare--medium--71498f.png",
+   "raw": "illustrations/raw/dirt-road--2.6-flare--medium--71498f.png",
+   "width": 794,
+   "height": 631,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.4,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6586,
+   "inputTokens": 1176,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 72.6,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 132,
+      "y": 201,
+      "w": 762,
+      "h": 599
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "71498f0b6123",
+   "createdAt": "2026-12-05T14:05:11.541Z",
+   "reviewedAt": "2026-12-05T14:11:09.197Z"
+  },
+  {
+   "id": "stepping-stones--2.6-flare--medium--c2b5ef",
+   "specId": "stepping-stones",
+   "name": "stepping stones",
+   "category": "water",
+   "kind": "object",
+   "description": "five round grey stepping stones in a row on a little blue water",
+   "tags": [
+    "stones",
+    "cross",
+    "river",
+    "stepping",
+    "water",
+    "terrain",
+    "landscape"
+   ],
+   "file": "illustrations/assets/stepping-stones--2.6-flare--medium--c2b5ef.png",
+   "raw": "illustrations/raw/stepping-stones--2.6-flare--medium--c2b5ef.png",
+   "width": 1007,
+   "height": 191,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.4,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 7614,
+   "inputTokens": 1180,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 88.9,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 0.3,
+     "bbox": {
+      "x": 24,
+      "y": 450,
+      "w": 975,
+      "h": 159
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "c2b5efdb92a1",
+   "createdAt": "2026-12-05T14:05:14.817Z",
+   "reviewedAt": "2026-12-05T14:11:09.198Z"
+  },
+  {
+   "id": "school--2.6-flare--medium--e87f52",
+   "specId": "school",
+   "name": "school",
+   "category": "buildings",
+   "kind": "object",
+   "description": "a small school building with a red roof, a bell on top and a blue door",
+   "tags": [
+    "school",
+    "classroom",
+    "learn",
+    "building",
+    "place",
+    "destination"
+   ],
+   "file": "illustrations/assets/school--2.6-flare--medium--e87f52.png",
+   "raw": "illustrations/raw/school--2.6-flare--medium--e87f52.png",
+   "width": 772,
+   "height": 884,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6177,
+   "inputTokens": 1184,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 62.3,
+     "softEdgePct": 0.6,
+     "opaqueWhitePct": 11.7,
+     "bbox": {
+      "x": 143,
+      "y": 43,
+      "w": 740,
+      "h": 852
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "e87f52c15789",
+   "createdAt": "2026-12-05T14:05:17.872Z",
+   "reviewedAt": "2026-12-05T14:11:09.199Z"
+  },
+  {
+   "id": "little-house--2.6-flare--medium--2d9ca9",
+   "specId": "little-house",
+   "name": "little house",
+   "category": "buildings",
+   "kind": "object",
+   "description": "a little house with a red roof, white walls, a blue door and one round window",
+   "tags": [
+    "home",
+    "house",
+    "cottage",
+    "little",
+    "building",
+    "place",
+    "destination"
+   ],
+   "file": "illustrations/assets/little-house--2.6-flare--medium--2d9ca9.png",
+   "raw": "illustrations/raw/little-house--2.6-flare--medium--2d9ca9.png",
+   "width": 665,
+   "height": 647,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6689,
+   "inputTokens": 1185,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 73.7,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 7.9,
+     "bbox": {
+      "x": 196,
+      "y": 174,
+      "w": 633,
+      "h": 615
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "2d9ca9227c26",
+   "createdAt": "2026-12-05T14:05:18.228Z",
+   "reviewedAt": "2026-12-05T14:11:09.201Z"
+  },
+  {
+   "id": "grandmothers-cottage--2.6-flare--medium--e4b9db",
+   "specId": "grandmothers-cottage",
+   "name": "grandmother's cottage",
+   "category": "buildings",
+   "kind": "object",
+   "description": "a cosy small cottage with a thatched yellow roof, a chimney and flower boxes",
+   "tags": [
+    "grandma",
+    "granny",
+    "cottage",
+    "house",
+    "grandmother's",
+    "building",
+    "place",
+    "destination"
+   ],
+   "file": "illustrations/assets/grandmothers-cottage--2.6-flare--medium--e4b9db.png",
+   "raw": "illustrations/raw/grandmothers-cottage--2.6-flare--medium--e4b9db.png",
+   "width": 808,
+   "height": 715,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6646,
+   "inputTokens": 1183,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 63.7,
+     "softEdgePct": 0.5,
+     "opaqueWhitePct": 9,
+     "bbox": {
+      "x": 126,
+      "y": 130,
+      "w": 776,
+      "h": 683
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "e4b9db950bc6",
+   "createdAt": "2026-12-05T14:05:21.551Z",
+   "reviewedAt": "2026-12-05T14:11:09.202Z"
+  },
+  {
+   "id": "treehouse--2.6-flare--medium--7f95b1",
+   "specId": "treehouse",
+   "name": "treehouse",
+   "category": "buildings",
+   "kind": "object",
+   "description": "a little wooden treehouse sitting in a green tree with a rope ladder",
+   "tags": [
+    "tree",
+    "house",
+    "hideout",
+    "treehouse",
+    "building",
+    "place",
+    "destination"
+   ],
+   "file": "illustrations/assets/treehouse--2.6-flare--medium--7f95b1.png",
+   "raw": "illustrations/raw/treehouse--2.6-flare--medium--7f95b1.png",
+   "width": 738,
+   "height": 958,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 8452,
+   "inputTokens": 1181,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 64.4,
+     "softEdgePct": 0.9,
+     "opaqueWhitePct": 0.1,
+     "bbox": {
+      "x": 159,
+      "y": 34,
+      "w": 706,
+      "h": 926
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "7f95b147ccb2",
+   "createdAt": "2026-12-05T14:05:26.917Z",
+   "reviewedAt": "2026-12-05T14:11:09.203Z"
+  },
+  {
+   "id": "castle--2.6-flare--medium--c17d7d",
+   "specId": "castle",
+   "name": "castle",
+   "category": "buildings",
+   "kind": "object",
+   "description": "a small fairy-tale castle with two round towers and red pointed roofs",
+   "tags": [
+    "palace",
+    "king",
+    "queen",
+    "princess",
+    "knight",
+    "castle",
+    "building",
+    "place",
+    "destination"
+   ],
+   "file": "illustrations/assets/castle--2.6-flare--medium--c17d7d.png",
+   "raw": "illustrations/raw/castle--2.6-flare--medium--c17d7d.png",
+   "width": 739,
+   "height": 678,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 8903,
+   "inputTokens": 1181,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 71.7,
+     "softEdgePct": 0.7,
+     "opaqueWhitePct": 12.3,
+     "bbox": {
+      "x": 159,
+      "y": 155,
+      "w": 707,
+      "h": 646
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "c17d7d98f4a6",
+   "createdAt": "2026-12-05T14:05:27.123Z",
+   "reviewedAt": "2026-12-05T14:11:09.205Z"
+  },
+  {
+   "id": "lighthouse--2.6-flare--medium--10b3fb",
+   "specId": "lighthouse",
+   "name": "lighthouse",
+   "category": "buildings",
+   "kind": "object",
+   "description": "a red and white striped lighthouse on a grey rock",
+   "tags": [
+    "sea",
+    "light",
+    "tower",
+    "lighthouse",
+    "building",
+    "place",
+    "destination"
+   ],
+   "file": "illustrations/assets/lighthouse--2.6-flare--medium--10b3fb.png",
+   "raw": "illustrations/raw/lighthouse--2.6-flare--medium--10b3fb.png",
+   "width": 554,
+   "height": 940,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 8364,
+   "inputTokens": 1177,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 76.3,
+     "softEdgePct": 0.5,
+     "opaqueWhitePct": 4.8,
+     "bbox": {
+      "x": 248,
+      "y": 56,
+      "w": 522,
+      "h": 908
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "10b3fbe12eab",
+   "createdAt": "2026-12-05T14:05:30.184Z",
+   "reviewedAt": "2026-12-05T14:11:09.206Z"
+  },
+  {
+   "id": "bakery--2.6-flare--medium--590ff2",
+   "specId": "bakery",
+   "name": "bakery",
+   "category": "buildings",
+   "kind": "object",
+   "description": "a small bakery shop with a striped red and white awning and a loaf of bread sign shape (no text)",
+   "tags": [
+    "bread",
+    "cake",
+    "shop",
+    "baker",
+    "bakery",
+    "building",
+    "place",
+    "destination"
+   ],
+   "file": "illustrations/assets/bakery--2.6-flare--medium--590ff2.png",
+   "raw": "illustrations/raw/bakery--2.6-flare--medium--590ff2.png",
+   "width": 769,
+   "height": 764,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6640,
+   "inputTokens": 1190,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 59.4,
+     "softEdgePct": 0.5,
+     "opaqueWhitePct": 10.2,
+     "bbox": {
+      "x": 143,
+      "y": 108,
+      "w": 737,
+      "h": 732
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "590ff24952f6",
+   "createdAt": "2026-12-05T14:05:33.758Z",
+   "reviewedAt": "2026-12-05T14:11:09.208Z"
+  },
+  {
+   "id": "library--2.6-flare--medium--c5217b",
+   "specId": "library",
+   "name": "library",
+   "category": "buildings",
+   "kind": "object",
+   "description": "a small library building with columns and a blue door, a big book shape over the door (no text)",
+   "tags": [
+    "books",
+    "read",
+    "library",
+    "building",
+    "place",
+    "destination"
+   ],
+   "file": "illustrations/assets/library--2.6-flare--medium--c5217b.png",
+   "raw": "illustrations/raw/library--2.6-flare--medium--c5217b.png",
+   "width": 873,
+   "height": 787,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 9378,
+   "inputTokens": 1189,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 53.8,
+     "softEdgePct": 0.5,
+     "opaqueWhitePct": 21.8,
+     "bbox": {
+      "x": 92,
+      "y": 107,
+      "w": 841,
+      "h": 755
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "c5217b365d37",
+   "createdAt": "2026-12-05T14:05:36.750Z",
+   "reviewedAt": "2026-12-05T14:11:09.209Z"
+  },
+  {
+   "id": "wooden-cabin--2.6-flare--medium--1df2a6",
+   "specId": "wooden-cabin",
+   "name": "wooden cabin",
+   "category": "buildings",
+   "kind": "object",
+   "description": "a small brown log cabin with a chimney",
+   "tags": [
+    "cabin",
+    "hut",
+    "log",
+    "mountain",
+    "wooden",
+    "building",
+    "place",
+    "destination"
+   ],
+   "file": "illustrations/assets/wooden-cabin--2.6-flare--medium--1df2a6.png",
+   "raw": "illustrations/raw/wooden-cabin--2.6-flare--medium--1df2a6.png",
+   "width": 704,
+   "height": 814,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 8933,
+   "inputTokens": 1175,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 71.1,
+     "softEdgePct": 0.5,
+     "opaqueWhitePct": 2.6,
+     "bbox": {
+      "x": 175,
+      "y": 77,
+      "w": 672,
+      "h": 782
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "1df2a628e17b",
+   "createdAt": "2026-12-05T14:05:39.346Z",
+   "reviewedAt": "2026-12-05T14:11:09.210Z"
+  },
+  {
+   "id": "playground--2.6-flare--medium--65a3fe",
+   "specId": "playground",
+   "name": "playground",
+   "category": "buildings",
+   "kind": "object",
+   "description": "a small playground with a slide and a swing",
+   "tags": [
+    "slide",
+    "swing",
+    "play",
+    "park",
+    "playground",
+    "building",
+    "place",
+    "destination"
+   ],
+   "file": "illustrations/assets/playground--2.6-flare--medium--65a3fe.png",
+   "raw": "illustrations/raw/playground--2.6-flare--medium--65a3fe.png",
+   "width": 954,
+   "height": 681,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 7998,
+   "inputTokens": 1176,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 76.9,
+     "softEdgePct": 1.4,
+     "opaqueWhitePct": 6.6,
+     "bbox": {
+      "x": 58,
+      "y": 175,
+      "w": 922,
+      "h": 649
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "65a3fe10b5ed",
+   "createdAt": "2026-12-05T14:05:42.006Z",
+   "reviewedAt": "2026-12-05T14:11:09.211Z"
+  },
+  {
+   "id": "campsite--2.6-flare--medium--a24e8b",
+   "specId": "campsite",
+   "name": "campsite",
+   "category": "buildings",
+   "kind": "object",
+   "description": "a small red tent with a little campfire next to it",
+   "tags": [
+    "tent",
+    "camp",
+    "campfire",
+    "fire",
+    "campsite",
+    "building",
+    "place",
+    "destination"
+   ],
+   "file": "illustrations/assets/campsite--2.6-flare--medium--a24e8b.png",
+   "raw": "illustrations/raw/campsite--2.6-flare--medium--a24e8b.png",
+   "width": 837,
+   "height": 602,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 7291,
+   "inputTokens": 1179,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 80.1,
+     "softEdgePct": 0.5,
+     "opaqueWhitePct": 1.4,
+     "bbox": {
+      "x": 98,
+      "y": 232,
+      "w": 805,
+      "h": 570
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "a24e8b063310",
+   "createdAt": "2026-12-05T14:05:44.417Z",
+   "reviewedAt": "2026-12-05T14:11:09.213Z"
+  },
+  {
+   "id": "sun--2.6-flare--low--58653a",
+   "specId": "sun",
+   "name": "sun",
+   "category": "weather",
+   "kind": "object",
+   "description": "a round yellow sun with short wobbly rays and a small smile",
+   "tags": [
+    "sunny",
+    "sunshine",
+    "day",
+    "sun",
+    "sky",
+    "weather"
+   ],
+   "file": "illustrations/assets/sun--2.6-flare--low--58653a.png",
+   "raw": "illustrations/raw/sun--2.6-flare--low--58653a.png",
+   "width": 890,
+   "height": 885,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "low",
+   "latencyMs": 5077,
+   "inputTokens": 1181,
+   "outputTokens": 824,
+   "costUSD": 0.0337,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 68.5,
+     "softEdgePct": 1,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 82,
+      "y": 69,
+      "w": 858,
+      "h": 853
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "58653a2dc80b",
+   "createdAt": "2026-12-05T14:05:44.631Z",
+   "reviewedAt": "2026-12-05T14:11:09.215Z"
+  },
+  {
+   "id": "crescent-moon--2.6-flare--low--495048",
+   "specId": "crescent-moon",
+   "name": "crescent moon",
+   "category": "weather",
+   "kind": "object",
+   "description": "a yellow crescent moon with a sleepy face",
+   "tags": [
+    "moon",
+    "night",
+    "crescent",
+    "sky",
+    "weather"
+   ],
+   "file": "illustrations/assets/crescent-moon--2.6-flare--low--495048.png",
+   "raw": "illustrations/raw/crescent-moon--2.6-flare--low--495048.png",
+   "width": 671,
+   "height": 744,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "low",
+   "latencyMs": 4808,
+   "inputTokens": 1176,
+   "outputTokens": 824,
+   "costUSD": 0.0337,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 75.5,
+     "softEdgePct": 0.5,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 200,
+      "y": 97,
+      "w": 639,
+      "h": 712
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "495048e45536",
+   "createdAt": "2026-12-05T14:05:46.992Z",
+   "reviewedAt": "2026-12-05T14:11:09.218Z"
+  },
+  {
+   "id": "full-moon--2.6-flare--low--c205fe",
+   "specId": "full-moon",
+   "name": "full moon",
+   "category": "weather",
+   "kind": "object",
+   "description": "a round pale yellow full moon with a few grey craters",
+   "tags": [
+    "moon",
+    "night",
+    "full",
+    "sky",
+    "weather"
+   ],
+   "file": "illustrations/assets/full-moon--2.6-flare--low--c205fe.png",
+   "raw": "illustrations/raw/full-moon--2.6-flare--low--c205fe.png",
+   "width": 752,
+   "height": 749,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "low",
+   "latencyMs": 5779,
+   "inputTokens": 1179,
+   "outputTokens": 824,
+   "costUSD": 0.0337,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 61.5,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 152,
+      "y": 142,
+      "w": 720,
+      "h": 717
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "c205fefc3365",
+   "createdAt": "2026-12-05T14:05:50.404Z",
+   "reviewedAt": "2026-12-05T14:11:09.219Z"
+  },
+  {
+   "id": "stars--2.6-flare--low--14ecd8",
+   "specId": "stars",
+   "name": "stars",
+   "category": "weather",
+   "kind": "object",
+   "description": "a small group of three yellow five-pointed stars",
+   "tags": [
+    "star",
+    "night",
+    "sparkle",
+    "stars",
+    "sky",
+    "weather"
+   ],
+   "file": "illustrations/assets/stars--2.6-flare--low--14ecd8.png",
+   "raw": "illustrations/raw/stars--2.6-flare--low--14ecd8.png",
+   "width": 840,
+   "height": 652,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "low",
+   "latencyMs": 6270,
+   "inputTokens": 1177,
+   "outputTokens": 824,
+   "costUSD": 0.0337,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 80.9,
+     "softEdgePct": 0.7,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 110,
+      "y": 185,
+      "w": 808,
+      "h": 620
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "14ecd87ca79d",
+   "createdAt": "2026-12-05T14:05:51.398Z",
+   "reviewedAt": "2026-12-05T14:11:09.222Z"
+  },
+  {
+   "id": "shooting-star--2.6-flare--low--fbedb4",
+   "specId": "shooting-star",
+   "name": "shooting star",
+   "category": "weather",
+   "kind": "object",
+   "description": "a yellow star with a short streaking tail",
+   "tags": [
+    "wish",
+    "comet",
+    "night",
+    "shooting",
+    "star",
+    "sky",
+    "weather"
+   ],
+   "file": "illustrations/assets/shooting-star--2.6-flare--low--fbedb4.png",
+   "raw": "illustrations/raw/shooting-star--2.6-flare--low--fbedb4.png",
+   "width": 965,
+   "height": 662,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "low",
+   "latencyMs": 6336,
+   "inputTokens": 1176,
+   "outputTokens": 824,
+   "costUSD": 0.0337,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 78.5,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 47,
+      "y": 179,
+      "w": 933,
+      "h": 630
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "fbedb4d6346c",
+   "createdAt": "2026-12-05T14:05:53.655Z",
+   "reviewedAt": "2026-12-05T14:11:09.225Z"
+  },
+  {
+   "id": "sad-cloud--2.6-flare--low--ec8cdd",
+   "specId": "sad-cloud",
+   "name": "sad cloud",
+   "category": "weather",
+   "kind": "object",
+   "description": "a single pale grey-blue cloud with a sad face and one small tear",
+   "tags": [
+    "cloud",
+    "sad",
+    "grey",
+    "sky",
+    "weather"
+   ],
+   "file": "illustrations/assets/sad-cloud--2.6-flare--low--ec8cdd.png",
+   "raw": "illustrations/raw/sad-cloud--2.6-flare--low--ec8cdd.png",
+   "width": 894,
+   "height": 568,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "low",
+   "latencyMs": 4897,
+   "inputTokens": 1181,
+   "outputTokens": 824,
+   "costUSD": 0.0337,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 70.4,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 81,
+      "y": 215,
+      "w": 862,
+      "h": 536
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "ec8cddab9d59",
+   "createdAt": "2026-12-05T14:05:55.683Z",
+   "reviewedAt": "2026-12-05T14:11:09.226Z"
+  },
+  {
+   "id": "angry-storm-cloud--2.6-flare--low--c4e8cf",
+   "specId": "angry-storm-cloud",
+   "name": "angry storm cloud",
+   "category": "weather",
+   "kind": "object",
+   "description": "a dark grey storm cloud with an angry face and a small yellow lightning bolt below",
+   "tags": [
+    "storm",
+    "thunder",
+    "angry",
+    "cloud",
+    "sky",
+    "weather"
+   ],
+   "file": "illustrations/assets/angry-storm-cloud--2.6-flare--low--c4e8cf.png",
+   "raw": "illustrations/raw/angry-storm-cloud--2.6-flare--low--c4e8cf.png",
+   "width": 820,
+   "height": 855,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "low",
+   "latencyMs": 5264,
+   "inputTokens": 1183,
+   "outputTokens": 824,
+   "costUSD": 0.0337,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 69.3,
+     "softEdgePct": 0.5,
+     "opaqueWhitePct": 0.7,
+     "bbox": {
+      "x": 116,
+      "y": 100,
+      "w": 788,
+      "h": 823
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "c4e8cf02af93",
+   "createdAt": "2026-12-05T14:05:56.948Z",
+   "reviewedAt": "2026-12-05T14:11:09.227Z"
+  },
+  {
+   "id": "rain--2.6-flare--low--c078b5",
+   "specId": "rain",
+   "name": "rain",
+   "category": "weather",
+   "kind": "object",
+   "description": "a small cloud with blue raindrops falling below",
+   "tags": [
+    "rain",
+    "rainy",
+    "drops",
+    "wet",
+    "sky",
+    "weather"
+   ],
+   "file": "illustrations/assets/rain--2.6-flare--low--c078b5.png",
+   "raw": "illustrations/raw/rain--2.6-flare--low--c078b5.png",
+   "width": 692,
+   "height": 732,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "low",
+   "latencyMs": 6636,
+   "inputTokens": 1177,
+   "outputTokens": 824,
+   "costUSD": 0.0337,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 77.9,
+     "softEdgePct": 0.7,
+     "opaqueWhitePct": 13.1,
+     "bbox": {
+      "x": 189,
+      "y": 142,
+      "w": 660,
+      "h": 700
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "c078b52a0dce",
+   "createdAt": "2026-12-05T14:06:00.708Z",
+   "reviewedAt": "2026-12-05T14:11:09.229Z"
+  },
+  {
+   "id": "lightning--2.6-flare--low--e2f74d",
+   "specId": "lightning",
+   "name": "lightning",
+   "category": "weather",
+   "kind": "object",
+   "description": "a single yellow zigzag lightning bolt",
+   "tags": [
+    "thunder",
+    "storm",
+    "bolt",
+    "lightning",
+    "sky",
+    "weather"
+   ],
+   "file": "illustrations/assets/lightning--2.6-flare--low--e2f74d.png",
+   "raw": "illustrations/raw/lightning--2.6-flare--low--e2f74d.png",
+   "width": 485,
+   "height": 857,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "low",
+   "latencyMs": 4247,
+   "inputTokens": 1174,
+   "outputTokens": 824,
+   "costUSD": 0.0337,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 85.1,
+     "softEdgePct": 0.5,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 297,
+      "y": 94,
+      "w": 453,
+      "h": 825
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "e2f74da96dea",
+   "createdAt": "2026-12-05T14:06:01.728Z",
+   "reviewedAt": "2026-12-05T14:11:09.230Z"
+  },
+  {
+   "id": "snow--2.6-flare--low--1d0d66",
+   "specId": "snow",
+   "name": "snow",
+   "category": "weather",
+   "kind": "object",
+   "description": "a few white snowflakes falling",
+   "tags": [
+    "snow",
+    "snowflake",
+    "winter",
+    "cold",
+    "sky",
+    "weather"
+   ],
+   "file": "illustrations/assets/snow--2.6-flare--low--1d0d66.png",
+   "raw": "illustrations/raw/snow--2.6-flare--low--1d0d66.png",
+   "width": 788,
+   "height": 864,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "low",
+   "latencyMs": 5906,
+   "inputTokens": 1173,
+   "outputTokens": 824,
+   "costUSD": 0.0337,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 86.9,
+     "softEdgePct": 1.4,
+     "opaqueWhitePct": 5.5,
+     "bbox": {
+      "x": 161,
+      "y": 94,
+      "w": 756,
+      "h": 832
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "1d0d662d11cd",
+   "createdAt": "2026-12-05T14:06:02.022Z",
+   "reviewedAt": "2026-12-05T14:11:09.231Z"
+  },
+  {
+   "id": "rainbow--2.6-flare--low--5cb0e7",
+   "specId": "rainbow",
+   "name": "rainbow",
+   "category": "weather",
+   "kind": "object",
+   "description": "a rainbow arc with red, yellow, green and blue bands ending in two small white clouds",
+   "tags": [
+    "rainbow",
+    "colors",
+    "sky",
+    "weather"
+   ],
+   "file": "illustrations/assets/rainbow--2.6-flare--low--5cb0e7.png",
+   "raw": "illustrations/raw/rainbow--2.6-flare--low--5cb0e7.png",
+   "width": 944,
+   "height": 577,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "low",
+   "latencyMs": 4741,
+   "inputTokens": 1185,
+   "outputTokens": 824,
+   "costUSD": 0.0338,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 71.5,
+     "softEdgePct": 0.5,
+     "opaqueWhitePct": 5.9,
+     "bbox": {
+      "x": 56,
+      "y": 210,
+      "w": 912,
+      "h": 545
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "5cb0e7b295fa",
+   "createdAt": "2026-12-05T14:06:05.845Z",
+   "reviewedAt": "2026-12-05T14:11:09.232Z"
+  },
+  {
+   "id": "wind--2.6-flare--low--e1e9ad",
+   "specId": "wind",
+   "name": "wind",
+   "category": "weather",
+   "kind": "object",
+   "description": "three curly blue wind swirl lines",
+   "tags": [
+    "wind",
+    "windy",
+    "breeze",
+    "blow",
+    "sky",
+    "weather"
+   ],
+   "file": "illustrations/assets/wind--2.6-flare--low--e1e9ad.png",
+   "raw": "illustrations/raw/wind--2.6-flare--low--e1e9ad.png",
+   "width": 828,
+   "height": 719,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "low",
+   "latencyMs": 4770,
+   "inputTokens": 1173,
+   "outputTokens": 824,
+   "costUSD": 0.0337,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 78.9,
+     "softEdgePct": 1,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 112,
+      "y": 170,
+      "w": 796,
+      "h": 687
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "e1e9adcb37a8",
+   "createdAt": "2026-12-05T14:06:06.787Z",
+   "reviewedAt": "2026-12-05T14:11:09.235Z"
+  },
+  {
+   "id": "fog--2.6-flare--low--8cf62d",
+   "specId": "fog",
+   "name": "fog",
+   "category": "weather",
+   "kind": "object",
+   "description": "a few soft white-grey horizontal fog bands",
+   "tags": [
+    "fog",
+    "mist",
+    "misty",
+    "sky",
+    "weather"
+   ],
+   "file": "illustrations/assets/fog--2.6-flare--low--8cf62d.png",
+   "raw": "illustrations/raw/fog--2.6-flare--low--8cf62d.png",
+   "width": 973,
+   "height": 447,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "low",
+   "latencyMs": 5506,
+   "inputTokens": 1175,
+   "outputTokens": 824,
+   "costUSD": 0.0337,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 80.4,
+     "softEdgePct": 3.1,
+     "opaqueWhitePct": 8.4,
+     "bbox": {
+      "x": 45,
+      "y": 303,
+      "w": 941,
+      "h": 415
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "8cf62d7f09f4",
+   "createdAt": "2026-12-05T14:06:07.688Z",
+   "reviewedAt": "2026-12-05T14:11:09.236Z"
+  },
+  {
+   "id": "paper-boat--2.6-flare--medium--d0c2f5",
+   "specId": "paper-boat",
+   "name": "paper boat",
+   "category": "transport",
+   "kind": "object",
+   "description": "a folded white paper boat",
+   "tags": [
+    "boat",
+    "paper",
+    "origami",
+    "vehicle",
+    "travel",
+    "transport"
+   ],
+   "file": "illustrations/assets/paper-boat--2.6-flare--medium--d0c2f5.png",
+   "raw": "illustrations/raw/paper-boat--2.6-flare--medium--d0c2f5.png",
+   "width": 862,
+   "height": 477,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 5643,
+   "inputTokens": 1172,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 79.1,
+     "softEdgePct": 0.3,
+     "opaqueWhitePct": 13.5,
+     "bbox": {
+      "x": 97,
+      "y": 281,
+      "w": 830,
+      "h": 445
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "d0c2f56029e9",
+   "createdAt": "2026-12-05T14:06:12.788Z",
+   "reviewedAt": "2026-12-05T14:11:09.239Z"
+  },
+  {
+   "id": "wooden-boat--2.6-flare--medium--9db7ce",
+   "specId": "wooden-boat",
+   "name": "wooden boat",
+   "category": "transport",
+   "kind": "object",
+   "description": "a small brown wooden rowing boat with two oars",
+   "tags": [
+    "boat",
+    "row",
+    "river",
+    "wooden",
+    "vehicle",
+    "travel",
+    "transport"
+   ],
+   "file": "illustrations/assets/wooden-boat--2.6-flare--medium--9db7ce.png",
+   "raw": "illustrations/raw/wooden-boat--2.6-flare--medium--9db7ce.png",
+   "width": 870,
+   "height": 439,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 8548,
+   "inputTokens": 1177,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 79.2,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 1.9,
+     "bbox": {
+      "x": 130,
+      "y": 319,
+      "w": 838,
+      "h": 407
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "9db7ce513bae",
+   "createdAt": "2026-12-05T14:06:14.633Z",
+   "reviewedAt": "2026-12-05T14:11:09.241Z"
+  },
+  {
+   "id": "sailboat--2.6-flare--medium--f20002",
+   "specId": "sailboat",
+   "name": "sailboat",
+   "category": "transport",
+   "kind": "object",
+   "description": "a small sailboat with a white sail and a red hull",
+   "tags": [
+    "boat",
+    "sail",
+    "sea",
+    "sailboat",
+    "vehicle",
+    "travel",
+    "transport"
+   ],
+   "file": "illustrations/assets/sailboat--2.6-flare--medium--f20002.png",
+   "raw": "illustrations/raw/sailboat--2.6-flare--medium--f20002.png",
+   "width": 640,
+   "height": 838,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 7332,
+   "inputTokens": 1179,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 74.9,
+     "softEdgePct": 0.6,
+     "opaqueWhitePct": 9.8,
+     "bbox": {
+      "x": 208,
+      "y": 94,
+      "w": 608,
+      "h": 806
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "f20002dbe7f6",
+   "createdAt": "2026-12-05T14:06:15.125Z",
+   "reviewedAt": "2026-12-05T14:11:09.243Z"
+  },
+  {
+   "id": "bicycle--2.6-flare--medium--841a82",
+   "specId": "bicycle",
+   "name": "bicycle",
+   "category": "transport",
+   "kind": "object",
+   "description": "a small red bicycle with blue wheels",
+   "tags": [
+    "bike",
+    "ride",
+    "cycle",
+    "bicycle",
+    "vehicle",
+    "travel",
+    "transport"
+   ],
+   "file": "illustrations/assets/bicycle--2.6-flare--medium--841a82.png",
+   "raw": "illustrations/raw/bicycle--2.6-flare--medium--841a82.png",
+   "width": 829,
+   "height": 649,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 7183,
+   "inputTokens": 1174,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 76.6,
+     "softEdgePct": 0.8,
+     "opaqueWhitePct": 3.2,
+     "bbox": {
+      "x": 121,
+      "y": 188,
+      "w": 797,
+      "h": 617
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "841a820df746",
+   "createdAt": "2026-12-05T14:06:20.308Z",
+   "reviewedAt": "2026-12-05T14:11:09.245Z"
+  },
+  {
+   "id": "scooter--2.6-flare--medium--290b4b",
+   "specId": "scooter",
+   "name": "scooter",
+   "category": "transport",
+   "kind": "object",
+   "description": "a small blue kick scooter",
+   "tags": [
+    "scooter",
+    "ride",
+    "vehicle",
+    "travel",
+    "transport"
+   ],
+   "file": "illustrations/assets/scooter--2.6-flare--medium--290b4b.png",
+   "raw": "illustrations/raw/scooter--2.6-flare--medium--290b4b.png",
+   "width": 680,
+   "height": 789,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6548,
+   "inputTokens": 1172,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 85.1,
+     "softEdgePct": 0.6,
+     "opaqueWhitePct": 2,
+     "bbox": {
+      "x": 225,
+      "y": 139,
+      "w": 648,
+      "h": 757
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "290b4b7bd624",
+   "createdAt": "2026-12-05T14:06:21.308Z",
+   "reviewedAt": "2026-12-05T14:11:09.248Z"
+  },
+  {
+   "id": "train--2.6-flare--medium--c63afd",
+   "specId": "train",
+   "name": "train",
+   "category": "transport",
+   "kind": "object",
+   "description": "a little red steam train engine with one blue carriage",
+   "tags": [
+    "train",
+    "locomotive",
+    "rail",
+    "vehicle",
+    "travel",
+    "transport"
+   ],
+   "file": "illustrations/assets/train--2.6-flare--medium--c63afd.png",
+   "raw": "illustrations/raw/train--2.6-flare--medium--c63afd.png",
+   "width": 882,
+   "height": 585,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 7543,
+   "inputTokens": 1177,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 75.7,
+     "softEdgePct": 0.6,
+     "opaqueWhitePct": 5.8,
+     "bbox": {
+      "x": 95,
+      "y": 206,
+      "w": 850,
+      "h": 553
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "c63afd1cf749",
+   "createdAt": "2026-12-05T14:06:22.995Z",
+   "reviewedAt": "2026-12-05T14:11:09.251Z"
+  },
+  {
+   "id": "hot-air-balloon--2.6-flare--medium--71ca22",
+   "specId": "hot-air-balloon",
+   "name": "hot air balloon",
+   "category": "transport",
+   "kind": "object",
+   "description": "a hot air balloon with red and yellow stripes and a brown basket",
+   "tags": [
+    "balloon",
+    "fly",
+    "sky",
+    "hot",
+    "air",
+    "vehicle",
+    "travel",
+    "transport"
+   ],
+   "file": "illustrations/assets/hot-air-balloon--2.6-flare--medium--71ca22.png",
+   "raw": "illustrations/raw/hot-air-balloon--2.6-flare--medium--71ca22.png",
+   "width": 689,
+   "height": 946,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 7176,
+   "inputTokens": 1180,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 65.8,
+     "softEdgePct": 0.6,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 183,
+      "y": 45,
+      "w": 657,
+      "h": 914
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "71ca222bcf46",
+   "createdAt": "2026-12-05T14:06:27.641Z",
+   "reviewedAt": "2026-12-05T14:11:09.252Z"
+  },
+  {
+   "id": "flying-carpet--2.6-flare--medium--296d86",
+   "specId": "flying-carpet",
+   "name": "flying carpet",
+   "category": "transport",
+   "kind": "object",
+   "description": "a red flying carpet with a blue pattern border and little tassels",
+   "tags": [
+    "carpet",
+    "magic",
+    "fly",
+    "flying",
+    "vehicle",
+    "travel",
+    "transport"
+   ],
+   "file": "illustrations/assets/flying-carpet--2.6-flare--medium--296d86.png",
+   "raw": "illustrations/raw/flying-carpet--2.6-flare--medium--296d86.png",
+   "width": 981,
+   "height": 460,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 5990,
+   "inputTokens": 1180,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 84.5,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 38,
+      "y": 323,
+      "w": 949,
+      "h": 428
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "296d86327548",
+   "createdAt": "2026-12-05T14:06:29.184Z",
+   "reviewedAt": "2026-12-05T14:11:09.253Z"
+  },
+  {
+   "id": "submarine--2.6-flare--medium--ff514e",
+   "specId": "submarine",
+   "name": "submarine",
+   "category": "transport",
+   "kind": "object",
+   "description": "a round yellow submarine with portholes and a periscope",
+   "tags": [
+    "submarine",
+    "underwater",
+    "sea",
+    "vehicle",
+    "travel",
+    "transport"
+   ],
+   "file": "illustrations/assets/submarine--2.6-flare--medium--ff514e.png",
+   "raw": "illustrations/raw/submarine--2.6-flare--medium--ff514e.png",
+   "width": 941,
+   "height": 760,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 8232,
+   "inputTokens": 1180,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 66.7,
+     "softEdgePct": 0.6,
+     "opaqueWhitePct": 3.7,
+     "bbox": {
+      "x": 59,
+      "y": 97,
+      "w": 909,
+      "h": 728
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "ff514ef63e97",
+   "createdAt": "2026-12-05T14:06:29.770Z",
+   "reviewedAt": "2026-12-05T14:11:09.255Z"
+  },
+  {
+   "id": "magical-wings--2.6-flare--medium--88e481",
+   "specId": "magical-wings",
+   "name": "magical wings",
+   "category": "transport",
+   "kind": "object",
+   "description": "a pair of white feathery wings with a few yellow sparkles",
+   "tags": [
+    "wings",
+    "fly",
+    "magic",
+    "angel",
+    "magical",
+    "vehicle",
+    "travel",
+    "transport"
+   ],
+   "file": "illustrations/assets/magical-wings--2.6-flare--medium--88e481.png",
+   "raw": "illustrations/raw/magical-wings--2.6-flare--medium--88e481.png",
+   "width": 837,
+   "height": 521,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6750,
+   "inputTokens": 1181,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 81.5,
+     "softEdgePct": 0.6,
+     "opaqueWhitePct": 9.7,
+     "bbox": {
+      "x": 110,
+      "y": 255,
+      "w": 805,
+      "h": 489
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "88e4817e3694",
+   "createdAt": "2026-12-05T14:06:34.721Z",
+   "reviewedAt": "2026-12-05T14:11:09.258Z"
+  },
+  {
+   "id": "car--2.6-flare--medium--20de76",
+   "specId": "car",
+   "name": "car",
+   "category": "transport",
+   "kind": "object",
+   "description": "a small round red car with blue wheels",
+   "tags": [
+    "car",
+    "drive",
+    "auto",
+    "vehicle",
+    "travel",
+    "transport"
+   ],
+   "file": "illustrations/assets/car--2.6-flare--medium--20de76.png",
+   "raw": "illustrations/raw/car--2.6-flare--medium--20de76.png",
+   "width": 790,
+   "height": 537,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6363,
+   "inputTokens": 1175,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 74.8,
+     "softEdgePct": 0.3,
+     "opaqueWhitePct": 3.7,
+     "bbox": {
+      "x": 132,
+      "y": 250,
+      "w": 758,
+      "h": 505
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "20de76a8ab7d",
+   "createdAt": "2026-12-05T14:06:35.669Z",
+   "reviewedAt": "2026-12-05T14:11:09.260Z"
+  },
+  {
+   "id": "little-airplane--2.6-flare--medium--199a69",
+   "specId": "little-airplane",
+   "name": "little airplane",
+   "category": "transport",
+   "kind": "object",
+   "description": "a little propeller airplane, red with blue wings",
+   "tags": [
+    "airplane",
+    "plane",
+    "fly",
+    "jet",
+    "little",
+    "vehicle",
+    "travel",
+    "transport"
+   ],
+   "file": "illustrations/assets/little-airplane--2.6-flare--medium--199a69.png",
+   "raw": "illustrations/raw/little-airplane--2.6-flare--medium--199a69.png",
+   "width": 897,
+   "height": 551,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 9763,
+   "inputTokens": 1177,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 76.4,
+     "softEdgePct": 0.6,
+     "opaqueWhitePct": 3,
+     "bbox": {
+      "x": 92,
+      "y": 244,
+      "w": 865,
+      "h": 519
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "199a69b21ff8",
+   "createdAt": "2026-12-05T14:06:39.809Z",
+   "reviewedAt": "2026-12-05T14:11:09.262Z"
+  },
+  {
+   "id": "ladder--2.6-flare--medium--bf2c45",
+   "specId": "ladder",
+   "name": "ladder",
+   "category": "tools",
+   "kind": "object",
+   "description": "a brown wooden ladder standing upright",
+   "tags": [
+    "ladder",
+    "climb",
+    "up",
+    "tool",
+    "object"
+   ],
+   "file": "illustrations/assets/ladder--2.6-flare--medium--bf2c45.png",
+   "raw": "illustrations/raw/ladder--2.6-flare--medium--bf2c45.png",
+   "width": 425,
+   "height": 993,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 5853,
+   "inputTokens": 1173,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 80,
+     "softEdgePct": 1.1,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 316,
+      "y": 23,
+      "w": 393,
+      "h": 961
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "bf2c4535df2a",
+   "createdAt": "2026-12-05T14:06:41.746Z",
+   "reviewedAt": "2026-12-05T14:11:09.265Z"
+  },
+  {
+   "id": "stone-bridge--2.6-flare--medium--e4d8f4",
+   "specId": "stone-bridge",
+   "name": "stone bridge",
+   "category": "tools",
+   "kind": "object",
+   "description": "a small grey stone arch bridge seen from the side",
+   "tags": [
+    "bridge",
+    "cross",
+    "river",
+    "stone",
+    "tool",
+    "object"
+   ],
+   "file": "illustrations/assets/stone-bridge--2.6-flare--medium--e4d8f4.png",
+   "raw": "illustrations/raw/stone-bridge--2.6-flare--medium--e4d8f4.png",
+   "width": 960,
+   "height": 391,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 7099,
+   "inputTokens": 1177,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 79.7,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 0.1,
+     "bbox": {
+      "x": 48,
+      "y": 319,
+      "w": 928,
+      "h": 359
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "e4d8f41191ed",
+   "createdAt": "2026-12-05T14:06:42.060Z",
+   "reviewedAt": "2026-12-05T14:11:09.267Z"
+  },
+  {
+   "id": "rope--2.6-flare--medium--6cf13a",
+   "specId": "rope",
+   "name": "rope",
+   "category": "tools",
+   "kind": "object",
+   "description": "a coiled brown rope",
+   "tags": [
+    "rope",
+    "tie",
+    "climb",
+    "tool",
+    "object"
+   ],
+   "file": "illustrations/assets/rope--2.6-flare--medium--6cf13a.png",
+   "raw": "illustrations/raw/rope--2.6-flare--medium--6cf13a.png",
+   "width": 795,
+   "height": 568,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6341,
+   "inputTokens": 1172,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 77.9,
+     "softEdgePct": 0.5,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 163,
+      "y": 255,
+      "w": 763,
+      "h": 536
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "6cf13a4f4209",
+   "createdAt": "2026-12-05T14:06:46.327Z",
+   "reviewedAt": "2026-12-05T14:11:09.269Z"
+  },
+  {
+   "id": "flashlight--2.6-flare--medium--96c4e1",
+   "specId": "flashlight",
+   "name": "flashlight",
+   "category": "tools",
+   "kind": "object",
+   "description": "a blue flashlight with a short yellow beam",
+   "tags": [
+    "torch",
+    "flashlight",
+    "light",
+    "dark",
+    "tool",
+    "object"
+   ],
+   "file": "illustrations/assets/flashlight--2.6-flare--medium--96c4e1.png",
+   "raw": "illustrations/raw/flashlight--2.6-flare--medium--96c4e1.png",
+   "width": 695,
+   "height": 261,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6270,
+   "inputTokens": 1175,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 89.8,
+     "softEdgePct": 0.3,
+     "opaqueWhitePct": 0.5,
+     "bbox": {
+      "x": 189,
+      "y": 384,
+      "w": 663,
+      "h": 229
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "96c4e1116287",
+   "createdAt": "2026-12-05T14:06:48.447Z",
+   "reviewedAt": "2026-12-05T14:11:09.272Z"
+  },
+  {
+   "id": "umbrella--2.6-flare--medium--927d44",
+   "specId": "umbrella",
+   "name": "umbrella",
+   "category": "tools",
+   "kind": "object",
+   "description": "an open red umbrella like the one in the reference, without the bear",
+   "tags": [
+    "umbrella",
+    "rain",
+    "tool",
+    "object"
+   ],
+   "file": "illustrations/assets/umbrella--2.6-flare--medium--927d44.png",
+   "raw": "illustrations/raw/umbrella--2.6-flare--medium--927d44.png",
+   "width": 856,
+   "height": 829,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 7798,
+   "inputTokens": 1181,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 81.5,
+     "softEdgePct": 0.5,
+     "opaqueWhitePct": 0.6,
+     "bbox": {
+      "x": 100,
+      "y": 100,
+      "w": 824,
+      "h": 797
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "927d4468e323",
+   "createdAt": "2026-12-05T14:06:49.676Z",
+   "reviewedAt": "2026-12-05T14:11:09.274Z"
+  },
+  {
+   "id": "telescope--2.6-flare--medium--9024d1",
+   "specId": "telescope",
+   "name": "telescope",
+   "category": "tools",
+   "kind": "object",
+   "description": "a brass-yellow telescope on a small tripod",
+   "tags": [
+    "telescope",
+    "stars",
+    "look",
+    "tool",
+    "object"
+   ],
+   "file": "illustrations/assets/telescope--2.6-flare--medium--9024d1.png",
+   "raw": "illustrations/raw/telescope--2.6-flare--medium--9024d1.png",
+   "width": 712,
+   "height": 856,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 7300,
+   "inputTokens": 1175,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 79.8,
+     "softEdgePct": 0.8,
+     "opaqueWhitePct": 1.5,
+     "bbox": {
+      "x": 185,
+      "y": 77,
+      "w": 680,
+      "h": 824
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "9024d1f15d0b",
+   "createdAt": "2026-12-05T14:06:53.810Z",
+   "reviewedAt": "2026-12-05T14:11:09.275Z"
+  },
+  {
+   "id": "magic-wand--2.6-flare--medium--bb2bfe",
+   "specId": "magic-wand",
+   "name": "magic wand",
+   "category": "tools",
+   "kind": "object",
+   "description": "a black magic wand with a white tip and yellow sparkles",
+   "tags": [
+    "wand",
+    "magic",
+    "spell",
+    "tool",
+    "object"
+   ],
+   "file": "illustrations/assets/magic-wand--2.6-flare--medium--bb2bfe.png",
+   "raw": "illustrations/raw/magic-wand--2.6-flare--medium--bb2bfe.png",
+   "width": 727,
+   "height": 800,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 5818,
+   "inputTokens": 1179,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 86.8,
+     "softEdgePct": 0.7,
+     "opaqueWhitePct": 1.8,
+     "bbox": {
+      "x": 209,
+      "y": 113,
+      "w": 695,
+      "h": 768
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "bb2bfe335b2f",
+   "createdAt": "2026-12-05T14:06:54.369Z",
+   "reviewedAt": "2026-12-05T14:11:09.278Z"
+  },
+  {
+   "id": "shovel--2.6-flare--medium--316602",
+   "specId": "shovel",
+   "name": "shovel",
+   "category": "tools",
+   "kind": "object",
+   "description": "a small garden shovel with a red handle",
+   "tags": [
+    "shovel",
+    "spade",
+    "dig",
+    "tool",
+    "object"
+   ],
+   "file": "illustrations/assets/shovel--2.6-flare--medium--316602.png",
+   "raw": "illustrations/raw/shovel--2.6-flare--medium--316602.png",
+   "width": 623,
+   "height": 741,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6483,
+   "inputTokens": 1175,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 85.8,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 5.5,
+     "bbox": {
+      "x": 268,
+      "y": 128,
+      "w": 591,
+      "h": 709
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "316602834380",
+   "createdAt": "2026-12-05T14:06:56.746Z",
+   "reviewedAt": "2026-12-05T14:11:09.280Z"
+  },
+  {
+   "id": "door--2.6-flare--medium--cd27ed",
+   "specId": "door",
+   "name": "door",
+   "category": "tools",
+   "kind": "object",
+   "description": "a standalone blue wooden door with a round handle, slightly open",
+   "tags": [
+    "door",
+    "enter",
+    "open",
+    "tool",
+    "object"
+   ],
+   "file": "illustrations/assets/door--2.6-flare--medium--cd27ed.png",
+   "raw": "illustrations/raw/door--2.6-flare--medium--cd27ed.png",
+   "width": 474,
+   "height": 843,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6734,
+   "inputTokens": 1179,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 69.1,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 3.1,
+     "bbox": {
+      "x": 291,
+      "y": 101,
+      "w": 442,
+      "h": 811
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "cd27ed573487",
+   "createdAt": "2026-12-05T14:07:01.358Z",
+   "reviewedAt": "2026-12-05T14:11:09.282Z"
+  },
+  {
+   "id": "fence--2.6-flare--medium--c0f0cb",
+   "specId": "fence",
+   "name": "fence",
+   "category": "tools",
+   "kind": "object",
+   "description": "a short white wooden picket fence",
+   "tags": [
+    "fence",
+    "garden",
+    "tool",
+    "object"
+   ],
+   "file": "illustrations/assets/fence--2.6-flare--medium--c0f0cb.png",
+   "raw": "illustrations/raw/fence--2.6-flare--medium--c0f0cb.png",
+   "width": 834,
+   "height": 452,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 5821,
+   "inputTokens": 1174,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 76.3,
+     "softEdgePct": 0.9,
+     "opaqueWhitePct": 14.7,
+     "bbox": {
+      "x": 111,
+      "y": 298,
+      "w": 802,
+      "h": 420
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "c0f0cbed31b9",
+   "createdAt": "2026-12-05T14:07:02.837Z",
+   "reviewedAt": "2026-12-05T14:11:09.285Z"
+  },
+  {
+   "id": "key--2.6-flare--medium--fcaeea",
+   "specId": "key",
+   "name": "key",
+   "category": "tools",
+   "kind": "object",
+   "description": "a big old-fashioned yellow key",
+   "tags": [
+    "key",
+    "unlock",
+    "door",
+    "tool",
+    "object"
+   ],
+   "file": "illustrations/assets/key--2.6-flare--medium--fcaeea.png",
+   "raw": "illustrations/raw/key--2.6-flare--medium--fcaeea.png",
+   "width": 570,
+   "height": 999,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 13417,
+   "inputTokens": 1173,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 77.7,
+     "softEdgePct": 0.6,
+     "opaqueWhitePct": 1.1,
+     "bbox": {
+      "x": 241,
+      "y": 26,
+      "w": 538,
+      "h": 967
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "fcaeead117a6",
+   "createdAt": "2026-12-05T14:07:07.462Z",
+   "reviewedAt": "2026-12-05T14:11:09.287Z"
+  },
+  {
+   "id": "backpack--2.6-flare--medium--bc50e0",
+   "specId": "backpack",
+   "name": "backpack",
+   "category": "tools",
+   "kind": "object",
+   "description": "a red backpack with blue straps",
+   "tags": [
+    "backpack",
+    "bag",
+    "school",
+    "tool",
+    "object"
+   ],
+   "file": "illustrations/assets/backpack--2.6-flare--medium--bc50e0.png",
+   "raw": "illustrations/raw/backpack--2.6-flare--medium--bc50e0.png",
+   "width": 598,
+   "height": 740,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 8123,
+   "inputTokens": 1173,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 69.4,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 0.1,
+     "bbox": {
+      "x": 229,
+      "y": 143,
+      "w": 566,
+      "h": 708
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "bc50e071726a",
+   "createdAt": "2026-12-05T14:07:09.658Z",
+   "reviewedAt": "2026-12-05T14:11:09.289Z"
+  },
+  {
+   "id": "treasure-chest--2.6-flare--medium--29440f",
+   "specId": "treasure-chest",
+   "name": "treasure chest",
+   "category": "tools",
+   "kind": "object",
+   "description": "a brown wooden treasure chest, lid open, with yellow coins inside",
+   "tags": [
+    "treasure",
+    "chest",
+    "gold",
+    "pirate",
+    "tool",
+    "object"
+   ],
+   "file": "illustrations/assets/treasure-chest--2.6-flare--medium--29440f.png",
+   "raw": "illustrations/raw/treasure-chest--2.6-flare--medium--29440f.png",
+   "width": 738,
+   "height": 761,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 7749,
+   "inputTokens": 1180,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 61.7,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 174,
+      "y": 144,
+      "w": 706,
+      "h": 729
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "29440f7394af",
+   "createdAt": "2026-12-05T14:07:10.872Z",
+   "reviewedAt": "2026-12-05T14:11:09.291Z"
+  },
+  {
+   "id": "basket--2.6-flare--medium--5e94fc",
+   "specId": "basket",
+   "name": "basket",
+   "category": "tools",
+   "kind": "object",
+   "description": "a brown woven picnic basket with a red cloth",
+   "tags": [
+    "basket",
+    "picnic",
+    "tool",
+    "object"
+   ],
+   "file": "illustrations/assets/basket--2.6-flare--medium--5e94fc.png",
+   "raw": "illustrations/raw/basket--2.6-flare--medium--5e94fc.png",
+   "width": 777,
+   "height": 765,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 8039,
+   "inputTokens": 1176,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 66.7,
+     "softEdgePct": 0.6,
+     "opaqueWhitePct": 0.5,
+     "bbox": {
+      "x": 153,
+      "y": 118,
+      "w": 745,
+      "h": 733
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "5e94fcf82af2",
+   "createdAt": "2026-12-05T14:07:15.842Z",
+   "reviewedAt": "2026-12-05T14:11:09.293Z"
+  },
+  {
+   "id": "hat--2.6-flare--medium--8e9011",
+   "specId": "hat",
+   "name": "hat",
+   "category": "tools",
+   "kind": "object",
+   "description": "a blue woolly hat with a red pompom",
+   "tags": [
+    "hat",
+    "cap",
+    "winter",
+    "tool",
+    "object"
+   ],
+   "file": "illustrations/assets/hat--2.6-flare--medium--8e9011.png",
+   "raw": "illustrations/raw/hat--2.6-flare--medium--8e9011.png",
+   "width": 650,
+   "height": 707,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 7249,
+   "inputTokens": 1177,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 72.5,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 203,
+      "y": 144,
+      "w": 618,
+      "h": 675
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "8e90112acf7e",
+   "createdAt": "2026-12-05T14:07:18.268Z",
+   "reviewedAt": "2026-12-05T14:11:09.295Z"
+  },
+  {
+   "id": "scarf--2.6-flare--medium--02840d",
+   "specId": "scarf",
+   "name": "scarf",
+   "category": "tools",
+   "kind": "object",
+   "description": "a red knitted scarf with fringes like the bear's scarf",
+   "tags": [
+    "scarf",
+    "warm",
+    "winter",
+    "tool",
+    "object"
+   ],
+   "file": "illustrations/assets/scarf--2.6-flare--medium--02840d.png",
+   "raw": "illustrations/raw/scarf--2.6-flare--medium--02840d.png",
+   "width": 570,
+   "height": 612,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 8671,
+   "inputTokens": 1179,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 83.7,
+     "softEdgePct": 0.3,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 264,
+      "y": 223,
+      "w": 538,
+      "h": 580
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "02840d574189",
+   "createdAt": "2026-12-05T14:07:18.525Z",
+   "reviewedAt": "2026-12-05T14:11:09.297Z"
+  },
+  {
+   "id": "rabbit--2.6-flare--medium--6671e4",
+   "specId": "rabbit",
+   "name": "rabbit",
+   "category": "animals",
+   "kind": "character",
+   "description": "a white rabbit with long ears and a pink nose, sitting",
+   "tags": [
+    "rabbit",
+    "bunny",
+    "hare",
+    "animal",
+    "friend",
+    "character"
+   ],
+   "file": "illustrations/assets/rabbit--2.6-flare--medium--6671e4.png",
+   "raw": "illustrations/raw/rabbit--2.6-flare--medium--6671e4.png",
+   "width": 493,
+   "height": 942,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.6,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 7208,
+   "inputTokens": 1170,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 72.8,
+     "softEdgePct": 0.6,
+     "opaqueWhitePct": 15,
+     "bbox": {
+      "x": 293,
+      "y": 37,
+      "w": 461,
+      "h": 910
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "6671e4edf04b",
+   "createdAt": "2026-12-05T14:07:23.214Z",
+   "reviewedAt": "2026-12-05T14:11:09.300Z"
+  },
+  {
+   "id": "fox--2.6-flare--medium--e03cfd",
+   "specId": "fox",
+   "name": "fox",
+   "category": "animals",
+   "kind": "character",
+   "description": "a red-orange fox with a white-tipped tail, sitting",
+   "tags": [
+    "fox",
+    "animal",
+    "friend",
+    "character"
+   ],
+   "file": "illustrations/assets/fox--2.6-flare--medium--e03cfd.png",
+   "raw": "illustrations/raw/fox--2.6-flare--medium--e03cfd.png",
+   "width": 634,
+   "height": 845,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.6,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6050,
+   "inputTokens": 1170,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 68.1,
+     "softEdgePct": 0.5,
+     "opaqueWhitePct": 7.9,
+     "bbox": {
+      "x": 267,
+      "y": 94,
+      "w": 602,
+      "h": 813
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "e03cfd3a390a",
+   "createdAt": "2026-12-05T14:07:24.779Z",
+   "reviewedAt": "2026-12-05T14:11:09.301Z"
+  },
+  {
+   "id": "mouse--2.6-flare--medium--b611df",
+   "specId": "mouse",
+   "name": "mouse",
+   "category": "animals",
+   "kind": "character",
+   "description": "a small grey mouse with big round ears and a long tail",
+   "tags": [
+    "mouse",
+    "mice",
+    "animal",
+    "friend",
+    "character"
+   ],
+   "file": "illustrations/assets/mouse--2.6-flare--medium--b611df.png",
+   "raw": "illustrations/raw/mouse--2.6-flare--medium--b611df.png",
+   "width": 638,
+   "height": 793,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.6,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6584,
+   "inputTokens": 1170,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 73.2,
+     "softEdgePct": 0.6,
+     "opaqueWhitePct": 3.2,
+     "bbox": {
+      "x": 233,
+      "y": 129,
+      "w": 606,
+      "h": 761
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "b611df1fd333",
+   "createdAt": "2026-12-05T14:07:25.067Z",
+   "reviewedAt": "2026-12-05T14:11:09.304Z"
+  },
+  {
+   "id": "owl--2.6-flare--medium--8114a8",
+   "specId": "owl",
+   "name": "owl",
+   "category": "animals",
+   "kind": "character",
+   "description": "a round brown owl with big white eye circles and dot eyes",
+   "tags": [
+    "owl",
+    "night",
+    "wise",
+    "animal",
+    "friend",
+    "character"
+   ],
+   "file": "illustrations/assets/owl--2.6-flare--medium--8114a8.png",
+   "raw": "illustrations/raw/owl--2.6-flare--medium--8114a8.png",
+   "width": 595,
+   "height": 827,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.6,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 8239,
+   "inputTokens": 1170,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 67.9,
+     "softEdgePct": 0.5,
+     "opaqueWhitePct": 11,
+     "bbox": {
+      "x": 231,
+      "y": 114,
+      "w": 563,
+      "h": 795
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "8114a8c97002",
+   "createdAt": "2026-12-05T14:07:31.760Z",
+   "reviewedAt": "2026-12-05T14:11:09.306Z"
+  },
+  {
+   "id": "turtle--2.6-flare--medium--457f65",
+   "specId": "turtle",
+   "name": "turtle",
+   "category": "animals",
+   "kind": "character",
+   "description": "a turtle with a green shell and yellow-green skin",
+   "tags": [
+    "turtle",
+    "tortoise",
+    "slow",
+    "animal",
+    "friend",
+    "character"
+   ],
+   "file": "illustrations/assets/turtle--2.6-flare--medium--457f65.png",
+   "raw": "illustrations/raw/turtle--2.6-flare--medium--457f65.png",
+   "width": 561,
+   "height": 816,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.6,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6769,
+   "inputTokens": 1168,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 72.3,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 6.8,
+     "bbox": {
+      "x": 247,
+      "y": 100,
+      "w": 529,
+      "h": 784
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "457f65a1b48e",
+   "createdAt": "2026-12-05T14:07:32.018Z",
+   "reviewedAt": "2026-12-05T14:11:09.308Z"
+  },
+  {
+   "id": "frog--2.6-flare--medium--d307fa",
+   "specId": "frog",
+   "name": "frog",
+   "category": "animals",
+   "kind": "character",
+   "description": "a green frog sitting, wide smile",
+   "tags": [
+    "frog",
+    "toad",
+    "pond",
+    "animal",
+    "friend",
+    "character"
+   ],
+   "file": "illustrations/assets/frog--2.6-flare--medium--d307fa.png",
+   "raw": "illustrations/raw/frog--2.6-flare--medium--d307fa.png",
+   "width": 760,
+   "height": 829,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.6,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 7195,
+   "inputTokens": 1165,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 61,
+     "softEdgePct": 0.6,
+     "opaqueWhitePct": 6.9,
+     "bbox": {
+      "x": 148,
+      "y": 98,
+      "w": 728,
+      "h": 797
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "d307fa19fad2",
+   "createdAt": "2026-12-05T14:07:32.257Z",
+   "reviewedAt": "2026-12-05T14:11:09.310Z"
+  },
+  {
+   "id": "friendly-dragon--2.6-flare--medium--58e541",
+   "specId": "friendly-dragon",
+   "name": "friendly dragon",
+   "category": "animals",
+   "kind": "character",
+   "description": "a small friendly green dragon with tiny wings and a round belly",
+   "tags": [
+    "dragon",
+    "magic",
+    "monster",
+    "friendly",
+    "animal",
+    "friend",
+    "character"
+   ],
+   "file": "illustrations/assets/friendly-dragon--2.6-flare--medium--58e541.png",
+   "raw": "illustrations/raw/friendly-dragon--2.6-flare--medium--58e541.png",
+   "width": 632,
+   "height": 904,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.6,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6203,
+   "inputTokens": 1170,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 71.1,
+     "softEdgePct": 0.7,
+     "opaqueWhitePct": 10,
+     "bbox": {
+      "x": 219,
+      "y": 63,
+      "w": 600,
+      "h": 872
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "58e541c2b597",
+   "createdAt": "2026-12-05T14:07:38.738Z",
+   "reviewedAt": "2026-12-05T14:11:09.313Z"
+  },
+  {
+   "id": "butterfly--2.6-flare--medium--2e80a5",
+   "specId": "butterfly",
+   "name": "butterfly",
+   "category": "animals",
+   "kind": "character",
+   "description": "a butterfly with red and blue wings",
+   "tags": [
+    "butterfly",
+    "insect",
+    "animal",
+    "friend",
+    "character"
+   ],
+   "file": "illustrations/assets/butterfly--2.6-flare--medium--2e80a5.png",
+   "raw": "illustrations/raw/butterfly--2.6-flare--medium--2e80a5.png",
+   "width": 718,
+   "height": 916,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.6,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 9323,
+   "inputTokens": 1165,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 63.7,
+     "softEdgePct": 0.8,
+     "opaqueWhitePct": 10.1,
+     "bbox": {
+      "x": 169,
+      "y": 61,
+      "w": 686,
+      "h": 884
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "2e80a58b83a2",
+   "createdAt": "2026-12-05T14:07:41.339Z",
+   "reviewedAt": "2026-12-05T14:11:09.315Z"
+  },
+  {
+   "id": "whale--2.6-flare--medium--6f5c79",
+   "specId": "whale",
+   "name": "whale",
+   "category": "animals",
+   "kind": "character",
+   "description": "a friendly blue whale with a little water spout",
+   "tags": [
+    "whale",
+    "sea",
+    "ocean",
+    "animal",
+    "friend",
+    "character"
+   ],
+   "file": "illustrations/assets/whale--2.6-flare--medium--6f5c79.png",
+   "raw": "illustrations/raw/whale--2.6-flare--medium--6f5c79.png",
+   "width": 896,
+   "height": 812,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.6,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 9447,
+   "inputTokens": 1168,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 67.7,
+     "softEdgePct": 0.7,
+     "opaqueWhitePct": 5.7,
+     "bbox": {
+      "x": 114,
+      "y": 71,
+      "w": 864,
+      "h": 780
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "6f5c79625186",
+   "createdAt": "2026-12-05T14:07:41.700Z",
+   "reviewedAt": "2026-12-05T14:11:09.317Z"
+  },
+  {
+   "id": "cat--2.6-flare--medium--00bd29",
+   "specId": "cat",
+   "name": "cat",
+   "category": "animals",
+   "kind": "character",
+   "description": "a white cat with a black tail tip, sitting",
+   "tags": [
+    "cat",
+    "kitty",
+    "kitten",
+    "animal",
+    "friend",
+    "character"
+   ],
+   "file": "illustrations/assets/cat--2.6-flare--medium--00bd29.png",
+   "raw": "illustrations/raw/cat--2.6-flare--medium--00bd29.png",
+   "width": 660,
+   "height": 894,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.6,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6877,
+   "inputTokens": 1168,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 64,
+     "softEdgePct": 0.8,
+     "opaqueWhitePct": 19.8,
+     "bbox": {
+      "x": 233,
+      "y": 70,
+      "w": 628,
+      "h": 862
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "00bd292ec09e",
+   "createdAt": "2026-12-05T14:07:45.846Z",
+   "reviewedAt": "2026-12-05T14:11:09.319Z"
+  },
+  {
+   "id": "dog--2.6-flare--medium--267929",
+   "specId": "dog",
+   "name": "dog",
+   "category": "animals",
+   "kind": "character",
+   "description": "a small brown and white dog with floppy ears, sitting",
+   "tags": [
+    "dog",
+    "puppy",
+    "animal",
+    "friend",
+    "character"
+   ],
+   "file": "illustrations/assets/dog--2.6-flare--medium--267929.png",
+   "raw": "illustrations/raw/dog--2.6-flare--medium--267929.png",
+   "width": 538,
+   "height": 775,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.6,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 7290,
+   "inputTokens": 1169,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 74.7,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 9.6,
+     "bbox": {
+      "x": 264,
+      "y": 138,
+      "w": 506,
+      "h": 743
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "2679295e6db5",
+   "createdAt": "2026-12-05T14:07:48.985Z",
+   "reviewedAt": "2026-12-05T14:11:09.323Z"
+  },
+  {
+   "id": "squirrel--2.6-flare--medium--94f71a",
+   "specId": "squirrel",
+   "name": "squirrel",
+   "category": "animals",
+   "kind": "character",
+   "description": "a red-brown squirrel with a big curly tail holding a nut",
+   "tags": [
+    "squirrel",
+    "nut",
+    "animal",
+    "friend",
+    "character"
+   ],
+   "file": "illustrations/assets/squirrel--2.6-flare--medium--94f71a.png",
+   "raw": "illustrations/raw/squirrel--2.6-flare--medium--94f71a.png",
+   "width": 715,
+   "height": 862,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.6,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 7126,
+   "inputTokens": 1171,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 61.9,
+     "softEdgePct": 0.5,
+     "opaqueWhitePct": 7.1,
+     "bbox": {
+      "x": 242,
+      "y": 68,
+      "w": 683,
+      "h": 830
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "94f71a24f21e",
+   "createdAt": "2026-12-05T14:07:49.227Z",
+   "reviewedAt": "2026-12-05T14:11:09.326Z"
+  },
+  {
+   "id": "hedgehog--2.6-flare--medium--b8093b",
+   "specId": "hedgehog",
+   "name": "hedgehog",
+   "category": "animals",
+   "kind": "character",
+   "description": "a little brown hedgehog with a spiky back",
+   "tags": [
+    "hedgehog",
+    "spiky",
+    "animal",
+    "friend",
+    "character"
+   ],
+   "file": "illustrations/assets/hedgehog--2.6-flare--medium--b8093b.png",
+   "raw": "illustrations/raw/hedgehog--2.6-flare--medium--b8093b.png",
+   "width": 560,
+   "height": 835,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.6,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6997,
+   "inputTokens": 1169,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 70.2,
+     "softEdgePct": 0.6,
+     "opaqueWhitePct": 9.7,
+     "bbox": {
+      "x": 248,
+      "y": 109,
+      "w": 528,
+      "h": 803
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "b8093bf0ddca",
+   "createdAt": "2026-12-05T14:07:53.282Z",
+   "reviewedAt": "2026-12-05T14:11:09.327Z"
+  },
+  {
+   "id": "magic-portal--2.6-flare--medium--a2b720",
+   "specId": "magic-portal",
+   "name": "magic portal",
+   "category": "magic",
+   "kind": "object",
+   "description": "a round swirling blue portal ring with yellow sparkles, standing upright",
+   "tags": [
+    "portal",
+    "door",
+    "gate",
+    "teleport",
+    "magic",
+    "magical",
+    "fantasy"
+   ],
+   "file": "illustrations/assets/magic-portal--2.6-flare--medium--a2b720.png",
+   "raw": "illustrations/raw/magic-portal--2.6-flare--medium--a2b720.png",
+   "width": 794,
+   "height": 814,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 8693,
+   "inputTokens": 1180,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 57.1,
+     "softEdgePct": 0.9,
+     "opaqueWhitePct": 13.9,
+     "bbox": {
+      "x": 131,
+      "y": 112,
+      "w": 762,
+      "h": 782
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "a2b72089e8fa",
+   "createdAt": "2026-12-05T14:07:57.917Z",
+   "reviewedAt": "2026-12-05T14:11:09.329Z"
+  },
+  {
+   "id": "enchanted-tree--2.6-flare--medium--e1e97d",
+   "specId": "enchanted-tree",
+   "name": "enchanted tree",
+   "category": "magic",
+   "kind": "object",
+   "description": "a curly twisted tree with blue leaves and small yellow sparkles",
+   "tags": [
+    "tree",
+    "enchanted",
+    "magic",
+    "magical",
+    "fantasy"
+   ],
+   "file": "illustrations/assets/enchanted-tree--2.6-flare--medium--e1e97d.png",
+   "raw": "illustrations/raw/enchanted-tree--2.6-flare--medium--e1e97d.png",
+   "width": 711,
+   "height": 936,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 8897,
+   "inputTokens": 1179,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 77.2,
+     "softEdgePct": 1.9,
+     "opaqueWhitePct": 7,
+     "bbox": {
+      "x": 171,
+      "y": 46,
+      "w": 679,
+      "h": 904
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "e1e97d4e1691",
+   "createdAt": "2026-12-05T14:07:58.401Z",
+   "reviewedAt": "2026-12-05T14:11:09.331Z"
+  },
+  {
+   "id": "glowing-star--2.6-flare--medium--093304",
+   "specId": "glowing-star",
+   "name": "glowing star",
+   "category": "magic",
+   "kind": "object",
+   "description": "a big yellow star with short wobbly glow lines around it (lines, not a gradient glow)",
+   "tags": [
+    "star",
+    "glow",
+    "wish",
+    "glowing",
+    "magic",
+    "magical",
+    "fantasy"
+   ],
+   "file": "illustrations/assets/glowing-star--2.6-flare--medium--093304.png",
+   "raw": "illustrations/raw/glowing-star--2.6-flare--medium--093304.png",
+   "width": 810,
+   "height": 758,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 5887,
+   "inputTokens": 1188,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 80.5,
+     "softEdgePct": 0.7,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 123,
+      "y": 124,
+      "w": 778,
+      "h": 726
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "0933042619e7",
+   "createdAt": "2026-12-05T14:07:59.435Z",
+   "reviewedAt": "2026-12-05T14:11:09.333Z"
+  },
+  {
+   "id": "floating-island--2.6-flare--medium--d49f4d",
+   "specId": "floating-island",
+   "name": "floating island",
+   "category": "magic",
+   "kind": "object",
+   "description": "a small floating island of earth with grass and a tree on top, rocky underside",
+   "tags": [
+    "island",
+    "float",
+    "sky",
+    "floating",
+    "magic",
+    "magical",
+    "fantasy"
+   ],
+   "file": "illustrations/assets/floating-island--2.6-flare--medium--d49f4d.png",
+   "raw": "illustrations/raw/floating-island--2.6-flare--medium--d49f4d.png",
+   "width": 600,
+   "height": 918,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6546,
+   "inputTokens": 1183,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 70.4,
+     "softEdgePct": 0.7,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 229,
+      "y": 57,
+      "w": 568,
+      "h": 886
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "d49f4dd0f30e",
+   "createdAt": "2026-12-05T14:08:05.127Z",
+   "reviewedAt": "2026-12-05T14:11:09.335Z"
+  },
+  {
+   "id": "giant-mushroom--2.6-flare--medium--d3b845",
+   "specId": "giant-mushroom",
+   "name": "giant mushroom",
+   "category": "magic",
+   "kind": "object",
+   "description": "a huge red mushroom with white spots, tall stem with a tiny door",
+   "tags": [
+    "mushroom",
+    "giant",
+    "house",
+    "magic",
+    "magical",
+    "fantasy"
+   ],
+   "file": "illustrations/assets/giant-mushroom--2.6-flare--medium--d3b845.png",
+   "raw": "illustrations/raw/giant-mushroom--2.6-flare--medium--d3b845.png",
+   "width": 743,
+   "height": 874,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 8293,
+   "inputTokens": 1181,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 69.9,
+     "softEdgePct": 0.5,
+     "opaqueWhitePct": 12.4,
+     "bbox": {
+      "x": 157,
+      "y": 88,
+      "w": 711,
+      "h": 842
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "d3b8455b2696",
+   "createdAt": "2026-12-05T14:08:06.575Z",
+   "reviewedAt": "2026-12-05T14:11:09.338Z"
+  },
+  {
+   "id": "magical-sparkles--2.6-flare--medium--b65411",
+   "specId": "magical-sparkles",
+   "name": "magical sparkles",
+   "category": "magic",
+   "kind": "object",
+   "description": "a small cluster of yellow and blue sparkle stars",
+   "tags": [
+    "sparkles",
+    "glitter",
+    "magic",
+    "magical",
+    "fantasy"
+   ],
+   "file": "illustrations/assets/magical-sparkles--2.6-flare--medium--b65411.png",
+   "raw": "illustrations/raw/magical-sparkles--2.6-flare--medium--b65411.png",
+   "width": 599,
+   "height": 544,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 8711,
+   "inputTokens": 1176,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 91.3,
+     "softEdgePct": 0.6,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 241,
+      "y": 231,
+      "w": 567,
+      "h": 512
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "b65411fad314",
+   "createdAt": "2026-12-05T14:08:08.442Z",
+   "reviewedAt": "2026-12-05T14:11:09.340Z"
+  },
+  {
+   "id": "mysterious-egg--2.6-flare--medium--2f1379",
+   "specId": "mysterious-egg",
+   "name": "mysterious egg",
+   "category": "magic",
+   "kind": "object",
+   "description": "a big white egg with blue spots and a small crack",
+   "tags": [
+    "egg",
+    "hatch",
+    "dragon",
+    "mysterious",
+    "magic",
+    "magical",
+    "fantasy"
+   ],
+   "file": "illustrations/assets/mysterious-egg--2.6-flare--medium--2f1379.png",
+   "raw": "illustrations/raw/mysterious-egg--2.6-flare--medium--2f1379.png",
+   "width": 686,
+   "height": 849,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6418,
+   "inputTokens": 1178,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 60.8,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 23.9,
+     "bbox": {
+      "x": 186,
+      "y": 96,
+      "w": 654,
+      "h": 817
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "2f1379a8421e",
+   "createdAt": "2026-12-05T14:08:11.721Z",
+   "reviewedAt": "2026-12-05T14:11:09.342Z"
+  },
+  {
+   "id": "magic-potion--2.6-flare--medium--b0c6b5",
+   "specId": "magic-potion",
+   "name": "magic potion",
+   "category": "magic",
+   "kind": "object",
+   "description": "a round glass bottle with green potion and a cork",
+   "tags": [
+    "potion",
+    "bottle",
+    "witch",
+    "magic",
+    "magical",
+    "fantasy"
+   ],
+   "file": "illustrations/assets/magic-potion--2.6-flare--medium--b0c6b5.png",
+   "raw": "illustrations/raw/magic-potion--2.6-flare--medium--b0c6b5.png",
+   "width": 577,
+   "height": 804,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6288,
+   "inputTokens": 1177,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 71.7,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 7.5,
+     "bbox": {
+      "x": 239,
+      "y": 106,
+      "w": 545,
+      "h": 772
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "b0c6b5e03db8",
+   "createdAt": "2026-12-05T14:08:13.220Z",
+   "reviewedAt": "2026-12-05T14:11:09.344Z"
+  },
+  {
+   "id": "birthday-cake--2.6-flare--medium--4ee387",
+   "specId": "birthday-cake",
+   "name": "birthday cake",
+   "category": "everyday",
+   "kind": "object",
+   "description": "a round birthday cake, white icing, red cherries, three candles",
+   "tags": [
+    "cake",
+    "birthday",
+    "party",
+    "object",
+    "home",
+    "everyday"
+   ],
+   "file": "illustrations/assets/birthday-cake--2.6-flare--medium--4ee387.png",
+   "raw": "illustrations/raw/birthday-cake--2.6-flare--medium--4ee387.png",
+   "width": 690,
+   "height": 785,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.5,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 7123,
+   "inputTokens": 1180,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 68.8,
+     "softEdgePct": 0.7,
+     "opaqueWhitePct": 16.9,
+     "bbox": {
+      "x": 181,
+      "y": 105,
+      "w": 658,
+      "h": 753
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "4ee387f9158c",
+   "createdAt": "2026-12-05T14:08:19.428Z",
+   "reviewedAt": "2026-12-05T14:11:09.348Z"
+  },
+  {
+   "id": "musical-instrument--2.6-flare--medium--6f1753",
+   "specId": "musical-instrument",
+   "name": "musical instrument",
+   "category": "magic",
+   "kind": "object",
+   "description": "a small red and yellow toy drum with two drumsticks",
+   "tags": [
+    "music",
+    "drum",
+    "instrument",
+    "sound",
+    "musical",
+    "magic",
+    "magical",
+    "fantasy"
+   ],
+   "file": "illustrations/assets/musical-instrument--2.6-flare--medium--6f1753.png",
+   "raw": "illustrations/raw/musical-instrument--2.6-flare--medium--6f1753.png",
+   "width": 782,
+   "height": 703,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 12331,
+   "inputTokens": 1178,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 72.2,
+     "softEdgePct": 0.5,
+     "opaqueWhitePct": 4,
+     "bbox": {
+      "x": 139,
+      "y": 175,
+      "w": 750,
+      "h": 671
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "6f17539510f0",
+   "createdAt": "2026-12-05T14:08:20.934Z",
+   "reviewedAt": "2026-12-05T14:11:09.350Z"
+  },
+  {
+   "id": "candle--2.6-flare--medium--4f8ebe",
+   "specId": "candle",
+   "name": "candle",
+   "category": "everyday",
+   "kind": "object",
+   "description": "a single red candle with a yellow flame",
+   "tags": [
+    "candle",
+    "light",
+    "flame",
+    "object",
+    "home",
+    "everyday"
+   ],
+   "file": "illustrations/assets/candle--2.6-flare--medium--4f8ebe.png",
+   "raw": "illustrations/raw/candle--2.6-flare--medium--4f8ebe.png",
+   "width": 327,
+   "height": 843,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.5,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 9005,
+   "inputTokens": 1175,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 84.2,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 2.3,
+     "bbox": {
+      "x": 368,
+      "y": 77,
+      "w": 295,
+      "h": 811
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "4f8ebe3aad4a",
+   "createdAt": "2026-12-05T14:08:22.443Z",
+   "reviewedAt": "2026-12-05T14:11:09.365Z"
+  },
+  {
+   "id": "gift-box--2.6-flare--medium--f4e744",
+   "specId": "gift-box",
+   "name": "gift box",
+   "category": "everyday",
+   "kind": "object",
+   "description": "a blue gift box with a red ribbon and bow",
+   "tags": [
+    "present",
+    "gift",
+    "birthday",
+    "box",
+    "object",
+    "home",
+    "everyday"
+   ],
+   "file": "illustrations/assets/gift-box--2.6-flare--medium--f4e744.png",
+   "raw": "illustrations/raw/gift-box--2.6-flare--medium--f4e744.png",
+   "width": 627,
+   "height": 679,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.5,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 5923,
+   "inputTokens": 1177,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 69.2,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 0.2,
+     "bbox": {
+      "x": 213,
+      "y": 156,
+      "w": 595,
+      "h": 647
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "f4e7448a01e5",
+   "createdAt": "2026-12-05T14:08:25.717Z",
+   "reviewedAt": "2026-12-05T14:11:09.382Z"
+  },
+  {
+   "id": "balloon--2.6-flare--medium--4ead70",
+   "specId": "balloon",
+   "name": "balloon",
+   "category": "everyday",
+   "kind": "object",
+   "description": "a single red balloon on a string",
+   "tags": [
+    "balloon",
+    "party",
+    "object",
+    "home",
+    "everyday"
+   ],
+   "file": "illustrations/assets/balloon--2.6-flare--medium--4ead70.png",
+   "raw": "illustrations/raw/balloon--2.6-flare--medium--4ead70.png",
+   "width": 366,
+   "height": 986,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.5,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 5312,
+   "inputTokens": 1174,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 88.1,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 1,
+     "bbox": {
+      "x": 345,
+      "y": 26,
+      "w": 334,
+      "h": 954
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "4ead70828c67",
+   "createdAt": "2026-12-05T14:08:26.472Z",
+   "reviewedAt": "2026-12-05T14:11:09.386Z"
+  },
+  {
+   "id": "book--2.6-flare--medium--832c62",
+   "specId": "book",
+   "name": "book",
+   "category": "everyday",
+   "kind": "object",
+   "description": "an open book with blank pages (no text)",
+   "tags": [
+    "book",
+    "read",
+    "story",
+    "object",
+    "home",
+    "everyday"
+   ],
+   "file": "illustrations/assets/book--2.6-flare--medium--832c62.png",
+   "raw": "illustrations/raw/book--2.6-flare--medium--832c62.png",
+   "width": 979,
+   "height": 523,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.5,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6346,
+   "inputTokens": 1177,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 65,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 21.6,
+     "bbox": {
+      "x": 39,
+      "y": 266,
+      "w": 947,
+      "h": 491
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "832c629a6f9b",
+   "createdAt": "2026-12-05T14:08:32.275Z",
+   "reviewedAt": "2026-12-05T14:11:09.390Z"
+  },
+  {
+   "id": "picnic-blanket--2.6-flare--medium--934b7f",
+   "specId": "picnic-blanket",
+   "name": "picnic blanket",
+   "category": "everyday",
+   "kind": "object",
+   "description": "a red and white checked picnic blanket lying flat",
+   "tags": [
+    "picnic",
+    "blanket",
+    "object",
+    "home",
+    "everyday"
+   ],
+   "file": "illustrations/assets/picnic-blanket--2.6-flare--medium--934b7f.png",
+   "raw": "illustrations/raw/picnic-blanket--2.6-flare--medium--934b7f.png",
+   "width": 999,
+   "height": 395,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.5,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 11396,
+   "inputTokens": 1176,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 74.1,
+     "softEdgePct": 0.7,
+     "opaqueWhitePct": 5.1,
+     "bbox": {
+      "x": 28,
+      "y": 339,
+      "w": 967,
+      "h": 363
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "934b7f69c120",
+   "createdAt": "2026-12-05T14:08:33.985Z",
+   "reviewedAt": "2026-12-05T14:11:09.392Z"
+  },
+  {
+   "id": "chair--2.6-flare--medium--3f5b7a",
+   "specId": "chair",
+   "name": "chair",
+   "category": "everyday",
+   "kind": "object",
+   "description": "a small wooden chair",
+   "tags": [
+    "chair",
+    "seat",
+    "sit",
+    "object",
+    "home",
+    "everyday"
+   ],
+   "file": "illustrations/assets/chair--2.6-flare--medium--3f5b7a.png",
+   "raw": "illustrations/raw/chair--2.6-flare--medium--3f5b7a.png",
+   "width": 592,
+   "height": 769,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.5,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6248,
+   "inputTokens": 1171,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 76.9,
+     "softEdgePct": 0.7,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 232,
+      "y": 145,
+      "w": 560,
+      "h": 737
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "3f5b7abd46c8",
+   "createdAt": "2026-12-05T14:08:36.379Z",
+   "reviewedAt": "2026-12-05T14:11:09.394Z"
+  },
+  {
+   "id": "pillow--2.6-flare--medium--ee4961",
+   "specId": "pillow",
+   "name": "pillow",
+   "category": "everyday",
+   "kind": "object",
+   "description": "a white pillow",
+   "tags": [
+    "pillow",
+    "sleep",
+    "object",
+    "home",
+    "everyday"
+   ],
+   "file": "illustrations/assets/pillow--2.6-flare--medium--ee4961.png",
+   "raw": "illustrations/raw/pillow--2.6-flare--medium--ee4961.png",
+   "width": 808,
+   "height": 631,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.5,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6441,
+   "inputTokens": 1170,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 60.8,
+     "softEdgePct": 0.5,
+     "opaqueWhitePct": 32.8,
+     "bbox": {
+      "x": 127,
+      "y": 194,
+      "w": 776,
+      "h": 599
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "ee4961a415a6",
+   "createdAt": "2026-12-05T14:08:40.587Z",
+   "reviewedAt": "2026-12-05T14:11:09.396Z"
+  },
+  {
+   "id": "cup--2.6-flare--medium--60db65",
+   "specId": "cup",
+   "name": "cup",
+   "category": "everyday",
+   "kind": "object",
+   "description": "a blue cup with a little steam",
+   "tags": [
+    "cup",
+    "mug",
+    "drink",
+    "tea",
+    "object",
+    "home",
+    "everyday"
+   ],
+   "file": "illustrations/assets/cup--2.6-flare--medium--60db65.png",
+   "raw": "illustrations/raw/cup--2.6-flare--medium--60db65.png",
+   "width": 608,
+   "height": 803,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.5,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6851,
+   "inputTokens": 1174,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 76.8,
+     "softEdgePct": 0.6,
+     "opaqueWhitePct": 2.5,
+     "bbox": {
+      "x": 277,
+      "y": 107,
+      "w": 576,
+      "h": 771
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "60db650131e7",
+   "createdAt": "2026-12-05T14:08:43.151Z",
+   "reviewedAt": "2026-12-05T14:11:09.398Z"
+  },
+  {
+   "id": "apple--2.6-flare--medium--91623e",
+   "specId": "apple",
+   "name": "apple",
+   "category": "everyday",
+   "kind": "object",
+   "description": "a single red apple with a green leaf",
+   "tags": [
+    "apple",
+    "fruit",
+    "food",
+    "object",
+    "home",
+    "everyday"
+   ],
+   "file": "illustrations/assets/apple--2.6-flare--medium--91623e.png",
+   "raw": "illustrations/raw/apple--2.6-flare--medium--91623e.png",
+   "width": 688,
+   "height": 760,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.5,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 12351,
+   "inputTokens": 1175,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 68.5,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 0.9,
+     "bbox": {
+      "x": 199,
+      "y": 128,
+      "w": 656,
+      "h": 728
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "91623e1dfbfc",
+   "createdAt": "2026-12-05T14:08:48.908Z",
+   "reviewedAt": "2026-12-05T14:11:09.399Z"
+  },
+  {
+   "id": "kite--2.6-flare--medium--47f801",
+   "specId": "kite",
+   "name": "kite",
+   "category": "everyday",
+   "kind": "object",
+   "description": "a red and blue diamond kite with a wavy tail",
+   "tags": [
+    "kite",
+    "wind",
+    "fly",
+    "object",
+    "home",
+    "everyday"
+   ],
+   "file": "illustrations/assets/kite--2.6-flare--medium--47f801.png",
+   "raw": "illustrations/raw/kite--2.6-flare--medium--47f801.png",
+   "width": 445,
+   "height": 976,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.5,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 7047,
+   "inputTokens": 1178,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 86.3,
+     "softEdgePct": 0.6,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 269,
+      "y": 40,
+      "w": 413,
+      "h": 944
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "47f801c6f35f",
+   "createdAt": "2026-12-05T14:08:50.550Z",
+   "reviewedAt": "2026-12-05T14:11:09.400Z"
+  },
+  {
+   "id": "toy--2.6-flare--medium--15c486",
+   "specId": "toy",
+   "name": "toy",
+   "category": "everyday",
+   "kind": "object",
+   "description": "a small red wind-up toy car with a key on top",
+   "tags": [
+    "toy",
+    "play",
+    "object",
+    "home",
+    "everyday"
+   ],
+   "file": "illustrations/assets/toy--2.6-flare--medium--15c486.png",
+   "raw": "illustrations/raw/toy--2.6-flare--medium--15c486.png",
+   "width": 717,
+   "height": 680,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.5,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 11063,
+   "inputTokens": 1179,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 76,
+     "softEdgePct": 0.5,
+     "opaqueWhitePct": 5.5,
+     "bbox": {
+      "x": 171,
+      "y": 200,
+      "w": 685,
+      "h": 648
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "15c486f8bbec",
+   "createdAt": "2026-12-05T14:08:55.883Z",
+   "reviewedAt": "2026-12-05T14:11:09.402Z"
+  },
+  {
+   "id": "bear-standing--2.6-sunburst--medium--a0d091",
+   "specId": "bear-standing",
+   "name": "bear standing",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, standing. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "standing"
+   ],
+   "file": "illustrations/assets/bear-standing--2.6-sunburst--medium--a0d091.png",
+   "raw": "illustrations/raw/bear-standing--2.6-sunburst--medium--a0d091.png",
+   "width": 428,
+   "height": 755,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-sunburst",
+   "quality": "medium",
+   "latencyMs": 13777,
+   "inputTokens": 1212,
+   "outputTokens": 1449,
+   "costUSD": 0.0526,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 79.9,
+     "softEdgePct": 0.3,
+     "opaqueWhitePct": 9.7,
+     "bbox": {
+      "x": 314,
+      "y": 159,
+      "w": 396,
+      "h": 723
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "a0d0919dd1f7",
+   "createdAt": "2026-12-05T14:09:03.084Z",
+   "reviewedAt": "2026-12-05T14:11:09.403Z"
+  },
+  {
+   "id": "bear-walking--2.6-sunburst--medium--0f2a84",
+   "specId": "bear-walking",
+   "name": "bear walking",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, walking. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "walking"
+   ],
+   "file": "illustrations/assets/bear-walking--2.6-sunburst--medium--0f2a84.png",
+   "raw": "illustrations/raw/bear-walking--2.6-sunburst--medium--0f2a84.png",
+   "width": 534,
+   "height": 749,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-sunburst",
+   "quality": "medium",
+   "latencyMs": 16807,
+   "inputTokens": 1212,
+   "outputTokens": 1449,
+   "costUSD": 0.0526,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 79.5,
+     "softEdgePct": 0.5,
+     "opaqueWhitePct": 10,
+     "bbox": {
+      "x": 256,
+      "y": 161,
+      "w": 502,
+      "h": 717
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "0f2a84da2574",
+   "createdAt": "2026-12-05T14:09:07.611Z",
+   "reviewedAt": "2026-12-05T14:11:09.404Z"
+  },
+  {
+   "id": "bear-running--2.6-sunburst--medium--e89534",
+   "specId": "bear-running",
+   "name": "bear running",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, running. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "running"
+   ],
+   "file": "illustrations/assets/bear-running--2.6-sunburst--medium--e89534.png",
+   "raw": "illustrations/raw/bear-running--2.6-sunburst--medium--e89534.png",
+   "width": 540,
+   "height": 764,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-sunburst",
+   "quality": "medium",
+   "latencyMs": 15213,
+   "inputTokens": 1212,
+   "outputTokens": 1449,
+   "costUSD": 0.0526,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 78.9,
+     "softEdgePct": 0.6,
+     "opaqueWhitePct": 10.3,
+     "bbox": {
+      "x": 258,
+      "y": 143,
+      "w": 508,
+      "h": 732
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "e89534faa3cc",
+   "createdAt": "2026-12-05T14:09:11.336Z",
+   "reviewedAt": "2026-12-05T14:11:09.406Z"
+  },
+  {
+   "id": "bear-jumping--2.6-sunburst--medium--ce06b5",
+   "specId": "bear-jumping",
+   "name": "bear jumping",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, jumping. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "jumping"
+   ],
+   "file": "illustrations/assets/bear-jumping--2.6-sunburst--medium--ce06b5.png",
+   "raw": "illustrations/raw/bear-jumping--2.6-sunburst--medium--ce06b5.png",
+   "width": 539,
+   "height": 720,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-sunburst",
+   "quality": "medium",
+   "latencyMs": 13810,
+   "inputTokens": 1212,
+   "outputTokens": 1449,
+   "costUSD": 0.0526,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 78.7,
+     "softEdgePct": 0.6,
+     "opaqueWhitePct": 10.2,
+     "bbox": {
+      "x": 257,
+      "y": 142,
+      "w": 507,
+      "h": 688
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "ce06b5a57c9f",
+   "createdAt": "2026-12-05T14:09:17.130Z",
+   "reviewedAt": "2026-12-05T14:11:09.407Z"
+  },
+  {
+   "id": "bear-sitting--2.6-sunburst--medium--b38ec1",
+   "specId": "bear-sitting",
+   "name": "bear sitting",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, sitting. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "sitting"
+   ],
+   "file": "illustrations/assets/bear-sitting--2.6-sunburst--medium--b38ec1.png",
+   "raw": "illustrations/raw/bear-sitting--2.6-sunburst--medium--b38ec1.png",
+   "width": 494,
+   "height": 727,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-sunburst",
+   "quality": "medium",
+   "latencyMs": 14227,
+   "inputTokens": 1212,
+   "outputTokens": 1449,
+   "costUSD": 0.0526,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 79,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 9.1,
+     "bbox": {
+      "x": 281,
+      "y": 186,
+      "w": 462,
+      "h": 695
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "b38ec12aed64",
+   "createdAt": "2026-12-05T14:09:22.080Z",
+   "reviewedAt": "2026-12-05T14:11:09.408Z"
+  },
+  {
+   "id": "bear-sleeping--2.6-sunburst--medium--7656c0",
+   "specId": "bear-sleeping",
+   "name": "bear sleeping",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, sleeping. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "sleeping"
+   ],
+   "file": "illustrations/assets/bear-sleeping--2.6-sunburst--medium--7656c0.png",
+   "raw": "illustrations/raw/bear-sleeping--2.6-sunburst--medium--7656c0.png",
+   "width": 493,
+   "height": 863,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-sunburst",
+   "quality": "medium",
+   "latencyMs": 13277,
+   "inputTokens": 1212,
+   "outputTokens": 1449,
+   "costUSD": 0.0526,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 79.3,
+     "softEdgePct": 0.5,
+     "opaqueWhitePct": 9.6,
+     "bbox": {
+      "x": 306,
+      "y": 98,
+      "w": 461,
+      "h": 831
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "7656c01a7108",
+   "createdAt": "2026-12-05T14:09:24.865Z",
+   "reviewedAt": "2026-12-05T14:11:09.410Z"
+  },
+  {
+   "id": "bear-waving--2.6-sunburst--medium--36cfd8",
+   "specId": "bear-waving",
+   "name": "bear waving",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, waving. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "waving"
+   ],
+   "file": "illustrations/assets/bear-waving--2.6-sunburst--medium--36cfd8.png",
+   "raw": "illustrations/raw/bear-waving--2.6-sunburst--medium--36cfd8.png",
+   "width": 503,
+   "height": 778,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-sunburst",
+   "quality": "medium",
+   "latencyMs": 12603,
+   "inputTokens": 1212,
+   "outputTokens": 1449,
+   "costUSD": 0.0526,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 78.2,
+     "softEdgePct": 0.6,
+     "opaqueWhitePct": 10.6,
+     "bbox": {
+      "x": 249,
+      "y": 152,
+      "w": 471,
+      "h": 746
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "36cfd8bf1b74",
+   "createdAt": "2026-12-05T14:09:29.981Z",
+   "reviewedAt": "2026-12-05T14:11:09.411Z"
+  },
+  {
+   "id": "bear-surprised--2.6-sunburst--medium--c109d3",
+   "specId": "bear-surprised",
+   "name": "bear surprised",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, surprised. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "surprised"
+   ],
+   "file": "illustrations/assets/bear-surprised--2.6-sunburst--medium--c109d3.png",
+   "raw": "illustrations/raw/bear-surprised--2.6-sunburst--medium--c109d3.png",
+   "width": 540,
+   "height": 779,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-sunburst",
+   "quality": "medium",
+   "latencyMs": 13934,
+   "inputTokens": 1212,
+   "outputTokens": 1449,
+   "costUSD": 0.0526,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 78.3,
+     "softEdgePct": 0.5,
+     "opaqueWhitePct": 10.5,
+     "bbox": {
+      "x": 258,
+      "y": 159,
+      "w": 508,
+      "h": 747
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "c109d31a4d4b",
+   "createdAt": "2026-12-05T14:09:39.064Z",
+   "reviewedAt": "2026-12-05T14:11:09.412Z"
+  },
+  {
+   "id": "bear-laughing--2.6-sunburst--medium--9935f4",
+   "specId": "bear-laughing",
+   "name": "bear laughing",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, laughing. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "laughing"
+   ],
+   "file": "illustrations/assets/bear-laughing--2.6-sunburst--medium--9935f4.png",
+   "raw": "illustrations/raw/bear-laughing--2.6-sunburst--medium--9935f4.png",
+   "width": 480,
+   "height": 803,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-sunburst",
+   "quality": "medium",
+   "latencyMs": 17021,
+   "inputTokens": 1212,
+   "outputTokens": 1449,
+   "costUSD": 0.0526,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 77.5,
+     "softEdgePct": 0.7,
+     "opaqueWhitePct": 10.2,
+     "bbox": {
+      "x": 285,
+      "y": 132,
+      "w": 448,
+      "h": 771
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "9935f4f7447a",
+   "createdAt": "2026-12-05T14:09:39.338Z",
+   "reviewedAt": "2026-12-05T14:11:09.413Z"
+  },
+  {
+   "id": "bear-sad--2.6-sunburst--medium--99f6f2",
+   "specId": "bear-sad",
+   "name": "bear sad",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, sad. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "sad"
+   ],
+   "file": "illustrations/assets/bear-sad--2.6-sunburst--medium--99f6f2.png",
+   "raw": "illustrations/raw/bear-sad--2.6-sunburst--medium--99f6f2.png",
+   "width": 434,
+   "height": 822,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-sunburst",
+   "quality": "medium",
+   "latencyMs": 13628,
+   "inputTokens": 1212,
+   "outputTokens": 1449,
+   "costUSD": 0.0526,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 76.5,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 11.2,
+     "bbox": {
+      "x": 311,
+      "y": 132,
+      "w": 402,
+      "h": 790
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "99f6f2798f5b",
+   "createdAt": "2026-12-05T14:09:43.872Z",
+   "reviewedAt": "2026-12-05T14:11:09.414Z"
+  },
+  {
+   "id": "bear-thinking--2.6-sunburst--medium--40a269",
+   "specId": "bear-thinking",
+   "name": "bear thinking",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, thinking. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "thinking"
+   ],
+   "file": "illustrations/assets/bear-thinking--2.6-sunburst--medium--40a269.png",
+   "raw": "illustrations/raw/bear-thinking--2.6-sunburst--medium--40a269.png",
+   "width": 430,
+   "height": 811,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-sunburst",
+   "quality": "medium",
+   "latencyMs": 13863,
+   "inputTokens": 1212,
+   "outputTokens": 1449,
+   "costUSD": 0.0526,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 78.6,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 10.5,
+     "bbox": {
+      "x": 319,
+      "y": 133,
+      "w": 398,
+      "h": 779
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "40a26947ee3d",
+   "createdAt": "2026-12-05T14:09:53.197Z",
+   "reviewedAt": "2026-12-05T14:11:09.416Z"
+  },
+  {
+   "id": "bear-holding-an-umbrella--2.6-sunburst--medium--232d6a",
+   "specId": "bear-holding-an-umbrella",
+   "name": "bear holding an umbrella",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, holding an umbrella. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "holding",
+    "an",
+    "umbrella"
+   ],
+   "file": "illustrations/assets/bear-holding-an-umbrella--2.6-sunburst--medium--232d6a.png",
+   "raw": "illustrations/raw/bear-holding-an-umbrella--2.6-sunburst--medium--232d6a.png",
+   "width": 560,
+   "height": 853,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-sunburst",
+   "quality": "medium",
+   "latencyMs": 15310,
+   "inputTokens": 1214,
+   "outputTokens": 1449,
+   "costUSD": 0.0526,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 78.9,
+     "softEdgePct": 0.5,
+     "opaqueWhitePct": 5.9,
+     "bbox": {
+      "x": 239,
+      "y": 84,
+      "w": 528,
+      "h": 821
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "232d6a5d27f8",
+   "createdAt": "2026-12-05T14:09:54.868Z",
+   "reviewedAt": "2026-12-05T14:11:09.417Z"
+  },
+  {
+   "id": "bear-flying--2.6-sunburst--medium--3fdc47",
+   "specId": "bear-flying",
+   "name": "bear flying",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, flying. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "flying"
+   ],
+   "file": "illustrations/assets/bear-flying--2.6-sunburst--medium--3fdc47.png",
+   "raw": "illustrations/raw/bear-flying--2.6-sunburst--medium--3fdc47.png",
+   "width": 742,
+   "height": 708,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-sunburst",
+   "quality": "medium",
+   "latencyMs": 13780,
+   "inputTokens": 1212,
+   "outputTokens": 1449,
+   "costUSD": 0.0526,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 78.7,
+     "softEdgePct": 0.6,
+     "opaqueWhitePct": 10.8,
+     "bbox": {
+      "x": 169,
+      "y": 189,
+      "w": 710,
+      "h": 676
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "3fdc47720238",
+   "createdAt": "2026-12-05T14:09:57.937Z",
+   "reviewedAt": "2026-12-05T14:11:09.419Z"
+  },
+  {
+   "id": "bear-carrying-an-object--2.6-sunburst--medium--4de55e",
+   "specId": "bear-carrying-an-object",
+   "name": "bear carrying an object",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, carrying an object. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "carrying",
+    "an",
+    "object"
+   ],
+   "file": "illustrations/assets/bear-carrying-an-object--2.6-sunburst--medium--4de55e.png",
+   "raw": "illustrations/raw/bear-carrying-an-object--2.6-sunburst--medium--4de55e.png",
+   "width": 456,
+   "height": 848,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-sunburst",
+   "quality": "medium",
+   "latencyMs": 12534,
+   "inputTokens": 1214,
+   "outputTokens": 1449,
+   "costUSD": 0.0526,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 75.8,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 9.2,
+     "bbox": {
+      "x": 283,
+      "y": 104,
+      "w": 424,
+      "h": 816
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "4de55e8871db",
+   "createdAt": "2026-12-05T14:10:07.579Z",
+   "reviewedAt": "2026-12-05T14:11:09.420Z"
+  },
+  {
+   "id": "bear-swimming--2.6-sunburst--medium--19022e",
+   "specId": "bear-swimming",
+   "name": "bear swimming",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, swimming. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "swimming"
+   ],
+   "file": "illustrations/assets/bear-swimming--2.6-sunburst--medium--19022e.png",
+   "raw": "illustrations/raw/bear-swimming--2.6-sunburst--medium--19022e.png",
+   "width": 751,
+   "height": 532,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-sunburst",
+   "quality": "medium",
+   "latencyMs": 15989,
+   "inputTokens": 1212,
+   "outputTokens": 1449,
+   "costUSD": 0.0526,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 82.8,
+     "softEdgePct": 0.6,
+     "opaqueWhitePct": 8.1,
+     "bbox": {
+      "x": 162,
+      "y": 304,
+      "w": 719,
+      "h": 500
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "19022e494ef2",
+   "createdAt": "2026-12-05T14:10:09.428Z",
+   "reviewedAt": "2026-12-05T14:11:09.421Z"
+  },
+  {
+   "id": "bear-climbing--2.6-sunburst--medium--a814be",
+   "specId": "bear-climbing",
+   "name": "bear climbing",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, climbing. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "climbing"
+   ],
+   "file": "illustrations/assets/bear-climbing--2.6-sunburst--medium--a814be.png",
+   "raw": "illustrations/raw/bear-climbing--2.6-sunburst--medium--a814be.png",
+   "width": 457,
+   "height": 819,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-sunburst",
+   "quality": "medium",
+   "latencyMs": 17046,
+   "inputTokens": 1212,
+   "outputTokens": 1449,
+   "costUSD": 0.0526,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 81.4,
+     "softEdgePct": 0.5,
+     "opaqueWhitePct": 9,
+     "bbox": {
+      "x": 301,
+      "y": 121,
+      "w": 425,
+      "h": 787
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "a814bea16bb5",
+   "createdAt": "2026-12-05T14:10:15.280Z",
+   "reviewedAt": "2026-12-05T14:11:09.422Z"
+  },
+  {
+   "id": "bg-sunny-countryside--2.6-sunburst--medium--1c3207",
+   "specId": "bg-sunny-countryside",
+   "name": "sunny countryside",
+   "category": "background",
+   "kind": "background",
+   "description": "a sunny countryside storybook background, landscape composition, a few simple flat layers (sky, distance, ground), lots of open negative space in the lower middle for characters, no characters, not too detailed",
+   "tags": [
+    "background",
+    "scene",
+    "place",
+    "sunny",
+    "countryside"
+   ],
+   "file": "illustrations/assets/bg-sunny-countryside--2.6-sunburst--medium--1c3207.png",
+   "raw": "illustrations/raw/bg-sunny-countryside--2.6-sunburst--medium--1c3207.png",
+   "width": 1536,
+   "height": 1024,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-sunburst",
+   "quality": "medium",
+   "latencyMs": 14803,
+   "inputTokens": 1191,
+   "outputTokens": 1132,
+   "costUSD": 0.043,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 0,
+     "softEdgePct": 0,
+     "opaqueWhitePct": 2.2,
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1536,
+      "h": 1024
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "1c3207ae2187",
+   "createdAt": "2026-12-05T14:10:22.625Z",
+   "reviewedAt": "2026-12-05T14:11:09.423Z"
+  },
+  {
+   "id": "bg-rainy-countryside--2.6-sunburst--medium--f3d974",
+   "specId": "bg-rainy-countryside",
+   "name": "rainy countryside",
+   "category": "background",
+   "kind": "background",
+   "description": "a rainy countryside storybook background, landscape composition, a few simple flat layers (sky, distance, ground), lots of open negative space in the lower middle for characters, no characters, not too detailed",
+   "tags": [
+    "background",
+    "scene",
+    "place",
+    "rainy",
+    "countryside"
+   ],
+   "file": "illustrations/assets/bg-rainy-countryside--2.6-sunburst--medium--f3d974.png",
+   "raw": "illustrations/raw/bg-rainy-countryside--2.6-sunburst--medium--f3d974.png",
+   "width": 1536,
+   "height": 1024,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-sunburst",
+   "quality": "medium",
+   "latencyMs": 17669,
+   "inputTokens": 1191,
+   "outputTokens": 1132,
+   "costUSD": 0.043,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 0,
+     "softEdgePct": 0,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1536,
+      "h": 1024
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "f3d9744370ec",
+   "createdAt": "2026-12-05T14:10:27.309Z",
+   "reviewedAt": "2026-12-05T14:11:09.425Z"
+  },
+  {
+   "id": "bg-nighttime-countryside--2.6-sunburst--medium--1559b4",
+   "specId": "bg-nighttime-countryside",
+   "name": "nighttime countryside",
+   "category": "background",
+   "kind": "background",
+   "description": "a nighttime countryside storybook background, landscape composition, a few simple flat layers (sky, distance, ground), lots of open negative space in the lower middle for characters, no characters, not too detailed",
+   "tags": [
+    "background",
+    "scene",
+    "place",
+    "nighttime",
+    "countryside"
+   ],
+   "file": "illustrations/assets/bg-nighttime-countryside--2.6-sunburst--medium--1559b4.png",
+   "raw": "illustrations/raw/bg-nighttime-countryside--2.6-sunburst--medium--1559b4.png",
+   "width": 1536,
+   "height": 1024,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-sunburst",
+   "quality": "medium",
+   "latencyMs": 14217,
+   "inputTokens": 1191,
+   "outputTokens": 1132,
+   "costUSD": 0.043,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 0,
+     "softEdgePct": 0,
+     "opaqueWhitePct": 0,
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1536,
+      "h": 1024
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "1559b46e47b0",
+   "createdAt": "2026-12-05T14:10:29.729Z",
+   "reviewedAt": "2026-12-05T14:11:09.426Z"
+  },
+  {
+   "id": "bg-mountain-landscape--2.6-sunburst--medium--081382",
+   "specId": "bg-mountain-landscape",
+   "name": "mountain landscape",
+   "category": "background",
+   "kind": "background",
+   "description": "a mountain landscape storybook background, landscape composition, a few simple flat layers (sky, distance, ground), lots of open negative space in the lower middle for characters, no characters, not too detailed",
+   "tags": [
+    "background",
+    "scene",
+    "place",
+    "mountain",
+    "landscape"
+   ],
+   "file": "illustrations/assets/bg-mountain-landscape--2.6-sunburst--medium--081382.png",
+   "raw": "illustrations/raw/bg-mountain-landscape--2.6-sunburst--medium--081382.png",
+   "width": 1536,
+   "height": 1024,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-sunburst",
+   "quality": "medium",
+   "latencyMs": 15145,
+   "inputTokens": 1191,
+   "outputTokens": 1132,
+   "costUSD": 0.043,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 0,
+     "softEdgePct": 0,
+     "opaqueWhitePct": 4.7,
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1536,
+      "h": 1024
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "081382b53db4",
+   "createdAt": "2026-12-05T14:10:39.038Z",
+   "reviewedAt": "2026-12-05T14:11:09.428Z"
+  },
+  {
+   "id": "bg-woodland-path--2.6-sunburst--medium--4a47bf",
+   "specId": "bg-woodland-path",
+   "name": "woodland path",
+   "category": "background",
+   "kind": "background",
+   "description": "a woodland path storybook background, landscape composition, a few simple flat layers (sky, distance, ground), lots of open negative space in the lower middle for characters, no characters, not too detailed",
+   "tags": [
+    "background",
+    "scene",
+    "place",
+    "woodland",
+    "path"
+   ],
+   "file": "illustrations/assets/bg-woodland-path--2.6-sunburst--medium--4a47bf.png",
+   "raw": "illustrations/raw/bg-woodland-path--2.6-sunburst--medium--4a47bf.png",
+   "width": 1536,
+   "height": 1024,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-sunburst",
+   "quality": "medium",
+   "latencyMs": 14818,
+   "inputTokens": 1191,
+   "outputTokens": 1132,
+   "costUSD": 0.043,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 0,
+     "softEdgePct": 0,
+     "opaqueWhitePct": 1.6,
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1536,
+      "h": 1024
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "4a47bf0ae2da",
+   "createdAt": "2026-12-05T14:10:43.390Z",
+   "reviewedAt": "2026-12-05T14:11:09.429Z"
+  },
+  {
+   "id": "bg-school-exterior--2.6-sunburst--medium--47e4fd",
+   "specId": "bg-school-exterior",
+   "name": "school exterior",
+   "category": "background",
+   "kind": "background",
+   "description": "a school exterior storybook background, landscape composition, a few simple flat layers (sky, distance, ground), lots of open negative space in the lower middle for characters, no characters, not too detailed",
+   "tags": [
+    "background",
+    "scene",
+    "place",
+    "school",
+    "exterior"
+   ],
+   "file": "illustrations/assets/bg-school-exterior--2.6-sunburst--medium--47e4fd.png",
+   "raw": "illustrations/raw/bg-school-exterior--2.6-sunburst--medium--47e4fd.png",
+   "width": 1536,
+   "height": 1024,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-sunburst",
+   "quality": "medium",
+   "latencyMs": 17425,
+   "inputTokens": 1191,
+   "outputTokens": 1132,
+   "costUSD": 0.043,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 0,
+     "softEdgePct": 0,
+     "opaqueWhitePct": 2.2,
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1536,
+      "h": 1024
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "47e4fd4fd80a",
+   "createdAt": "2026-12-05T14:10:48.806Z",
+   "reviewedAt": "2026-12-05T14:11:09.431Z"
+  },
+  {
+   "id": "bg-classroom--2.6-sunburst--medium--9f3c01",
+   "specId": "bg-classroom",
+   "name": "classroom",
+   "category": "background",
+   "kind": "background",
+   "description": "a classroom storybook background, landscape composition, a few simple flat layers (sky, distance, ground), lots of open negative space in the lower middle for characters, no characters, not too detailed",
+   "tags": [
+    "background",
+    "scene",
+    "place",
+    "classroom"
+   ],
+   "file": "illustrations/assets/bg-classroom--2.6-sunburst--medium--9f3c01.png",
+   "raw": "illustrations/raw/bg-classroom--2.6-sunburst--medium--9f3c01.png",
+   "width": 1536,
+   "height": 1024,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-sunburst",
+   "quality": "medium",
+   "latencyMs": 12546,
+   "inputTokens": 1190,
+   "outputTokens": 1132,
+   "costUSD": 0.043,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 0,
+     "softEdgePct": 0,
+     "opaqueWhitePct": 0.9,
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1536,
+      "h": 1024
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "9f3c01ddb4bd",
+   "createdAt": "2026-12-05T14:10:53.027Z",
+   "reviewedAt": "2026-12-05T14:11:09.432Z"
+  },
+  {
+   "id": "bg-bedroom--2.6-sunburst--medium--aa2a1a",
+   "specId": "bg-bedroom",
+   "name": "bedroom",
+   "category": "background",
+   "kind": "background",
+   "description": "a bedroom storybook background, landscape composition, a few simple flat layers (sky, distance, ground), lots of open negative space in the lower middle for characters, no characters, not too detailed",
+   "tags": [
+    "background",
+    "scene",
+    "place",
+    "bedroom"
+   ],
+   "file": "illustrations/assets/bg-bedroom--2.6-sunburst--medium--aa2a1a.png",
+   "raw": "illustrations/raw/bg-bedroom--2.6-sunburst--medium--aa2a1a.png",
+   "width": 1536,
+   "height": 1024,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-sunburst",
+   "quality": "medium",
+   "latencyMs": 14384,
+   "inputTokens": 1190,
+   "outputTokens": 1132,
+   "costUSD": 0.043,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 0,
+     "softEdgePct": 0,
+     "opaqueWhitePct": 0.1,
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1536,
+      "h": 1024
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "aa2a1a05d3b1",
+   "createdAt": "2026-12-05T14:10:58.848Z",
+   "reviewedAt": "2026-12-05T14:11:09.433Z"
+  },
+  {
+   "id": "bg-snowy-landscape--2.6-sunburst--medium--b7725d",
+   "specId": "bg-snowy-landscape",
+   "name": "snowy landscape",
+   "category": "background",
+   "kind": "background",
+   "description": "a snowy landscape storybook background, landscape composition, a few simple flat layers (sky, distance, ground), lots of open negative space in the lower middle for characters, no characters, not too detailed",
+   "tags": [
+    "background",
+    "scene",
+    "place",
+    "snowy",
+    "landscape"
+   ],
+   "file": "illustrations/assets/bg-snowy-landscape--2.6-sunburst--medium--b7725d.png",
+   "raw": "illustrations/raw/bg-snowy-landscape--2.6-sunburst--medium--b7725d.png",
+   "width": 1536,
+   "height": 1024,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-sunburst",
+   "quality": "medium",
+   "latencyMs": 13085,
+   "inputTokens": 1191,
+   "outputTokens": 1132,
+   "costUSD": 0.043,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 0,
+     "softEdgePct": 0,
+     "opaqueWhitePct": 57.5,
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1536,
+      "h": 1024
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "b7725dcf302e",
+   "createdAt": "2026-12-05T14:11:03.153Z",
+   "reviewedAt": "2026-12-05T14:12:16.817Z"
+  },
+  {
+   "id": "bg-seaside--2.6-sunburst--medium--45d51e",
+   "specId": "bg-seaside",
+   "name": "seaside",
+   "category": "background",
+   "kind": "background",
+   "description": "a seaside storybook background, landscape composition, a few simple flat layers (sky, distance, ground), lots of open negative space in the lower middle for characters, no characters, not too detailed",
+   "tags": [
+    "background",
+    "scene",
+    "place",
+    "seaside"
+   ],
+   "file": "illustrations/assets/bg-seaside--2.6-sunburst--medium--45d51e.png",
+   "raw": "illustrations/raw/bg-seaside--2.6-sunburst--medium--45d51e.png",
+   "width": 1536,
+   "height": 1024,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-sunburst",
+   "quality": "medium",
+   "latencyMs": 14590,
+   "inputTokens": 1190,
+   "outputTokens": 1132,
+   "costUSD": 0.043,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 0,
+     "softEdgePct": 0,
+     "opaqueWhitePct": 3.6,
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1536,
+      "h": 1024
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "45d51e7b9d20",
+   "createdAt": "2026-12-05T14:11:08.977Z",
+   "reviewedAt": "2026-12-05T14:12:18.113Z"
+  },
+  {
+   "id": "bg-underwater-world--2.6-sunburst--medium--caa4ea",
+   "specId": "bg-underwater-world",
+   "name": "underwater world",
+   "category": "background",
+   "kind": "background",
+   "description": "a underwater world storybook background, landscape composition, a few simple flat layers (sky, distance, ground), lots of open negative space in the lower middle for characters, no characters, not too detailed",
+   "tags": [
+    "background",
+    "scene",
+    "place",
+    "underwater",
+    "world"
+   ],
+   "file": "illustrations/assets/bg-underwater-world--2.6-sunburst--medium--caa4ea.png",
+   "raw": "illustrations/raw/bg-underwater-world--2.6-sunburst--medium--caa4ea.png",
+   "width": 1536,
+   "height": 1024,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-sunburst",
+   "quality": "medium",
+   "latencyMs": 16015,
+   "inputTokens": 1191,
+   "outputTokens": 1132,
+   "costUSD": 0.043,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 0,
+     "softEdgePct": 0,
+     "opaqueWhitePct": 0.2,
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1536,
+      "h": 1024
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "caa4eabcbd09",
+   "createdAt": "2026-12-05T14:11:16.299Z",
+   "reviewedAt": "2026-12-05T14:12:23.090Z"
+  },
+  {
+   "id": "bg-starry-outer-space--2.6-sunburst--medium--03e7fe",
+   "specId": "bg-starry-outer-space",
+   "name": "starry outer space",
+   "category": "background",
+   "kind": "background",
+   "description": "a starry outer space storybook background, landscape composition, a few simple flat layers (sky, distance, ground), lots of open negative space in the lower middle for characters, no characters, not too detailed",
+   "tags": [
+    "background",
+    "scene",
+    "place",
+    "starry",
+    "outer",
+    "space"
+   ],
+   "file": "illustrations/assets/bg-starry-outer-space--2.6-sunburst--medium--03e7fe.png",
+   "raw": "illustrations/raw/bg-starry-outer-space--2.6-sunburst--medium--03e7fe.png",
+   "width": 1536,
+   "height": 1024,
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "scale": 1,
+   "model": "gpt-image-2.6-sunburst",
+   "quality": "medium",
+   "latencyMs": 13859,
+   "inputTokens": 1193,
+   "outputTokens": 1132,
+   "costUSD": 0.043,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 0,
+     "softEdgePct": 0,
+     "opaqueWhitePct": 0.1,
+     "bbox": {
+      "x": 0,
+      "y": 0,
+      "w": 1536,
+      "h": 1024
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "03e7fe3462fd",
+   "createdAt": "2026-12-05T14:11:18.427Z",
+   "reviewedAt": "2026-12-05T14:12:23.648Z"
+  },
+  {
+   "id": "school-desk--2.6-flare--medium--300035",
+   "specId": "school-desk",
+   "name": "school desk",
+   "category": "everyday",
+   "kind": "object",
+   "description": "a small wooden school desk",
+   "tags": [
+    "desk",
+    "school",
+    "table",
+    "object",
+    "home",
+    "everyday"
+   ],
+   "file": "illustrations/assets/school-desk--2.6-flare--medium--300035.png",
+   "raw": "illustrations/raw/school-desk--2.6-flare--medium--300035.png",
+   "width": 657,
+   "height": 568,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.5,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 6791,
+   "inputTokens": 1172,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 82.6,
+     "softEdgePct": 0.6,
+     "opaqueWhitePct": 1,
+     "bbox": {
+      "x": 200,
+      "y": 248,
+      "w": 625,
+      "h": 536
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "300035135f5e",
+   "createdAt": "2026-12-05T14:11:38.183Z",
+   "reviewedAt": "2026-12-05T14:12:24.239Z"
+  },
+  {
+   "id": "bed--2.6-flare--medium--169990",
+   "specId": "bed",
+   "name": "bed",
+   "category": "everyday",
+   "kind": "object",
+   "description": "a small bed with a blue blanket and white pillow",
+   "tags": [
+    "bed",
+    "sleep",
+    "night",
+    "object",
+    "home",
+    "everyday"
+   ],
+   "file": "illustrations/assets/bed--2.6-flare--medium--169990.png",
+   "raw": "illustrations/raw/bed--2.6-flare--medium--169990.png",
+   "width": 698,
+   "height": 637,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.5,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 10599,
+   "inputTokens": 1177,
+   "outputTokens": 1449,
+   "costUSD": 0.0525,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 75.2,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 3.6,
+     "bbox": {
+      "x": 185,
+      "y": 204,
+      "w": 666,
+      "h": 605
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "1699907477d9",
+   "createdAt": "2026-12-05T14:11:41.994Z",
+   "reviewedAt": "2026-12-05T14:12:24.914Z"
+  },
+  {
+   "id": "sandwich--2.6-flare--medium--a546d5",
+   "specId": "sandwich",
+   "name": "sandwich",
+   "category": "everyday",
+   "kind": "object",
+   "description": "a sandwich with green lettuce and red tomato",
+   "tags": [
+    "sandwich",
+    "food",
+    "lunch",
+    "object",
+    "home",
+    "everyday"
+   ],
+   "file": "illustrations/assets/sandwich--2.6-flare--medium--a546d5.png",
+   "raw": "illustrations/raw/sandwich--2.6-flare--medium--a546d5.png",
+   "width": 737,
+   "height": 576,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.5,
+   "model": "gpt-image-2.6-flare",
+   "quality": "medium",
+   "latencyMs": 14129,
+   "inputTokens": 1175,
+   "outputTokens": 1449,
+   "costUSD": 0.0524,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 72.4,
+     "softEdgePct": 0.4,
+     "opaqueWhitePct": 7.3,
+     "bbox": {
+      "x": 162,
+      "y": 245,
+      "w": 705,
+      "h": 544
+     }
+    }
+   },
+   "status": "approved",
+   "genKey": "a546d51143c6",
+   "createdAt": "2026-12-05T14:11:45.521Z",
+   "reviewedAt": "2026-12-05T14:12:25.590Z"
+  },
+  {
+   "id": "adhoc-bathtub--2.6-flare--low--2bb869",
+   "specId": "adhoc-bathtub",
+   "name": "bathtub",
+   "category": "adhoc",
+   "kind": "object",
+   "description": "bathtub",
+   "tags": [
+    "bathtub"
+   ],
+   "file": "illustrations/assets/adhoc-bathtub--2.6-flare--low--2bb869.png",
+   "raw": "illustrations/raw/adhoc-bathtub--2.6-flare--low--2bb869.png",
+   "width": 836,
+   "height": 674,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "low",
+   "latencyMs": 7166,
+   "inputTokens": 1168,
+   "outputTokens": 824,
+   "costUSD": 0.0337,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 70.3,
+     "softEdgePct": 0.8,
+     "opaqueWhitePct": 19.4,
+     "bbox": {
+      "x": 110,
+      "y": 186,
+      "w": 804,
+      "h": 642
+     }
+    }
+   },
+   "status": "pending",
+   "genKey": "2bb869f8043d",
+   "createdAt": "2026-12-05T14:20:56.279Z"
+  },
+  {
+   "id": "adhoc-song--2.6-flare--low--02867c",
+   "specId": "adhoc-song",
+   "name": "song",
+   "category": "adhoc",
+   "kind": "object",
+   "description": "song",
+   "tags": [
+    "song"
+   ],
+   "file": "illustrations/assets/adhoc-song--2.6-flare--low--02867c.png",
+   "raw": "illustrations/raw/adhoc-song--2.6-flare--low--02867c.png",
+   "width": 696,
+   "height": 913,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "low",
+   "latencyMs": 8456,
+   "inputTokens": 1168,
+   "outputTokens": 824,
+   "costUSD": 0.0337,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 69.2,
+     "softEdgePct": 0.8,
+     "opaqueWhitePct": 13,
+     "bbox": {
+      "x": 212,
+      "y": 55,
+      "w": 664,
+      "h": 881
+     }
+    }
+   },
+   "status": "pending",
+   "genKey": "02867c25ade9",
+   "createdAt": "2026-12-05T14:20:59.317Z"
+  },
+  {
+   "id": "adhoc-feather--2.6-flare--low--186aa7",
+   "specId": "adhoc-feather",
+   "name": "feather",
+   "category": "adhoc",
+   "kind": "object",
+   "description": "feather",
+   "tags": [
+    "feather"
+   ],
+   "file": "illustrations/assets/adhoc-feather--2.6-flare--low--186aa7.png",
+   "raw": "illustrations/raw/adhoc-feather--2.6-flare--low--186aa7.png",
+   "width": 710,
+   "height": 792,
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   },
+   "scale": 0.8,
+   "model": "gpt-image-2.6-flare",
+   "quality": "low",
+   "latencyMs": 5034,
+   "inputTokens": 1168,
+   "outputTokens": 824,
+   "costUSD": 0.0337,
+   "validation": {
+    "ok": true,
+    "issues": [],
+    "stats": {
+     "transparentPct": 75.7,
+     "softEdgePct": 0.5,
+     "opaqueWhitePct": 15.5,
+     "bbox": {
+      "x": 171,
+      "y": 107,
+      "w": 678,
+      "h": 760
+     }
+    }
+   },
+   "status": "pending",
+   "genKey": "186aa77c9902",
+   "createdAt": "2026-12-05T14:28:03.795Z"
+  }
+ ]
+}

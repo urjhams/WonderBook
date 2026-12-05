@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>And Then… illustration review</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink:#1c1b19; --muted:#6d6a63; --line:#e4e0d8; --paper:#faf8f4; --red:#a8292a; --blue:#2f6bf0; --ok:#2e7d4f; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,sans-serif; color:var(--ink); background:var(--paper); }
+  header { position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--line); padding:14px 28px; display:flex; gap:24px; align-items:center; flex-wrap:wrap; }
+  h1 { font-size:18px; margin:0; }
+  .budget { display:flex; gap:10px; align-items:center; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .bar { width:160px; height:8px; background:var(--line); border-radius:4px; overflow:hidden; } .bar i { display:block; height:100%; background:var(--blue); }
+  .tools { margin-left:auto; display:flex; gap:8px; flex-wrap:wrap; }
+  button, select { font:inherit; font-size:13px; border:1px solid var(--line); background:#fff; border-radius:8px; padding:6px 10px; cursor:pointer; }
+  button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  main { padding:24px 28px 60px; max-width:1500px; margin:auto; }
+  .ref { display:grid; grid-template-columns:minmax(0,420px) 1fr; gap:24px; align-items:start; margin-bottom:28px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .ref img { width:100%; border-radius:6px; }
+  .ref p { margin:0 0 6px; color:var(--muted); }
+  .ref b { color:var(--ink); }
+  #list { display:flex; flex-wrap:wrap; gap:22px 18px; align-items:flex-start; }
+  h2 { font-size:15px; margin:0 0 8px; text-transform:capitalize; }
+  .row { display:flex; flex-wrap:wrap; gap:12px; } .card { width:250px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+  .card.approved { border-color:var(--ok); box-shadow:0 0 0 2px #2e7d4f33; } .card.rejected { opacity:.45; }
+  .stage { height:230px; display:grid; place-items:center; padding:14px; }
+  .stage img { max-width:100%; max-height:200px; object-fit:contain; }
+  .bg-check .stage { background:conic-gradient(#eee 25%,#fff 0 50%,#eee 0 75%,#fff 0) 0 0/18px 18px; }
+  .bg-white .stage { background:#fff; } .bg-dark .stage { background:#2a2a33; }
+  .bg-scene .stage { background:linear-gradient(#bfe0ff 0 72%,#8cc66b 72%); }
+  .meta { padding:10px 12px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted); font-variant-numeric:tabular-nums; display:grid; gap:3px; }
+  .meta strong { color:var(--ink); font-size:14px; }
+  .issues { color:var(--red); } .good { color:var(--ok); }
+  .act { display:flex; gap:6px; padding:0 12px 12px; }
+  .act button { flex:1; }
+  .pill { display:inline-block; padding:1px 7px; border-radius:99px; background:#f0ede6; color:var(--ink); font-size:11.5px; }
+  .gen { display:flex; gap:6px; align-items:center; }
+  #toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:var(--ink); color:#fff; padding:10px 16px; border-radius:8px; display:none; }
+  .drawing { height:230px; display:grid; place-items:center; color:var(--muted); }
+  .drawing svg path { stroke-dasharray:300; animation:sketch 1.6s ease-in-out infinite; }
+  @keyframes sketch { from { stroke-dashoffset:300; } to { stroke-dashoffset:-300; } }
+</style>
+</head>
+<body class="bg-check">
+<header>
+  <h1>And Then… illustration review</h1>
+  <div class="budget"><span id="spent">–</span><div class="bar"><i id="barfill" style="width:0"></i></div><span id="reqs"></span></div>
+  <div class="tools">
+    <span class="gen"><select id="gSpec"></select><select id="gModel"></select><select id="gQuality"><option>low</option><option selected>medium</option><option>high</option></select><button id="gGo">Generate</button></span>
+    <select id="fCat"><option value="">All categories</option></select><button id="bulk">Approve all ✓ OK in view</button>
+    <button data-bg="check" class="on">Checker</button><button data-bg="white">White</button><button data-bg="dark">Dark</button><button data-bg="scene">Scene</button>
+  </div>
+</header>
+<main>
+  <section class="ref">
+    <img src="reference/sevde-bear-reference.jpg" alt="Sevde's original bear illustration: the style anchor">
+    <div>
+      <p><b>Style anchor:</b> Sevde's original drawing. Every request sends this file, never a generated one.</p>
+      <p><b>Check each asset for:</b> line consistency (thick uneven marker, small gaps), color (brick red, bright blue, flat), recognizable, clean transparency, nothing cropped.</p>
+      <p>Approve = usable by the story engine. Assets are grouped by subject so the same subject from different models sits side by side.</p>
+      <p id="pending"></p>
+    </div>
+  </section>
+  <div id="list"></div>
+</main>
+<div id="toast"></div>
+<script>
+const $ = s => document.querySelector(s);
+const api = (p, b) => fetch('/api/illustrations/' + p, b ? { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(b) } : {}).then(r => r.json());
+const toast = t => { const e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = 'none', 3500); };
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+let S, drawing = [];
+
+async function load() {
+  S = await api('state');
+  const L = S.ledger, c = S.config;
+  $('#spent').textContent = `$${L.spentUSD.toFixed(2)} of $${c.budgetUSD}`;
+  $('#barfill').style.width = Math.min(100, L.spentUSD / c.budgetUSD * 100) + '%';
+  $('#reqs').textContent = `${L.requests}/${c.maxRequests} requests`;
+  if (!$('#gSpec').options.length) {
+    $('#gSpec').innerHTML = S.spec.map(a => `<option value="${a.id}">${esc(a.category)} · ${esc(a.name)}</option>`).join('');
+    $('#gModel').innerHTML = c.models.map(m => `<option>${m}</option>`).join('');
+  }
+  const groups = {};
+  for (const a of S.manifest.assets) (groups[a.specId] ||= []).push(a);
+  const cats = [...new Set(S.spec.map(a => a.category))];
+  if ($('#fCat').options.length === 1) $('#fCat').innerHTML += cats.map(c => `<option>${c}</option>`).join('');
+  const fc = $('#fCat').value; if (fc) for (const k in groups) if (groups[k][0].category !== fc) delete groups[k];
+  const order = [...S.tests.filter(k => groups[k]), ...Object.keys(groups).filter(k => !S.tests.includes(k)), ...drawing.map(d => d.specId).filter(k => !groups[k])];
+  const st = S.manifest.assets.reduce((m, a) => (m[a.status] = (m[a.status] || 0) + 1, m), {});
+  $('#pending').innerHTML = `<span class="pill">${st.pending || 0} to review</span> <span class="pill">${st.approved || 0} approved</span> <span class="pill">${st.rejected || 0} rejected</span>`;
+  $('#list').innerHTML = order.filter(k => groups[k] || drawing.some(d => d.specId === k)).map(k => {
+    const items = (groups[k] || []).sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+    const busy = drawing.filter(d => d.specId === k);
+    return `<section><h2>${esc(items[0]?.name || k)} ${items[0] ? `<span class="pill">${esc(items[0].category)}</span>` : ''}</h2><div class="row">${items.map(card).join('')}${busy.map(d => `<div class="card"><div class="drawing"><div><svg width="90" height="60" viewBox="0 0 90 60"><path d="M8 40 C20 10, 40 10, 45 30 S70 55, 82 18" fill="none" stroke="#1c1b19" stroke-width="5" stroke-linecap="round"/></svg><br>drawing ${esc(d.model)} · ${esc(d.quality)}…</div></div></div>`).join('')}</div></section>`;
+  }).join('') || '<p>No assets yet. Run <code>node illustrations/gen.mjs test</code>.</p>';
+}
+
+function card(a) {
+  const v = a.validation, s = v.stats;
+  return `<div class="card ${a.status}">
+    <div class="stage"><img src="/${esc(a.file)}?v=${encodeURIComponent(a.createdAt)}" alt="${esc(a.name)}" title="${esc(a.description)}"></div>
+    <div class="meta">
+      <strong>${esc(a.model.replace('gpt-image-', ''))} · ${esc(a.quality)}${a.fromSheet ? ' · from sheet' : ''}</strong>
+      <span>${(a.latencyMs / 1000).toFixed(1)} s · $${a.costUSD ?? '?'} · in ${a.inputTokens ?? '?'} / out ${a.outputTokens ?? '?'} tokens</span>
+      <span>${a.width}×${a.height}px · anchor ${a.anchor.y === 1 ? 'bottom' : 'centre'} · scale ${a.scale}</span>
+      <span>${s.transparentPct}% transparent · ${s.opaqueWhitePct}% white fill</span>
+      ${v.ok ? '<span class="good">✓ transparency and crop OK</span>' : `<span class="issues">⚠ ${esc(v.issues.join('; '))}</span>`}
+    </div>
+    <div class="act">
+      <button onclick="setStatus('${a.id}','approved')">${a.status === 'approved' ? '✓ Approved' : 'Approve'}</button>
+      <button onclick="setStatus('${a.id}','rejected')">Reject</button>
+      ${a.status !== 'pending' ? `<button onclick="setStatus('${a.id}','pending')">Undo</button>` : ''}
+    </div></div>`;
+}
+
+async function setStatus(id, status) { const r = await api('status', { id, status }); if (r.error) toast(r.error); load(); }
+
+$('#fCat').onchange = load;
+$('#bulk').onclick = async () => {
+  const fc = $('#fCat').value, ids = S.manifest.assets.filter(a => a.status === 'pending' && a.validation.ok && (!fc || a.category === fc)).map(a => a.id);
+  if (!ids.length) return toast('Nothing pending that passed the checks');
+  if (!confirm(`Approve ${ids.length} assets that passed the transparency and crop checks? Look at them first.`)) return;
+  for (const id of ids) await api('status', { id, status: 'approved' });
+  toast(`${ids.length} approved`); load();
+};
+$('#gGo').onclick = async () => {
+  const b = { specId: $('#gSpec').value, model: $('#gModel').value, quality: $('#gQuality').value };
+  const j = await api('generate', b);
+  if (j.error) return toast(j.error);
+  if (j.status === 'done') return toast('Already generated with these settings'), load();
+  drawing.push({ ...b, id: j.id }); load(); poll(j.id);
+};
+async function poll(id) {
+  const j = await api('job?id=' + id);
+  if (j.status === 'drawing') return setTimeout(() => poll(id), 2000);
+  drawing = drawing.filter(d => d.id !== id);
+  if (j.status === 'error') toast(j.error); else if (j.asset?.cached) toast('Same settings already generated: shown above');
+  load();
+}
+document.querySelectorAll('[data-bg]').forEach(b => b.onclick = () => {
+  document.body.className = 'bg-' + b.dataset.bg;
+  document.querySelectorAll('[data-bg]').forEach(x => x.classList.toggle('on', x === b));
+});
+load();
+</script>
+</body>
+</html>

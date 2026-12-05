@@ -1,0 +1,3053 @@
+{
+ "version": 1,
+ "conventions": {
+  "anchor": "bottom = where the asset touches the ground (bottom-centre); center = floating/sky items",
+  "scale": "suggested display height relative to the bear standing (bear = 1.0)",
+  "orientation": "side-on or three-quarter view, facing right when it has a front, like the reference",
+  "background": "transparent PNG for objects/characters, opaque for full backgrounds"
+ },
+ "tests": [
+  "wooden-bridge",
+  "apple-tree",
+  "friendly-cloud",
+  "little-bird",
+  "rocket"
+ ],
+ "sheets": [
+  {
+   "id": "sheet-weather",
+   "name": "weather sheet",
+   "grid": [
+    3,
+    3
+   ],
+   "items": [
+    "sun",
+    "crescent-moon",
+    "stars",
+    "friendly-cloud",
+    "sad-cloud",
+    "angry-storm-cloud",
+    "rain",
+    "snow",
+    "rainbow"
+   ]
+  }
+ ],
+ "assets": [
+  {
+   "id": "apple-tree",
+   "name": "apple tree",
+   "category": "nature",
+   "kind": "object",
+   "description": "a single round leafy apple tree with a short brown trunk and a few red apples",
+   "tags": [
+    "tree",
+    "apple",
+    "fruit",
+    "orchard",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "anchor": "bottom",
+   "scale": 1.2,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "pine-tree",
+   "name": "pine tree",
+   "category": "nature",
+   "kind": "object",
+   "description": "a single tall pine tree, stacked zigzag green layers, short brown trunk",
+   "tags": [
+    "tree",
+    "fir",
+    "christmas tree",
+    "conifer",
+    "forest",
+    "pine",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "anchor": "bottom",
+   "scale": 1.2,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "oak-tree",
+   "name": "oak tree",
+   "category": "nature",
+   "kind": "object",
+   "description": "a single big oak tree with a wide bumpy green crown and thick brown trunk",
+   "tags": [
+    "tree",
+    "big tree",
+    "oak",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "anchor": "bottom",
+   "scale": 1.2,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "bush",
+   "name": "bush",
+   "category": "nature",
+   "kind": "object",
+   "description": "a small round green bush",
+   "tags": [
+    "shrub",
+    "hedge",
+    "hide",
+    "bush",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "anchor": "bottom",
+   "scale": 1.2,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "grass-patch",
+   "name": "grass patch",
+   "category": "nature",
+   "kind": "object",
+   "description": "a small patch of green grass blades",
+   "tags": [
+    "grass",
+    "lawn",
+    "meadow",
+    "patch",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "anchor": "bottom",
+   "scale": 1.2,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "flowers",
+   "name": "flowers",
+   "category": "nature",
+   "kind": "object",
+   "description": "a small cluster of three simple flowers in red, yellow and blue",
+   "tags": [
+    "flower",
+    "bloom",
+    "garden",
+    "petals",
+    "flowers",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "anchor": "bottom",
+   "scale": 1.2,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "mushroom",
+   "name": "mushroom",
+   "category": "nature",
+   "kind": "object",
+   "description": "a single small mushroom with a red cap and white dots",
+   "tags": [
+    "toadstool",
+    "fungus",
+    "mushroom",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "anchor": "bottom",
+   "scale": 1.2,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "giant-flower",
+   "name": "giant flower",
+   "category": "nature",
+   "kind": "object",
+   "description": "one very tall single flower with a big yellow centre and red petals",
+   "tags": [
+    "flower",
+    "huge",
+    "magic",
+    "giant",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "anchor": "bottom",
+   "scale": 1.2,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "fallen-leaves",
+   "name": "fallen leaves",
+   "category": "nature",
+   "kind": "object",
+   "description": "a small pile of fallen autumn leaves in red, yellow and brown",
+   "tags": [
+    "leaves",
+    "autumn",
+    "fall",
+    "fallen",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "anchor": "bottom",
+   "scale": 1.2,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "log",
+   "name": "log",
+   "category": "nature",
+   "kind": "object",
+   "description": "a single short brown wooden log lying on its side with ring end",
+   "tags": [
+    "wood",
+    "trunk",
+    "timber",
+    "log",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "anchor": "bottom",
+   "scale": 1.2,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "fallen-tree",
+   "name": "fallen tree",
+   "category": "nature",
+   "kind": "object",
+   "description": "a long fallen tree trunk lying across the ground with a few broken branches",
+   "tags": [
+    "log",
+    "blocked",
+    "obstacle",
+    "trunk",
+    "fallen",
+    "tree",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "anchor": "bottom",
+   "scale": 1.2,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "rock",
+   "name": "rock",
+   "category": "nature",
+   "kind": "object",
+   "description": "a single grey rounded rock",
+   "tags": [
+    "stone",
+    "boulder",
+    "rock",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "anchor": "bottom",
+   "scale": 1.2,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "mountain",
+   "name": "mountain",
+   "category": "nature",
+   "kind": "object",
+   "description": "a single mountain with a white snowy top",
+   "tags": [
+    "peak",
+    "summit",
+    "alps",
+    "mountain",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "anchor": "bottom",
+   "scale": 1.2,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "hill",
+   "name": "hill",
+   "category": "nature",
+   "kind": "object",
+   "description": "a single gentle rounded green hill",
+   "tags": [
+    "slope",
+    "meadow",
+    "hill",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "anchor": "bottom",
+   "scale": 1.2,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "cave",
+   "name": "cave",
+   "category": "nature",
+   "kind": "object",
+   "description": "a rocky grey hill with a dark round cave opening",
+   "tags": [
+    "cavern",
+    "hole",
+    "den",
+    "cave",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "anchor": "bottom",
+   "scale": 1.2,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "forest",
+   "name": "forest",
+   "category": "nature",
+   "kind": "object",
+   "description": "a small group of four trees standing close together",
+   "tags": [
+    "woods",
+    "trees",
+    "woodland",
+    "forest",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "anchor": "bottom",
+   "scale": 1.2,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "island",
+   "name": "island",
+   "category": "nature",
+   "kind": "object",
+   "description": "a small sandy island with one palm tree, sitting on a little wave of blue water",
+   "tags": [
+    "beach",
+    "palm",
+    "sea",
+    "island",
+    "nature",
+    "outdoors",
+    "plant"
+   ],
+   "anchor": "bottom",
+   "scale": 1.2,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "river",
+   "name": "river",
+   "category": "water",
+   "kind": "object",
+   "description": "a short stretch of blue river winding from back to front, seen from a low angle",
+   "tags": [
+    "stream",
+    "flow",
+    "water",
+    "river",
+    "terrain",
+    "landscape"
+   ],
+   "anchor": "bottom",
+   "scale": 1.4,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "lake",
+   "name": "lake",
+   "category": "water",
+   "kind": "object",
+   "description": "a flat oval blue lake with a green grassy rim",
+   "tags": [
+    "water",
+    "pond",
+    "lake",
+    "terrain",
+    "landscape"
+   ],
+   "anchor": "bottom",
+   "scale": 1.4,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "pond",
+   "name": "pond",
+   "category": "water",
+   "kind": "object",
+   "description": "a small round blue pond with two lily pads",
+   "tags": [
+    "lily",
+    "frog",
+    "water",
+    "pond",
+    "terrain",
+    "landscape"
+   ],
+   "anchor": "bottom",
+   "scale": 1.4,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "puddle",
+   "name": "puddle",
+   "category": "water",
+   "kind": "object",
+   "description": "a small flat blue puddle",
+   "tags": [
+    "rain",
+    "splash",
+    "puddle",
+    "water",
+    "terrain",
+    "landscape"
+   ],
+   "anchor": "bottom",
+   "scale": 1.4,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "waterfall",
+   "name": "waterfall",
+   "category": "water",
+   "kind": "object",
+   "description": "a small waterfall pouring over grey rocks into a little pool",
+   "tags": [
+    "cascade",
+    "falls",
+    "waterfall",
+    "water",
+    "terrain",
+    "landscape"
+   ],
+   "anchor": "bottom",
+   "scale": 1.4,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "stream",
+   "name": "stream",
+   "category": "water",
+   "kind": "object",
+   "description": "a thin narrow blue stream with a few pebbles",
+   "tags": [
+    "brook",
+    "creek",
+    "stream",
+    "water",
+    "terrain",
+    "landscape"
+   ],
+   "anchor": "bottom",
+   "scale": 1.4,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "ocean-waves",
+   "name": "ocean waves",
+   "category": "water",
+   "kind": "object",
+   "description": "a row of three rounded blue sea waves with white curly tops",
+   "tags": [
+    "sea",
+    "ocean",
+    "surf",
+    "waves",
+    "water",
+    "terrain",
+    "landscape"
+   ],
+   "anchor": "bottom",
+   "scale": 1.4,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "sandy-beach",
+   "name": "sandy beach",
+   "category": "water",
+   "kind": "object",
+   "description": "a small flat stretch of yellow sand meeting blue water",
+   "tags": [
+    "beach",
+    "sand",
+    "shore",
+    "seaside",
+    "sandy",
+    "water",
+    "terrain",
+    "landscape"
+   ],
+   "anchor": "bottom",
+   "scale": 1.4,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "winding-path",
+   "name": "winding path",
+   "category": "water",
+   "kind": "object",
+   "description": "a winding light-brown dirt path seen from above, narrowing into the distance",
+   "tags": [
+    "path",
+    "trail",
+    "way",
+    "road",
+    "winding",
+    "water",
+    "terrain",
+    "landscape"
+   ],
+   "anchor": "bottom",
+   "scale": 1.4,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "dirt-road",
+   "name": "dirt road",
+   "category": "water",
+   "kind": "object",
+   "description": "a straight brown dirt road with two wheel tracks",
+   "tags": [
+    "road",
+    "track",
+    "dirt",
+    "water",
+    "terrain",
+    "landscape"
+   ],
+   "anchor": "bottom",
+   "scale": 1.4,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "snowy-path",
+   "name": "snowy path",
+   "category": "water",
+   "kind": "object",
+   "description": "a winding white snowy path with blue edges",
+   "tags": [
+    "snow",
+    "winter",
+    "path",
+    "snowy",
+    "water",
+    "terrain",
+    "landscape"
+   ],
+   "anchor": "bottom",
+   "scale": 1.4,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "stepping-stones",
+   "name": "stepping stones",
+   "category": "water",
+   "kind": "object",
+   "description": "five round grey stepping stones in a row on a little blue water",
+   "tags": [
+    "stones",
+    "cross",
+    "river",
+    "stepping",
+    "water",
+    "terrain",
+    "landscape"
+   ],
+   "anchor": "bottom",
+   "scale": 1.4,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "little-house",
+   "name": "little house",
+   "category": "buildings",
+   "kind": "object",
+   "description": "a little house with a red roof, white walls, a blue door and one round window",
+   "tags": [
+    "home",
+    "house",
+    "cottage",
+    "little",
+    "building",
+    "place",
+    "destination"
+   ],
+   "anchor": "bottom",
+   "scale": 1.8,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "school",
+   "name": "school",
+   "category": "buildings",
+   "kind": "object",
+   "description": "a small school building with a red roof, a bell on top and a blue door",
+   "tags": [
+    "school",
+    "classroom",
+    "learn",
+    "building",
+    "place",
+    "destination"
+   ],
+   "anchor": "bottom",
+   "scale": 1.8,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "grandmothers-cottage",
+   "name": "grandmother's cottage",
+   "category": "buildings",
+   "kind": "object",
+   "description": "a cosy small cottage with a thatched yellow roof, a chimney and flower boxes",
+   "tags": [
+    "grandma",
+    "granny",
+    "cottage",
+    "house",
+    "grandmother's",
+    "building",
+    "place",
+    "destination"
+   ],
+   "anchor": "bottom",
+   "scale": 1.8,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "castle",
+   "name": "castle",
+   "category": "buildings",
+   "kind": "object",
+   "description": "a small fairy-tale castle with two round towers and red pointed roofs",
+   "tags": [
+    "palace",
+    "king",
+    "queen",
+    "princess",
+    "knight",
+    "castle",
+    "building",
+    "place",
+    "destination"
+   ],
+   "anchor": "bottom",
+   "scale": 1.8,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "treehouse",
+   "name": "treehouse",
+   "category": "buildings",
+   "kind": "object",
+   "description": "a little wooden treehouse sitting in a green tree with a rope ladder",
+   "tags": [
+    "tree",
+    "house",
+    "hideout",
+    "treehouse",
+    "building",
+    "place",
+    "destination"
+   ],
+   "anchor": "bottom",
+   "scale": 1.8,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "lighthouse",
+   "name": "lighthouse",
+   "category": "buildings",
+   "kind": "object",
+   "description": "a red and white striped lighthouse on a grey rock",
+   "tags": [
+    "sea",
+    "light",
+    "tower",
+    "lighthouse",
+    "building",
+    "place",
+    "destination"
+   ],
+   "anchor": "bottom",
+   "scale": 1.8,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "bakery",
+   "name": "bakery",
+   "category": "buildings",
+   "kind": "object",
+   "description": "a small bakery shop with a striped red and white awning and a loaf of bread sign shape (no text)",
+   "tags": [
+    "bread",
+    "cake",
+    "shop",
+    "baker",
+    "bakery",
+    "building",
+    "place",
+    "destination"
+   ],
+   "anchor": "bottom",
+   "scale": 1.8,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "library",
+   "name": "library",
+   "category": "buildings",
+   "kind": "object",
+   "description": "a small library building with columns and a blue door, a big book shape over the door (no text)",
+   "tags": [
+    "books",
+    "read",
+    "library",
+    "building",
+    "place",
+    "destination"
+   ],
+   "anchor": "bottom",
+   "scale": 1.8,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "wooden-cabin",
+   "name": "wooden cabin",
+   "category": "buildings",
+   "kind": "object",
+   "description": "a small brown log cabin with a chimney",
+   "tags": [
+    "cabin",
+    "hut",
+    "log",
+    "mountain",
+    "wooden",
+    "building",
+    "place",
+    "destination"
+   ],
+   "anchor": "bottom",
+   "scale": 1.8,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "playground",
+   "name": "playground",
+   "category": "buildings",
+   "kind": "object",
+   "description": "a small playground with a slide and a swing",
+   "tags": [
+    "slide",
+    "swing",
+    "play",
+    "park",
+    "playground",
+    "building",
+    "place",
+    "destination"
+   ],
+   "anchor": "bottom",
+   "scale": 1.8,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "campsite",
+   "name": "campsite",
+   "category": "buildings",
+   "kind": "object",
+   "description": "a small red tent with a little campfire next to it",
+   "tags": [
+    "tent",
+    "camp",
+    "campfire",
+    "fire",
+    "campsite",
+    "building",
+    "place",
+    "destination"
+   ],
+   "anchor": "bottom",
+   "scale": 1.8,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "sun",
+   "name": "sun",
+   "category": "weather",
+   "kind": "object",
+   "description": "a round yellow sun with short wobbly rays and a small smile",
+   "tags": [
+    "sunny",
+    "sunshine",
+    "day",
+    "sun",
+    "sky",
+    "weather"
+   ],
+   "anchor": "center",
+   "scale": 0.8,
+   "quality": "low",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "crescent-moon",
+   "name": "crescent moon",
+   "category": "weather",
+   "kind": "object",
+   "description": "a yellow crescent moon with a sleepy face",
+   "tags": [
+    "moon",
+    "night",
+    "crescent",
+    "sky",
+    "weather"
+   ],
+   "anchor": "center",
+   "scale": 0.8,
+   "quality": "low",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "full-moon",
+   "name": "full moon",
+   "category": "weather",
+   "kind": "object",
+   "description": "a round pale yellow full moon with a few grey craters",
+   "tags": [
+    "moon",
+    "night",
+    "full",
+    "sky",
+    "weather"
+   ],
+   "anchor": "center",
+   "scale": 0.8,
+   "quality": "low",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "stars",
+   "name": "stars",
+   "category": "weather",
+   "kind": "object",
+   "description": "a small group of three yellow five-pointed stars",
+   "tags": [
+    "star",
+    "night",
+    "sparkle",
+    "stars",
+    "sky",
+    "weather"
+   ],
+   "anchor": "center",
+   "scale": 0.8,
+   "quality": "low",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "shooting-star",
+   "name": "shooting star",
+   "category": "weather",
+   "kind": "object",
+   "description": "a yellow star with a short streaking tail",
+   "tags": [
+    "wish",
+    "comet",
+    "night",
+    "shooting",
+    "star",
+    "sky",
+    "weather"
+   ],
+   "anchor": "center",
+   "scale": 0.8,
+   "quality": "low",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "friendly-cloud",
+   "name": "friendly cloud",
+   "category": "weather",
+   "kind": "object",
+   "description": "a single fluffy white cloud with a small happy face",
+   "tags": [
+    "cloud",
+    "sky",
+    "happy",
+    "friendly",
+    "weather"
+   ],
+   "anchor": "center",
+   "scale": 0.8,
+   "quality": "low",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "sad-cloud",
+   "name": "sad cloud",
+   "category": "weather",
+   "kind": "object",
+   "description": "a single pale grey-blue cloud with a sad face and one small tear",
+   "tags": [
+    "cloud",
+    "sad",
+    "grey",
+    "sky",
+    "weather"
+   ],
+   "anchor": "center",
+   "scale": 0.8,
+   "quality": "low",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "angry-storm-cloud",
+   "name": "angry storm cloud",
+   "category": "weather",
+   "kind": "object",
+   "description": "a dark grey storm cloud with an angry face and a small yellow lightning bolt below",
+   "tags": [
+    "storm",
+    "thunder",
+    "angry",
+    "cloud",
+    "sky",
+    "weather"
+   ],
+   "anchor": "center",
+   "scale": 0.8,
+   "quality": "low",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "rain",
+   "name": "rain",
+   "category": "weather",
+   "kind": "object",
+   "description": "a small cloud with blue raindrops falling below",
+   "tags": [
+    "rain",
+    "rainy",
+    "drops",
+    "wet",
+    "sky",
+    "weather"
+   ],
+   "anchor": "center",
+   "scale": 0.8,
+   "quality": "low",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "snow",
+   "name": "snow",
+   "category": "weather",
+   "kind": "object",
+   "description": "a few white snowflakes falling",
+   "tags": [
+    "snow",
+    "snowflake",
+    "winter",
+    "cold",
+    "sky",
+    "weather"
+   ],
+   "anchor": "center",
+   "scale": 0.8,
+   "quality": "low",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "lightning",
+   "name": "lightning",
+   "category": "weather",
+   "kind": "object",
+   "description": "a single yellow zigzag lightning bolt",
+   "tags": [
+    "thunder",
+    "storm",
+    "bolt",
+    "lightning",
+    "sky",
+    "weather"
+   ],
+   "anchor": "center",
+   "scale": 0.8,
+   "quality": "low",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "rainbow",
+   "name": "rainbow",
+   "category": "weather",
+   "kind": "object",
+   "description": "a rainbow arc with red, yellow, green and blue bands ending in two small white clouds",
+   "tags": [
+    "rainbow",
+    "colors",
+    "sky",
+    "weather"
+   ],
+   "anchor": "center",
+   "scale": 0.8,
+   "quality": "low",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "wind",
+   "name": "wind",
+   "category": "weather",
+   "kind": "object",
+   "description": "three curly blue wind swirl lines",
+   "tags": [
+    "wind",
+    "windy",
+    "breeze",
+    "blow",
+    "sky",
+    "weather"
+   ],
+   "anchor": "center",
+   "scale": 0.8,
+   "quality": "low",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "fog",
+   "name": "fog",
+   "category": "weather",
+   "kind": "object",
+   "description": "a few soft white-grey horizontal fog bands",
+   "tags": [
+    "fog",
+    "mist",
+    "misty",
+    "sky",
+    "weather"
+   ],
+   "anchor": "center",
+   "scale": 0.8,
+   "quality": "low",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "wooden-boat",
+   "name": "wooden boat",
+   "category": "transport",
+   "kind": "object",
+   "description": "a small brown wooden rowing boat with two oars",
+   "tags": [
+    "boat",
+    "row",
+    "river",
+    "wooden",
+    "vehicle",
+    "travel",
+    "transport"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "paper-boat",
+   "name": "paper boat",
+   "category": "transport",
+   "kind": "object",
+   "description": "a folded white paper boat",
+   "tags": [
+    "boat",
+    "paper",
+    "origami",
+    "vehicle",
+    "travel",
+    "transport"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "sailboat",
+   "name": "sailboat",
+   "category": "transport",
+   "kind": "object",
+   "description": "a small sailboat with a white sail and a red hull",
+   "tags": [
+    "boat",
+    "sail",
+    "sea",
+    "sailboat",
+    "vehicle",
+    "travel",
+    "transport"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "bicycle",
+   "name": "bicycle",
+   "category": "transport",
+   "kind": "object",
+   "description": "a small red bicycle with blue wheels",
+   "tags": [
+    "bike",
+    "ride",
+    "cycle",
+    "bicycle",
+    "vehicle",
+    "travel",
+    "transport"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "scooter",
+   "name": "scooter",
+   "category": "transport",
+   "kind": "object",
+   "description": "a small blue kick scooter",
+   "tags": [
+    "scooter",
+    "ride",
+    "vehicle",
+    "travel",
+    "transport"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "train",
+   "name": "train",
+   "category": "transport",
+   "kind": "object",
+   "description": "a little red steam train engine with one blue carriage",
+   "tags": [
+    "train",
+    "locomotive",
+    "rail",
+    "vehicle",
+    "travel",
+    "transport"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "rocket",
+   "name": "rocket",
+   "category": "transport",
+   "kind": "object",
+   "description": "a red and white rocket with a round blue window and small flames at the bottom",
+   "tags": [
+    "rocket",
+    "space",
+    "spaceship",
+    "fly",
+    "moon",
+    "vehicle",
+    "travel",
+    "transport"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "hot-air-balloon",
+   "name": "hot air balloon",
+   "category": "transport",
+   "kind": "object",
+   "description": "a hot air balloon with red and yellow stripes and a brown basket",
+   "tags": [
+    "balloon",
+    "fly",
+    "sky",
+    "hot",
+    "air",
+    "vehicle",
+    "travel",
+    "transport"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "submarine",
+   "name": "submarine",
+   "category": "transport",
+   "kind": "object",
+   "description": "a round yellow submarine with portholes and a periscope",
+   "tags": [
+    "submarine",
+    "underwater",
+    "sea",
+    "vehicle",
+    "travel",
+    "transport"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "flying-carpet",
+   "name": "flying carpet",
+   "category": "transport",
+   "kind": "object",
+   "description": "a red flying carpet with a blue pattern border and little tassels",
+   "tags": [
+    "carpet",
+    "magic",
+    "fly",
+    "flying",
+    "vehicle",
+    "travel",
+    "transport"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "magical-wings",
+   "name": "magical wings",
+   "category": "transport",
+   "kind": "object",
+   "description": "a pair of white feathery wings with a few yellow sparkles",
+   "tags": [
+    "wings",
+    "fly",
+    "magic",
+    "angel",
+    "magical",
+    "vehicle",
+    "travel",
+    "transport"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "car",
+   "name": "car",
+   "category": "transport",
+   "kind": "object",
+   "description": "a small round red car with blue wheels",
+   "tags": [
+    "car",
+    "drive",
+    "auto",
+    "vehicle",
+    "travel",
+    "transport"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "little-airplane",
+   "name": "little airplane",
+   "category": "transport",
+   "kind": "object",
+   "description": "a little propeller airplane, red with blue wings",
+   "tags": [
+    "airplane",
+    "plane",
+    "fly",
+    "jet",
+    "little",
+    "vehicle",
+    "travel",
+    "transport"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "wooden-bridge",
+   "name": "wooden bridge",
+   "category": "tools",
+   "kind": "object",
+   "description": "a small arched wooden plank bridge with rope railings, seen from the side",
+   "tags": [
+    "bridge",
+    "cross",
+    "river",
+    "planks",
+    "wooden",
+    "tool",
+    "object"
+   ],
+   "anchor": "bottom",
+   "scale": 0.8,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "stone-bridge",
+   "name": "stone bridge",
+   "category": "tools",
+   "kind": "object",
+   "description": "a small grey stone arch bridge seen from the side",
+   "tags": [
+    "bridge",
+    "cross",
+    "river",
+    "stone",
+    "tool",
+    "object"
+   ],
+   "anchor": "bottom",
+   "scale": 0.8,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "ladder",
+   "name": "ladder",
+   "category": "tools",
+   "kind": "object",
+   "description": "a brown wooden ladder standing upright",
+   "tags": [
+    "ladder",
+    "climb",
+    "up",
+    "tool",
+    "object"
+   ],
+   "anchor": "bottom",
+   "scale": 0.8,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "rope",
+   "name": "rope",
+   "category": "tools",
+   "kind": "object",
+   "description": "a coiled brown rope",
+   "tags": [
+    "rope",
+    "tie",
+    "climb",
+    "tool",
+    "object"
+   ],
+   "anchor": "bottom",
+   "scale": 0.8,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "umbrella",
+   "name": "umbrella",
+   "category": "tools",
+   "kind": "object",
+   "description": "an open red umbrella like the one in the reference, without the bear",
+   "tags": [
+    "umbrella",
+    "rain",
+    "tool",
+    "object"
+   ],
+   "anchor": "bottom",
+   "scale": 0.8,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "flashlight",
+   "name": "flashlight",
+   "category": "tools",
+   "kind": "object",
+   "description": "a blue flashlight with a short yellow beam",
+   "tags": [
+    "torch",
+    "flashlight",
+    "light",
+    "dark",
+    "tool",
+    "object"
+   ],
+   "anchor": "bottom",
+   "scale": 0.8,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "telescope",
+   "name": "telescope",
+   "category": "tools",
+   "kind": "object",
+   "description": "a brass-yellow telescope on a small tripod",
+   "tags": [
+    "telescope",
+    "stars",
+    "look",
+    "tool",
+    "object"
+   ],
+   "anchor": "bottom",
+   "scale": 0.8,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "magic-wand",
+   "name": "magic wand",
+   "category": "tools",
+   "kind": "object",
+   "description": "a black magic wand with a white tip and yellow sparkles",
+   "tags": [
+    "wand",
+    "magic",
+    "spell",
+    "tool",
+    "object"
+   ],
+   "anchor": "bottom",
+   "scale": 0.8,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "shovel",
+   "name": "shovel",
+   "category": "tools",
+   "kind": "object",
+   "description": "a small garden shovel with a red handle",
+   "tags": [
+    "shovel",
+    "spade",
+    "dig",
+    "tool",
+    "object"
+   ],
+   "anchor": "bottom",
+   "scale": 0.8,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "key",
+   "name": "key",
+   "category": "tools",
+   "kind": "object",
+   "description": "a big old-fashioned yellow key",
+   "tags": [
+    "key",
+    "unlock",
+    "door",
+    "tool",
+    "object"
+   ],
+   "anchor": "bottom",
+   "scale": 0.8,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "door",
+   "name": "door",
+   "category": "tools",
+   "kind": "object",
+   "description": "a standalone blue wooden door with a round handle, slightly open",
+   "tags": [
+    "door",
+    "enter",
+    "open",
+    "tool",
+    "object"
+   ],
+   "anchor": "bottom",
+   "scale": 0.8,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "fence",
+   "name": "fence",
+   "category": "tools",
+   "kind": "object",
+   "description": "a short white wooden picket fence",
+   "tags": [
+    "fence",
+    "garden",
+    "tool",
+    "object"
+   ],
+   "anchor": "bottom",
+   "scale": 0.8,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "backpack",
+   "name": "backpack",
+   "category": "tools",
+   "kind": "object",
+   "description": "a red backpack with blue straps",
+   "tags": [
+    "backpack",
+    "bag",
+    "school",
+    "tool",
+    "object"
+   ],
+   "anchor": "bottom",
+   "scale": 0.8,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "treasure-chest",
+   "name": "treasure chest",
+   "category": "tools",
+   "kind": "object",
+   "description": "a brown wooden treasure chest, lid open, with yellow coins inside",
+   "tags": [
+    "treasure",
+    "chest",
+    "gold",
+    "pirate",
+    "tool",
+    "object"
+   ],
+   "anchor": "bottom",
+   "scale": 0.8,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "basket",
+   "name": "basket",
+   "category": "tools",
+   "kind": "object",
+   "description": "a brown woven picnic basket with a red cloth",
+   "tags": [
+    "basket",
+    "picnic",
+    "tool",
+    "object"
+   ],
+   "anchor": "bottom",
+   "scale": 0.8,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "scarf",
+   "name": "scarf",
+   "category": "tools",
+   "kind": "object",
+   "description": "a red knitted scarf with fringes like the bear's scarf",
+   "tags": [
+    "scarf",
+    "warm",
+    "winter",
+    "tool",
+    "object"
+   ],
+   "anchor": "bottom",
+   "scale": 0.8,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "hat",
+   "name": "hat",
+   "category": "tools",
+   "kind": "object",
+   "description": "a blue woolly hat with a red pompom",
+   "tags": [
+    "hat",
+    "cap",
+    "winter",
+    "tool",
+    "object"
+   ],
+   "anchor": "bottom",
+   "scale": 0.8,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "little-bird",
+   "name": "little bird",
+   "category": "animals",
+   "kind": "character",
+   "description": "a little round bird, red body, white belly, tiny dot eye, small yellow beak, standing",
+   "tags": [
+    "bird",
+    "robin",
+    "fly",
+    "tweet",
+    "little",
+    "animal",
+    "friend",
+    "character"
+   ],
+   "anchor": "bottom",
+   "scale": 0.6,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "rabbit",
+   "name": "rabbit",
+   "category": "animals",
+   "kind": "character",
+   "description": "a white rabbit with long ears and a pink nose, sitting",
+   "tags": [
+    "rabbit",
+    "bunny",
+    "hare",
+    "animal",
+    "friend",
+    "character"
+   ],
+   "anchor": "bottom",
+   "scale": 0.6,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "mouse",
+   "name": "mouse",
+   "category": "animals",
+   "kind": "character",
+   "description": "a small grey mouse with big round ears and a long tail",
+   "tags": [
+    "mouse",
+    "mice",
+    "animal",
+    "friend",
+    "character"
+   ],
+   "anchor": "bottom",
+   "scale": 0.6,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "fox",
+   "name": "fox",
+   "category": "animals",
+   "kind": "character",
+   "description": "a red-orange fox with a white-tipped tail, sitting",
+   "tags": [
+    "fox",
+    "animal",
+    "friend",
+    "character"
+   ],
+   "anchor": "bottom",
+   "scale": 0.6,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "owl",
+   "name": "owl",
+   "category": "animals",
+   "kind": "character",
+   "description": "a round brown owl with big white eye circles and dot eyes",
+   "tags": [
+    "owl",
+    "night",
+    "wise",
+    "animal",
+    "friend",
+    "character"
+   ],
+   "anchor": "bottom",
+   "scale": 0.6,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "frog",
+   "name": "frog",
+   "category": "animals",
+   "kind": "character",
+   "description": "a green frog sitting, wide smile",
+   "tags": [
+    "frog",
+    "toad",
+    "pond",
+    "animal",
+    "friend",
+    "character"
+   ],
+   "anchor": "bottom",
+   "scale": 0.6,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "turtle",
+   "name": "turtle",
+   "category": "animals",
+   "kind": "character",
+   "description": "a turtle with a green shell and yellow-green skin",
+   "tags": [
+    "turtle",
+    "tortoise",
+    "slow",
+    "animal",
+    "friend",
+    "character"
+   ],
+   "anchor": "bottom",
+   "scale": 0.6,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "butterfly",
+   "name": "butterfly",
+   "category": "animals",
+   "kind": "character",
+   "description": "a butterfly with red and blue wings",
+   "tags": [
+    "butterfly",
+    "insect",
+    "animal",
+    "friend",
+    "character"
+   ],
+   "anchor": "bottom",
+   "scale": 0.6,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "whale",
+   "name": "whale",
+   "category": "animals",
+   "kind": "character",
+   "description": "a friendly blue whale with a little water spout",
+   "tags": [
+    "whale",
+    "sea",
+    "ocean",
+    "animal",
+    "friend",
+    "character"
+   ],
+   "anchor": "bottom",
+   "scale": 0.6,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "friendly-dragon",
+   "name": "friendly dragon",
+   "category": "animals",
+   "kind": "character",
+   "description": "a small friendly green dragon with tiny wings and a round belly",
+   "tags": [
+    "dragon",
+    "magic",
+    "monster",
+    "friendly",
+    "animal",
+    "friend",
+    "character"
+   ],
+   "anchor": "bottom",
+   "scale": 0.6,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "cat",
+   "name": "cat",
+   "category": "animals",
+   "kind": "character",
+   "description": "a white cat with a black tail tip, sitting",
+   "tags": [
+    "cat",
+    "kitty",
+    "kitten",
+    "animal",
+    "friend",
+    "character"
+   ],
+   "anchor": "bottom",
+   "scale": 0.6,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "dog",
+   "name": "dog",
+   "category": "animals",
+   "kind": "character",
+   "description": "a small brown and white dog with floppy ears, sitting",
+   "tags": [
+    "dog",
+    "puppy",
+    "animal",
+    "friend",
+    "character"
+   ],
+   "anchor": "bottom",
+   "scale": 0.6,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "squirrel",
+   "name": "squirrel",
+   "category": "animals",
+   "kind": "character",
+   "description": "a red-brown squirrel with a big curly tail holding a nut",
+   "tags": [
+    "squirrel",
+    "nut",
+    "animal",
+    "friend",
+    "character"
+   ],
+   "anchor": "bottom",
+   "scale": 0.6,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "hedgehog",
+   "name": "hedgehog",
+   "category": "animals",
+   "kind": "character",
+   "description": "a little brown hedgehog with a spiky back",
+   "tags": [
+    "hedgehog",
+    "spiky",
+    "animal",
+    "friend",
+    "character"
+   ],
+   "anchor": "bottom",
+   "scale": 0.6,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "magic-portal",
+   "name": "magic portal",
+   "category": "magic",
+   "kind": "object",
+   "description": "a round swirling blue portal ring with yellow sparkles, standing upright",
+   "tags": [
+    "portal",
+    "door",
+    "gate",
+    "teleport",
+    "magic",
+    "magical",
+    "fantasy"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "enchanted-tree",
+   "name": "enchanted tree",
+   "category": "magic",
+   "kind": "object",
+   "description": "a curly twisted tree with blue leaves and small yellow sparkles",
+   "tags": [
+    "tree",
+    "enchanted",
+    "magic",
+    "magical",
+    "fantasy"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "glowing-star",
+   "name": "glowing star",
+   "category": "magic",
+   "kind": "object",
+   "description": "a big yellow star with short wobbly glow lines around it (lines, not a gradient glow)",
+   "tags": [
+    "star",
+    "glow",
+    "wish",
+    "glowing",
+    "magic",
+    "magical",
+    "fantasy"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "giant-mushroom",
+   "name": "giant mushroom",
+   "category": "magic",
+   "kind": "object",
+   "description": "a huge red mushroom with white spots, tall stem with a tiny door",
+   "tags": [
+    "mushroom",
+    "giant",
+    "house",
+    "magic",
+    "magical",
+    "fantasy"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "floating-island",
+   "name": "floating island",
+   "category": "magic",
+   "kind": "object",
+   "description": "a small floating island of earth with grass and a tree on top, rocky underside",
+   "tags": [
+    "island",
+    "float",
+    "sky",
+    "floating",
+    "magic",
+    "magical",
+    "fantasy"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "magical-sparkles",
+   "name": "magical sparkles",
+   "category": "magic",
+   "kind": "object",
+   "description": "a small cluster of yellow and blue sparkle stars",
+   "tags": [
+    "sparkles",
+    "glitter",
+    "magic",
+    "magical",
+    "fantasy"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "mysterious-egg",
+   "name": "mysterious egg",
+   "category": "magic",
+   "kind": "object",
+   "description": "a big white egg with blue spots and a small crack",
+   "tags": [
+    "egg",
+    "hatch",
+    "dragon",
+    "mysterious",
+    "magic",
+    "magical",
+    "fantasy"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "magic-potion",
+   "name": "magic potion",
+   "category": "magic",
+   "kind": "object",
+   "description": "a round glass bottle with green potion and a cork",
+   "tags": [
+    "potion",
+    "bottle",
+    "witch",
+    "magic",
+    "magical",
+    "fantasy"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "musical-instrument",
+   "name": "musical instrument",
+   "category": "magic",
+   "kind": "object",
+   "description": "a small red and yellow toy drum with two drumsticks",
+   "tags": [
+    "music",
+    "drum",
+    "instrument",
+    "sound",
+    "musical",
+    "magic",
+    "magical",
+    "fantasy"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "birthday-cake",
+   "name": "birthday cake",
+   "category": "everyday",
+   "kind": "object",
+   "description": "a round birthday cake, white icing, red cherries, three candles",
+   "tags": [
+    "cake",
+    "birthday",
+    "party",
+    "object",
+    "home",
+    "everyday"
+   ],
+   "anchor": "bottom",
+   "scale": 0.5,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "candle",
+   "name": "candle",
+   "category": "everyday",
+   "kind": "object",
+   "description": "a single red candle with a yellow flame",
+   "tags": [
+    "candle",
+    "light",
+    "flame",
+    "object",
+    "home",
+    "everyday"
+   ],
+   "anchor": "bottom",
+   "scale": 0.5,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "gift-box",
+   "name": "gift box",
+   "category": "everyday",
+   "kind": "object",
+   "description": "a blue gift box with a red ribbon and bow",
+   "tags": [
+    "present",
+    "gift",
+    "birthday",
+    "box",
+    "object",
+    "home",
+    "everyday"
+   ],
+   "anchor": "bottom",
+   "scale": 0.5,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "balloon",
+   "name": "balloon",
+   "category": "everyday",
+   "kind": "object",
+   "description": "a single red balloon on a string",
+   "tags": [
+    "balloon",
+    "party",
+    "object",
+    "home",
+    "everyday"
+   ],
+   "anchor": "bottom",
+   "scale": 0.5,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "picnic-blanket",
+   "name": "picnic blanket",
+   "category": "everyday",
+   "kind": "object",
+   "description": "a red and white checked picnic blanket lying flat",
+   "tags": [
+    "picnic",
+    "blanket",
+    "object",
+    "home",
+    "everyday"
+   ],
+   "anchor": "bottom",
+   "scale": 0.5,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "book",
+   "name": "book",
+   "category": "everyday",
+   "kind": "object",
+   "description": "an open book with blank pages (no text)",
+   "tags": [
+    "book",
+    "read",
+    "story",
+    "object",
+    "home",
+    "everyday"
+   ],
+   "anchor": "bottom",
+   "scale": 0.5,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "school-desk",
+   "name": "school desk",
+   "category": "everyday",
+   "kind": "object",
+   "description": "a small wooden school desk",
+   "tags": [
+    "desk",
+    "school",
+    "table",
+    "object",
+    "home",
+    "everyday"
+   ],
+   "anchor": "bottom",
+   "scale": 0.5,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "chair",
+   "name": "chair",
+   "category": "everyday",
+   "kind": "object",
+   "description": "a small wooden chair",
+   "tags": [
+    "chair",
+    "seat",
+    "sit",
+    "object",
+    "home",
+    "everyday"
+   ],
+   "anchor": "bottom",
+   "scale": 0.5,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "bed",
+   "name": "bed",
+   "category": "everyday",
+   "kind": "object",
+   "description": "a small bed with a blue blanket and white pillow",
+   "tags": [
+    "bed",
+    "sleep",
+    "night",
+    "object",
+    "home",
+    "everyday"
+   ],
+   "anchor": "bottom",
+   "scale": 0.5,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "pillow",
+   "name": "pillow",
+   "category": "everyday",
+   "kind": "object",
+   "description": "a white pillow",
+   "tags": [
+    "pillow",
+    "sleep",
+    "object",
+    "home",
+    "everyday"
+   ],
+   "anchor": "bottom",
+   "scale": 0.5,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "cup",
+   "name": "cup",
+   "category": "everyday",
+   "kind": "object",
+   "description": "a blue cup with a little steam",
+   "tags": [
+    "cup",
+    "mug",
+    "drink",
+    "tea",
+    "object",
+    "home",
+    "everyday"
+   ],
+   "anchor": "bottom",
+   "scale": 0.5,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "apple",
+   "name": "apple",
+   "category": "everyday",
+   "kind": "object",
+   "description": "a single red apple with a green leaf",
+   "tags": [
+    "apple",
+    "fruit",
+    "food",
+    "object",
+    "home",
+    "everyday"
+   ],
+   "anchor": "bottom",
+   "scale": 0.5,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "sandwich",
+   "name": "sandwich",
+   "category": "everyday",
+   "kind": "object",
+   "description": "a sandwich with green lettuce and red tomato",
+   "tags": [
+    "sandwich",
+    "food",
+    "lunch",
+    "object",
+    "home",
+    "everyday"
+   ],
+   "anchor": "bottom",
+   "scale": 0.5,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "kite",
+   "name": "kite",
+   "category": "everyday",
+   "kind": "object",
+   "description": "a red and blue diamond kite with a wavy tail",
+   "tags": [
+    "kite",
+    "wind",
+    "fly",
+    "object",
+    "home",
+    "everyday"
+   ],
+   "anchor": "bottom",
+   "scale": 0.5,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "toy",
+   "name": "toy",
+   "category": "everyday",
+   "kind": "object",
+   "description": "a small red wind-up toy car with a key on top",
+   "tags": [
+    "toy",
+    "play",
+    "object",
+    "home",
+    "everyday"
+   ],
+   "anchor": "bottom",
+   "scale": 0.5,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent"
+  },
+  {
+   "id": "bear-standing",
+   "name": "bear standing",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, standing. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "standing"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent",
+   "model": "gpt-image-2.6-sunburst"
+  },
+  {
+   "id": "bear-walking",
+   "name": "bear walking",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, walking. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "walking"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent",
+   "model": "gpt-image-2.6-sunburst"
+  },
+  {
+   "id": "bear-running",
+   "name": "bear running",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, running. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "running"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent",
+   "model": "gpt-image-2.6-sunburst"
+  },
+  {
+   "id": "bear-jumping",
+   "name": "bear jumping",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, jumping. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "jumping"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent",
+   "model": "gpt-image-2.6-sunburst"
+  },
+  {
+   "id": "bear-sitting",
+   "name": "bear sitting",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, sitting. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "sitting"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent",
+   "model": "gpt-image-2.6-sunburst"
+  },
+  {
+   "id": "bear-sleeping",
+   "name": "bear sleeping",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, sleeping. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "sleeping"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent",
+   "model": "gpt-image-2.6-sunburst"
+  },
+  {
+   "id": "bear-waving",
+   "name": "bear waving",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, waving. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "waving"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent",
+   "model": "gpt-image-2.6-sunburst"
+  },
+  {
+   "id": "bear-laughing",
+   "name": "bear laughing",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, laughing. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "laughing"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent",
+   "model": "gpt-image-2.6-sunburst"
+  },
+  {
+   "id": "bear-surprised",
+   "name": "bear surprised",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, surprised. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "surprised"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent",
+   "model": "gpt-image-2.6-sunburst"
+  },
+  {
+   "id": "bear-sad",
+   "name": "bear sad",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, sad. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "sad"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent",
+   "model": "gpt-image-2.6-sunburst"
+  },
+  {
+   "id": "bear-thinking",
+   "name": "bear thinking",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, thinking. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "thinking"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent",
+   "model": "gpt-image-2.6-sunburst"
+  },
+  {
+   "id": "bear-holding-an-umbrella",
+   "name": "bear holding an umbrella",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, holding an umbrella. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "holding",
+    "an",
+    "umbrella"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent",
+   "model": "gpt-image-2.6-sunburst"
+  },
+  {
+   "id": "bear-flying",
+   "name": "bear flying",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, flying. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "flying"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent",
+   "model": "gpt-image-2.6-sunburst"
+  },
+  {
+   "id": "bear-swimming",
+   "name": "bear swimming",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, swimming. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "swimming"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent",
+   "model": "gpt-image-2.6-sunburst"
+  },
+  {
+   "id": "bear-carrying-an-object",
+   "name": "bear carrying an object",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, carrying an object. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "carrying",
+    "an",
+    "object"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent",
+   "model": "gpt-image-2.6-sunburst"
+  },
+  {
+   "id": "bear-climbing",
+   "name": "bear climbing",
+   "category": "bear",
+   "kind": "character",
+   "description": "the bear from the reference, climbing. Same character exactly: white body, large black oval nose, small black dot eyes, round ears with inner curve, red scarf with fringed ends, bright blue boots with navy soles. Same proportions and line style as the reference.",
+   "tags": [
+    "bear",
+    "hero",
+    "main character",
+    "climbing"
+   ],
+   "anchor": "bottom",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1024x1024",
+   "background": "transparent",
+   "model": "gpt-image-2.6-sunburst"
+  },
+  {
+   "id": "bg-sunny-countryside",
+   "name": "sunny countryside",
+   "category": "background",
+   "kind": "background",
+   "description": "a sunny countryside storybook background, landscape composition, a few simple flat layers (sky, distance, ground), lots of open negative space in the lower middle for characters, no characters, not too detailed",
+   "tags": [
+    "background",
+    "scene",
+    "place",
+    "sunny",
+    "countryside"
+   ],
+   "anchor": "center",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1536x1024",
+   "background": "opaque",
+   "model": "gpt-image-2.6-sunburst"
+  },
+  {
+   "id": "bg-rainy-countryside",
+   "name": "rainy countryside",
+   "category": "background",
+   "kind": "background",
+   "description": "a rainy countryside storybook background, landscape composition, a few simple flat layers (sky, distance, ground), lots of open negative space in the lower middle for characters, no characters, not too detailed",
+   "tags": [
+    "background",
+    "scene",
+    "place",
+    "rainy",
+    "countryside"
+   ],
+   "anchor": "center",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1536x1024",
+   "background": "opaque",
+   "model": "gpt-image-2.6-sunburst"
+  },
+  {
+   "id": "bg-nighttime-countryside",
+   "name": "nighttime countryside",
+   "category": "background",
+   "kind": "background",
+   "description": "a nighttime countryside storybook background, landscape composition, a few simple flat layers (sky, distance, ground), lots of open negative space in the lower middle for characters, no characters, not too detailed",
+   "tags": [
+    "background",
+    "scene",
+    "place",
+    "nighttime",
+    "countryside"
+   ],
+   "anchor": "center",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1536x1024",
+   "background": "opaque",
+   "model": "gpt-image-2.6-sunburst"
+  },
+  {
+   "id": "bg-mountain-landscape",
+   "name": "mountain landscape",
+   "category": "background",
+   "kind": "background",
+   "description": "a mountain landscape storybook background, landscape composition, a few simple flat layers (sky, distance, ground), lots of open negative space in the lower middle for characters, no characters, not too detailed",
+   "tags": [
+    "background",
+    "scene",
+    "place",
+    "mountain",
+    "landscape"
+   ],
+   "anchor": "center",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1536x1024",
+   "background": "opaque",
+   "model": "gpt-image-2.6-sunburst"
+  },
+  {
+   "id": "bg-woodland-path",
+   "name": "woodland path",
+   "category": "background",
+   "kind": "background",
+   "description": "a woodland path storybook background, landscape composition, a few simple flat layers (sky, distance, ground), lots of open negative space in the lower middle for characters, no characters, not too detailed",
+   "tags": [
+    "background",
+    "scene",
+    "place",
+    "woodland",
+    "path"
+   ],
+   "anchor": "center",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1536x1024",
+   "background": "opaque",
+   "model": "gpt-image-2.6-sunburst"
+  },
+  {
+   "id": "bg-school-exterior",
+   "name": "school exterior",
+   "category": "background",
+   "kind": "background",
+   "description": "a school exterior storybook background, landscape composition, a few simple flat layers (sky, distance, ground), lots of open negative space in the lower middle for characters, no characters, not too detailed",
+   "tags": [
+    "background",
+    "scene",
+    "place",
+    "school",
+    "exterior"
+   ],
+   "anchor": "center",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1536x1024",
+   "background": "opaque",
+   "model": "gpt-image-2.6-sunburst"
+  },
+  {
+   "id": "bg-classroom",
+   "name": "classroom",
+   "category": "background",
+   "kind": "background",
+   "description": "a classroom storybook background, landscape composition, a few simple flat layers (sky, distance, ground), lots of open negative space in the lower middle for characters, no characters, not too detailed",
+   "tags": [
+    "background",
+    "scene",
+    "place",
+    "classroom"
+   ],
+   "anchor": "center",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1536x1024",
+   "background": "opaque",
+   "model": "gpt-image-2.6-sunburst"
+  },
+  {
+   "id": "bg-bedroom",
+   "name": "bedroom",
+   "category": "background",
+   "kind": "background",
+   "description": "a bedroom storybook background, landscape composition, a few simple flat layers (sky, distance, ground), lots of open negative space in the lower middle for characters, no characters, not too detailed",
+   "tags": [
+    "background",
+    "scene",
+    "place",
+    "bedroom"
+   ],
+   "anchor": "center",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1536x1024",
+   "background": "opaque",
+   "model": "gpt-image-2.6-sunburst"
+  },
+  {
+   "id": "bg-snowy-landscape",
+   "name": "snowy landscape",
+   "category": "background",
+   "kind": "background",
+   "description": "a snowy landscape storybook background, landscape composition, a few simple flat layers (sky, distance, ground), lots of open negative space in the lower middle for characters, no characters, not too detailed",
+   "tags": [
+    "background",
+    "scene",
+    "place",
+    "snowy",
+    "landscape"
+   ],
+   "anchor": "center",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1536x1024",
+   "background": "opaque",
+   "model": "gpt-image-2.6-sunburst"
+  },
+  {
+   "id": "bg-seaside",
+   "name": "seaside",
+   "category": "background",
+   "kind": "background",
+   "description": "a seaside storybook background, landscape composition, a few simple flat layers (sky, distance, ground), lots of open negative space in the lower middle for characters, no characters, not too detailed",
+   "tags": [
+    "background",
+    "scene",
+    "place",
+    "seaside"
+   ],
+   "anchor": "center",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1536x1024",
+   "background": "opaque",
+   "model": "gpt-image-2.6-sunburst"
+  },
+  {
+   "id": "bg-underwater-world",
+   "name": "underwater world",
+   "category": "background",
+   "kind": "background",
+   "description": "a underwater world storybook background, landscape composition, a few simple flat layers (sky, distance, ground), lots of open negative space in the lower middle for characters, no characters, not too detailed",
+   "tags": [
+    "background",
+    "scene",
+    "place",
+    "underwater",
+    "world"
+   ],
+   "anchor": "center",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1536x1024",
+   "background": "opaque",
+   "model": "gpt-image-2.6-sunburst"
+  },
+  {
+   "id": "bg-starry-outer-space",
+   "name": "starry outer space",
+   "category": "background",
+   "kind": "background",
+   "description": "a starry outer space storybook background, landscape composition, a few simple flat layers (sky, distance, ground), lots of open negative space in the lower middle for characters, no characters, not too detailed",
+   "tags": [
+    "background",
+    "scene",
+    "place",
+    "starry",
+    "outer",
+    "space"
+   ],
+   "anchor": "center",
+   "scale": 1,
+   "quality": "medium",
+   "size": "1536x1024",
+   "background": "opaque",
+   "model": "gpt-image-2.6-sunburst"
+  }
+ ]
+}

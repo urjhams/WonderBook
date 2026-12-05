@@ -42,9 +42,47 @@ async function mintSession(res, which) {
 
 function send(res, code, obj) { res.writeHead(code, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(obj)); }
 
+// ---- Illustrations: review gallery API + runtime lookup (key stays server-side, see illustrations/gen.mjs) ----
+const ILL = await import('./illustrations/gen.mjs');
+const jobs = new Map();   // id -> { status, asset?, error? }
+const body = req => new Promise(r => { let s = ''; req.on('data', c => s += c); req.on('end', () => { try { r(JSON.parse(s || '{}')); } catch { r({}); } }); });
+function startJob(item, opts) {
+  const id = 'job-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), j = { id, status: 'drawing', name: item.name };
+  jobs.set(id, j);
+  ILL.generate(item, opts).then(a => Object.assign(j, { status: 'done', asset: a })).catch(e => Object.assign(j, { status: 'error', error: e.message }));
+  return j;
+}
+async function illustrations(req, res, url) {
+  const r = url.pathname.slice('/api/illustrations/'.length);
+  try {
+    if (r === 'state') {
+      const c = ILL.config(), L = ILL.ledger(), S = ILL.spec();
+      return send(res, 200, { manifest: ILL.manifest(), ledger: { spentUSD: L.spentUSD, requests: L.requests, log: L.log.slice(-40) },
+        config: { model: c.model, models: c.models, quality: c.quality, budgetUSD: c.budgetUSD, maxRequests: c.maxRequests },
+        tests: S.tests, spec: S.assets.map(a => ({ id: a.id, name: a.name, category: a.category })), sheets: S.sheets });
+    }
+    if (r === 'status' && req.method === 'POST') { const b = await body(req); return send(res, 200, ILL.setStatus(b.id, b.status)); }
+    if (r === 'generate' && req.method === 'POST') {   // review gallery: regenerate a spec item, optionally with another model/quality
+      const b = await body(req), S = ILL.spec(), item = S.assets.find(a => a.id === b.specId);
+      if (!item) return send(res, 404, { error: 'unknown spec id' });
+      if (b.model && !ILL.config().models.includes(b.model)) return send(res, 400, { error: 'model not in config.models' });
+      return send(res, 202, startJob(item, { model: b.model, quality: b.quality, force: !!b.force }));
+    }
+    if (r === 'find' && req.method === 'POST') {       // story engine: approved asset first, else draw a new one in the background
+      const b = await body(req), hit = ILL.findAsset(b.text || '');
+      if (hit) return send(res, 200, { status: 'found', asset: hit });
+      if (!b.generate) return send(res, 200, { status: 'missing' });
+      return send(res, 202, startJob(ILL.adhocItem(b.text), {}));
+    }
+    if (r === 'job') { const j = jobs.get(url.searchParams.get('id')); return j ? send(res, 200, j) : send(res, 404, { error: 'unknown job' }); }
+    send(res, 404, { error: 'unknown route' });
+  } catch (e) { send(res, 400, { error: e.message }); }
+}
+
 http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
   if (url.pathname === '/session' && req.method === 'POST') return mintSession(res, url.searchParams.get('model'));
+  if (url.pathname.startsWith('/api/illustrations/')) return illustrations(req, res, url);
   let p = decodeURIComponent(url.pathname); if (p.endsWith('/')) p += 'index.html';
   const file = path.normalize(path.join(ROOT, p));
   if (!file.startsWith(ROOT) || HIDDEN.test(p)) { res.writeHead(404); return res.end('Not found'); }
