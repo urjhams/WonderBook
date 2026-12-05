@@ -12,6 +12,7 @@ import { tracePhoto, traceImage } from '../vectorise';
 import { styleOf, isDrawing, PENCIL, type BookStyle } from './style';
 import { estimateMs, words } from '../narrate';
 
+const DEBUG = new URLSearchParams(location.search).has('debug');
 type Slot = 'hero' | 'setting' | 'left' | 'right' | 'sky' | 'ground';
 const SLOTS: Slot[] = ['hero', 'setting', 'left', 'right', 'sky', 'ground'];
 const ARC = ['the beginning', 'the problem', 'trying', 'trying again', 'the solution', 'the ending'];
@@ -133,7 +134,9 @@ function Studio({ onExit }: { onExit: () => void }) {
     clientTools: tools,
     onMessage: ({ message, role }) => {
       const text = message.trim();
+      if (DEBUG) console.info('[conv]', role, JSON.stringify(text));
       if (role === 'user') {
+        if (!/[a-z0-9]/i.test(text)) return; // silence or noise transcribed as "...": not a turn
         // voice: the parent's spoken seed or idea arrives as a transcript
         if (!pagesRef.current.length) newPage(text, false);
         else if (cards || ownIdea) newPage(text, false);
