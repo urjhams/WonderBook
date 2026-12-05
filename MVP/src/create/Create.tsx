@@ -161,7 +161,7 @@ function Studio({ onExit }: { onExit: () => void }) {
     rec.current.beats.push({ input, text: '', draws: [], choices: null, end: false });
     if (b === 1) composeStoryMusic(input, () => mounted.current); // text to music: a lullaby for this story
     if (replayRef.current) { pickRef.current?.(input); return; }
-    conv.sendContextualUpdate(`Beat ${b} of ${LAST}: ${ARC[b - 1]}.` + (b === 1 && fixed.current.hero?.key === 'my-hero' ? ' The child drew the main character themselves; it is already on the page. Do not draw a hero.' : ''));
+    conv.sendContextualUpdate(`Beat ${b} of ${LAST}: ${ARC[b - 1]}.` + (b === 1 && (fixed.current.hero?.key === 'my-hero' || fixed.current.hero?.key === 'photo-hero') ? ' The main character comes from the child\'s own picture and is already on the page. Do not draw a hero; give it a name and start the story where the child says.' : ''));
     if (send) conv.sendUserMessage(input);
   }
 
@@ -205,8 +205,7 @@ function Studio({ onExit }: { onExit: () => void }) {
     setError('');
     rec.current = { seed, beats: [] };
     if (photo?.svg && (photo.kind === 'photo' || drawingIsHero)) {
-      fixed.current.hero = { key: 'photo-hero', slot: 'hero', prompt: 'photo', svg: photo.svg, duration: DRAW_MS.hero };
-      seed = (seed || 'the toy in our photo') + ' (the hero is already drawn from our photo, so do not draw the hero)';
+      fixed.current.hero = { key: 'photo-hero', slot: 'hero', prompt: "the child's picture", svg: photo.svg, duration: DRAW_MS.hero };
     }
     if (!navigator.onLine) return replay(seed).catch(e => setError(String(e)));
     try {
@@ -265,11 +264,10 @@ function Studio({ onExit }: { onExit: () => void }) {
     <main className={'describe-scene ' + styleClass(bookStyle)} style={styleVars(bookStyle)}>
       <BackButton onClick={() => { if (conv.status === 'connected') conv.endSession(); setStep('choose'); }} />
       <div className="setting-page">
-        <Drawing id="wunderbuch-setting" duration={2600} className="layer setting" />
+        {!photo && <Drawing id="wunderbuch-setting" duration={2600} className="layer setting" />}{/* a picture start begins on a blank page: the storyteller draws the place the child names */}
         {heroSvg && <Drawing id="my-hero" source={heroSvg} duration={1400} delay={1800} className="layer hero" />}
         {!heroSvg && pictureHero && <Drawing key={pictureHero.length} id="picture-hero" source={pictureHero} duration={1800} delay={600} className="layer hero" />}
         {photo && !photo.svg && <div className="layer hero"><Thinking /></div>}
-        {photo && <img className="source-photo" src={photo.url} alt="your picture" />}
         <h1 className="scene-title">{heroSvg || pictureHero ? 'Where does it happen?' : photo?.kind === 'drawing' ? 'Your drawing sets the style. Where does it happen?' : 'Describe your setting'}</h1>
       </div>
       {photo?.kind === 'drawing' && <label className="note picture-hero-toggle"><input type="checkbox" checked={drawingIsHero} onChange={e => setDrawingIsHero(e.target.checked)} /> use my drawing as the hero too</label>}
@@ -338,7 +336,6 @@ function Studio({ onExit }: { onExit: () => void }) {
         }} />)}
         {page.effects.map(e => <EffectLayer key={e} kind={e} />)}
         {burst && <Burst key={burst.n} kind={burst.kind} />}
-        {photo && page.beat === 1 && <img className="source-photo" src={photo.url} alt="the photo this hero came from" />}
       </div>
       <p className="caption narrator" aria-live="polite">
         {page.text ? words(page.text).map((w, i) => <span key={i} className={i === word ? 'now' : i < word ? 'said' : 'todo'}>{w} </span>) : <span className="pencil-wait"><Thinking /><span className="todo">the storyteller is thinking…</span></span>}
