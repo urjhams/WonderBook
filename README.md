@@ -12,12 +12,13 @@ XDesign Hackathon Berlin, 5 Dec 2026. An interactive picture book that parent an
 ```sh
 cd MVP
 npm install
-echo "ELEVENLABS_API_KEY=..." > .env     # keys stay on the server, never in the browser
+cp .env.example .env                     # then fill in ELEVENLABS_API_KEY (keys stay on the server)
 npm run server                           # API on :8787
 npm run dev                              # app on http://localhost:5173
 ```
 
 ## Run the prototype (MVP2)
 ```sh
-cd MVP2 && node server.mjs               # http://localhost:4173/?director=elevenlabs
+cd MVP2 && cp .env.example .env          # fill in OPENAI_API_KEY and/or ELEVENLABS_API_KEY
+node server.mjs                          # http://localhost:4173/?director=elevenlabs
 ```
