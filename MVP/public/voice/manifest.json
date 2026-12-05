@@ -1,0 +1,658 @@
+{
+ "narrator|Dimi discovers a mysterious glowing light behind a mountain.": {
+  "file": "99c5d919834413a9.mp3",
+  "words": [
+   0,
+   480,
+   1040,
+   1160,
+   2000,
+   2480,
+   2880,
+   3280,
+   3360
+  ],
+  "ms": 4160
+ },
+ "dimi|Where did the moon go? How should we look for it?": {
+  "file": "7b8ba57798300849.mp3",
+  "words": [
+   0,
+   320,
+   440,
+   640,
+   1040,
+   1760,
+   2000,
+   2160,
+   2320,
+   2480,
+   2760
+  ],
+  "ms": 3200
+ },
+ "dimi|I can see every single star... but where is the moon? Wait, what's that?": {
+  "file": "faef34c3895baad9.mp3",
+  "words": [
+   0,
+   240,
+   400,
+   960,
+   1280,
+   1680,
+   2960,
+   3440,
+   3680,
+   3800,
+   3920,
+   4920,
+   5440,
+   5760
+  ],
+  "ms": 6160
+ },
+ "narrator|Once upon a time, Dimi looked outside his window and noticed something strange. The moon was gone!": {
+  "file": "06dec0502a4116d4.mp3",
+  "words": [
+   0,
+   400,
+   640,
+   720,
+   1600,
+   2000,
+   2240,
+   2720,
+   2880,
+   3440,
+   3840,
+   4160,
+   4640,
+   5840,
+   6160,
+   6440,
+   6640
+  ],
+  "ms": 7360
+ },
+ "narrator|Dimi looked through a telescope,": {
+  "file": "12c4b161bcab7296.mp3",
+  "words": [
+   0,
+   560,
+   800,
+   1000,
+   1120
+  ],
+  "ms": 2000
+ },
+ "dimi|Mister Owl says he saw something shiny fly over the hills!": {
+  "file": "ffb97ad0301b0ac2.mp3",
+  "words": [
+   0,
+   480,
+   880,
+   1200,
+   1320,
+   1680,
+   2000,
+   2560,
+   2920,
+   3080,
+   3200
+  ],
+  "ms": 4000
+ },
+ "narrator|Dimi asked a wise old owl,": {
+  "file": "047025893a7e9487.mp3",
+  "words": [
+   0,
+   560,
+   960,
+   1120,
+   1600,
+   1920
+  ],
+  "ms": 2720
+ },
+ "narrator|Dimi flew up in a balloon,": {
+  "file": "121e02d3ad869242.mp3",
+  "words": [
+   0,
+   560,
+   880,
+   1040,
+   1160,
+   1280
+  ],
+  "ms": 2080
+ },
+ "dimi|Up, up, up we go! I can see so far from here!": {
+  "file": "bacc1b873f7d5b3d.mp3",
+  "words": [
+   0,
+   400,
+   800,
+   1040,
+   1200,
+   2000,
+   2160,
+   2320,
+   2640,
+   3040,
+   3360,
+   3600
+  ],
+  "ms": 4240
+ },
+ "narrator|Dimi searched with a flashlight,": {
+  "file": "9ef8a36f0b702e93.mp3",
+  "words": [
+   0,
+   640,
+   1000,
+   1120,
+   1360
+  ],
+  "ms": 2080
+ },
+ "dimi|Click! Let's shine our light into every dark corner.": {
+  "file": "4e42b7bda7309208.mp3",
+  "words": [
+   0,
+   880,
+   1200,
+   1520,
+   1680,
+   2000,
+   2400,
+   2880,
+   3200
+  ],
+  "ms": 4000
+ },
+ "dimi|Look! Something is glowing behind that mountain. How should we get there?": {
+  "file": "44b5d411ebc2ebce.mp3",
+  "words": [
+   0,
+   880,
+   1200,
+   1440,
+   1840,
+   2160,
+   2400,
+   3360,
+   3600,
+   3720,
+   3840,
+   4080
+  ],
+  "ms": 4640
+ },
+ "narrator|Dimi followed the strange glow across the sleepy hills, all the way to a tall, dark mountain.": {
+  "file": "6c04075587c84cb5.mp3",
+  "words": [
+   0,
+   600,
+   880,
+   1160,
+   1600,
+   2080,
+   2480,
+   2720,
+   3040,
+   3840,
+   4160,
+   4400,
+   4600,
+   4720,
+   4880,
+   5640,
+   5920
+  ],
+  "ms": 6720
+ },
+ "narrator|Dimi reaches the mountaintop and discovers the moon trapped inside a giant cloud.": {
+  "file": "49279d81ebc28eed.mp3",
+  "words": [
+   0,
+   480,
+   960,
+   1040,
+   1920,
+   2080,
+   2680,
+   2880,
+   3360,
+   3760,
+   4160,
+   4320,
+   4800
+  ],
+  "ms": 5600
+ },
+ "narrator|climbed a very tall ladder,": {
+  "file": "03bf48057f7526fa.mp3",
+  "words": [
+   0,
+   480,
+   720,
+   1120,
+   1520
+  ],
+  "ms": 2320
+ },
+ "dimi|One step, two steps... a hundred steps! Almost there!": {
+  "file": "190ceaf45f8987d3.mp3",
+  "words": [
+   0,
+   240,
+   1280,
+   1600,
+   2640,
+   2800,
+   3200,
+   4080,
+   4480
+  ],
+  "ms": 5200
+ },
+ "dimi|Three, two, one... whoooosh!": {
+  "file": "308c6d9d7bdac24c.mp3",
+  "words": [
+   0,
+   960,
+   1920,
+   2880
+  ],
+  "ms": 3840
+ },
+ "narrator|zoomed off in a rocket,": {
+  "file": "f24006c3cd207fa5.mp3",
+  "words": [
+   0,
+   560,
+   800,
+   920,
+   1040
+  ],
+  "ms": 1840
+ },
+ "narrator|flew on magical wings,": {
+  "file": "e3d6de505e064d19.mp3",
+  "words": [
+   0,
+   480,
+   800,
+   1360
+  ],
+  "ms": 2080
+ },
+ "dimi|Look, I'm flying! Hold on tight!": {
+  "file": "2ceb12e4abd12256.mp3",
+  "words": [
+   0,
+   680,
+   920,
+   1840,
+   2160,
+   2320
+  ],
+  "ms": 3120
+ },
+ "narrator|rode a little train,": {
+  "file": "aeab24a5bbff2381.mp3",
+  "words": [
+   0,
+   480,
+   680,
+   880
+  ],
+  "ms": 1760
+ },
+ "dimi|Choo choo! All aboard the mountain train!": {
+  "file": "966f46e24b88b4fb.mp3",
+  "words": [
+   0,
+   400,
+   1520,
+   1760,
+   2120,
+   2320,
+   2720
+  ],
+  "ms": 3600
+ },
+ "dimi|Oh no! The moon is stuck! How can we help?": {
+  "file": "21fbbbfaf5c87fcf.mp3",
+  "words": [
+   0,
+   400,
+   1040,
+   1200,
+   1440,
+   1680,
+   2560,
+   2800,
+   2960,
+   3120
+  ],
+  "ms": 3760
+ },
+ "narrator|At the very top, a big grey cloud was hugging the moon so tightly that it could not shine.": {
+  "file": "f404e6adc5343bbf.mp3",
+  "words": [
+   0,
+   240,
+   400,
+   720,
+   1360,
+   1640,
+   1840,
+   2160,
+   2680,
+   2880,
+   3200,
+   3480,
+   3800,
+   4000,
+   4720,
+   4880,
+   5040,
+   5200,
+   5520
+  ],
+  "ms": 6240
+ },
+ "narrator|The moon is freed, and the entire world lights up.": {
+  "file": "7fadb3396e8ab401.mp3",
+  "words": [
+   0,
+   240,
+   560,
+   800,
+   1600,
+   1720,
+   1840,
+   2560,
+   3040,
+   3440
+  ],
+  "ms": 3920
+ },
+ "dimi|Tickle, tickle! Hee hee, the cloud is giggling!": {
+  "file": "6fe40d9aa98df020.mp3",
+  "words": [
+   0,
+   440,
+   1280,
+   1560,
+   2080,
+   2240,
+   2680,
+   2880
+  ],
+  "ms": 3840
+ },
+ "narrator|tickled the cloud with a feather,": {
+  "file": "912caa950c98771b.mp3",
+  "words": [
+   0,
+   440,
+   560,
+   1040,
+   1200,
+   1360
+  ],
+  "ms": 2080
+ },
+ "narrator|waved a magic wand,": {
+  "file": "46946bbbd153f5c8.mp3",
+  "words": [
+   0,
+   520,
+   720,
+   1120
+  ],
+  "ms": 1920
+ },
+ "dimi|Abracadabra, cloud, please let the moon go!": {
+  "file": "fa0f3a63b109511c.mp3",
+  "words": [
+   0,
+   1520,
+   2200,
+   2480,
+   2640,
+   2880,
+   3200
+  ],
+  "ms": 3760
+ },
+ "dimi|Whoosh! Swish! Off you go, big grey cloud!": {
+  "file": "2f05c6ce2935b355.mp3",
+  "words": [
+   0,
+   960,
+   1920,
+   2240,
+   2440,
+   2800,
+   3040,
+   3280
+  ],
+  "ms": 4160
+ },
+ "narrator|blew the cloud away with a fan,": {
+  "file": "0909bf45ffd7a54f.mp3",
+  "words": [
+   0,
+   400,
+   560,
+   880,
+   1360,
+   1480,
+   1600
+  ],
+  "ms": 2400
+ },
+ "narrator|sang the cloud a gentle song,": {
+  "file": "16c7f6df2f0a81a6.mp3",
+  "words": [
+   0,
+   440,
+   560,
+   1120,
+   1280,
+   1840
+  ],
+  "ms": 2480
+ },
+ "dimi|La la laaa... the cloud is getting soft and sleepy.": {
+  "file": "e01a4df1f7b26210.mp3",
+  "words": [
+   0,
+   240,
+   400,
+   2000,
+   2280,
+   2560,
+   2720,
+   3120,
+   3600,
+   3760
+  ],
+  "ms": 4640
+ },
+ "dimi|We did it! The moon is back! How should we celebrate?": {
+  "file": "2b8e0999e6f27f2a.mp3",
+  "words": [
+   0,
+   400,
+   640,
+   1120,
+   1280,
+   1600,
+   2000,
+   2640,
+   2880,
+   3000,
+   3200
+  ],
+  "ms": 4080
+ },
+ "narrator|The moon floated back up into the sky, round and bright and happy.": {
+  "file": "0e453f0f62a27272.mp3",
+  "words": [
+   0,
+   320,
+   640,
+   1120,
+   1360,
+   1640,
+   1800,
+   1920,
+   2800,
+   3360,
+   3600,
+   4160,
+   4320
+  ],
+  "ms": 5040
+ },
+ "dimi|Boom! Pop! Sparkles everywhere!": {
+  "file": "a5658dd104360877.mp3",
+  "words": [
+   0,
+   880,
+   1680,
+   2560
+  ],
+  "ms": 3600
+ },
+ "narrator|And the moon smiled down on Dimi all night long.": {
+  "file": "5f1deeec89aaca59.mp3",
+  "words": [
+   0,
+   200,
+   320,
+   800,
+   1360,
+   1680,
+   1840,
+   2480,
+   2720,
+   3040
+  ],
+  "ms": 3680
+ },
+ "narrator|and lit magical fireworks.": {
+  "file": "45ab0ce68c2d5371.mp3",
+  "words": [
+   0,
+   320,
+   720,
+   1360
+  ],
+  "ms": 2400
+ },
+ "narrator|and danced with the stars.": {
+  "file": "7cb44513b8024a67.mp3",
+  "words": [
+   0,
+   280,
+   800,
+   920,
+   1040
+  ],
+  "ms": 2000
+ },
+ "dimi|Twirl with me, little stars!": {
+  "file": "6ebdfee7f095a686.mp3",
+  "words": [
+   0,
+   480,
+   720,
+   1200,
+   1440
+  ],
+  "ms": 2400
+ },
+ "narrator|and had a moonlight picnic.": {
+  "file": "1f75ad2a4962602d.mp3",
+  "words": [
+   0,
+   320,
+   440,
+   560,
+   1120
+  ],
+  "ms": 1920
+ },
+ "dimi|One moon-cake for you, and one moon-cake for me!": {
+  "file": "519c66966ee9a818.mp3",
+  "words": [
+   0,
+   320,
+   800,
+   960,
+   1720,
+   2000,
+   2240,
+   2720,
+   2880
+  ],
+  "ms": 3360
+ },
+ "narrator|and went home to dream.": {
+  "file": "dc01700f6f26fb71.mp3",
+  "words": [
+   0,
+   360,
+   560,
+   960,
+   1360
+  ],
+  "ms": 1920
+ },
+ "dimi|Goodnight, moon. Goodnight, sky.": {
+  "file": "175c9784dd300c78.mp3",
+  "words": [
+   0,
+   480,
+   1440,
+   2160
+  ],
+  "ms": 2720
+ },
+ "narrator|The end.": {
+  "file": "8d667d08152b5ee9.mp3",
+  "words": [
+   0,
+   320
+  ],
+  "ms": 1040
+ },
+ "narrator|And that night, thanks to Dimi and his imaginative little friend, the moon shone brighter than ever.": {
+  "file": "884fbff77d7f1038.mp3",
+  "words": [
+   0,
+   360,
+   640,
+   1120,
+   1440,
+   1600,
+   2080,
+   2240,
+   2520,
+   3160,
+   3360,
+   4240,
+   4400,
+   4800,
+   5200,
+   5760,
+   6000
+  ],
+  "ms": 6560
+ }
+}

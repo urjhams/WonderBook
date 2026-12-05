@@ -29,8 +29,37 @@ function pickVoice() {
   return vs.find(v => /Samantha|Karen|Moira|Daniel/.test(v.name)) ?? vs[0];
 }
 
+// ElevenLabs narration baked by scripts/bake-voice.mjs (public/voice): real voices + word timestamps, works offline.
+type Baked = { file: string; words: number[]; ms: number };
+let baked: Record<string, Baked> = {};
+const bakedReady = fetch('/voice/manifest.json').then(r => (r.ok ? r.json() : {})).then(m => { baked = m; }, () => {});
+let current: HTMLAudioElement | null = null;
+/** Stop the baked voice right away (sound toggled off). */
+export function hush() { current?.pause(); }
+
+function playBaked(b: Baked, onWord: (i: number) => void, signal: AbortSignal): Promise<boolean> {
+  return new Promise(resolve => {
+    const a = new Audio('/voice/' + b.file); a.playbackRate = SPEED; current = a;
+    const timers: number[] = []; let done = false;
+    const finish = (ok: boolean) => { if (done) return; done = true; timers.forEach(clearTimeout); signal.removeEventListener('abort', abort); a.pause(); if (current === a) current = null; resolve(ok); };
+    const abort = () => finish(true);
+    signal.addEventListener('abort', abort);
+    a.onplaying = () => { if (timers.length) return; const t0 = a.currentTime * 1000; b.words.forEach((at, i) => timers.push(window.setTimeout(() => !done && onWord(i), Math.max(0, at - t0) / SPEED))); };
+    a.onended = () => { onWord(b.words.length); window.setTimeout(() => finish(true), 250 / SPEED); };
+    a.onpause = () => { if (!done && !a.ended) finish(true); }; // sound switched off mid-line: move on
+    a.onerror = () => finish(false);
+    a.play().catch(() => finish(false));
+    timers.push(window.setTimeout(() => finish(true), (b.ms * 2 + 4000) / SPEED)); // safety net
+  });
+}
+
 /** Speaks one line (browser voice if enabled, else silent timer) and reports the current word index. */
 export async function narrate(line: Line, onWord: (i: number) => void, signal: AbortSignal, voice: boolean): Promise<void> {
+  if (voice) {
+    await bakedReady;
+    const b = baked[line.speaker + '|' + line.text];
+    if (b && !signal.aborted && await playBaked(b, onWord, signal)) return;
+  }
   voice = voice && !!tts;
   if (voice) await voicesReady;
   return new Promise(resolve => {

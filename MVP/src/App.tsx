@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import storyData from './story.json';
 import { Drawing } from './Drawing';
-import { estimateMs, narrate, tts, words, type Line } from './narrate';
+import { estimateMs, hush, narrate, tts, words, type Line } from './narrate';
 import { Lab } from './Lab';
 import { Create } from './create/Create';
 import { Logo } from './Logo';
@@ -27,7 +27,7 @@ export default function App() {
 function Book({ onCreate }: { onCreate: () => void }) {
   const [phase, setPhase] = useState<Phase>('cover');
   const [run, setRun] = useState(0);
-  const [voice, setVoice] = useState(!!tts && !new URLSearchParams(location.search).has('mute'));
+  const [voice, setVoice] = useState(!new URLSearchParams(location.search).has('mute'));
   const voiceRef = useRef(voice); voiceRef.current = voice;
   const [layers, setLayers] = useState<Layer[]>([]);
   const [caption, setCaption] = useState<Caption | null>(null);
@@ -89,7 +89,7 @@ function Book({ onCreate }: { onCreate: () => void }) {
     return () => ctl.abort();
   }, [run]);
 
-  const start = () => { tts?.cancel(); setRun(r => r + 1); };
+  const start = () => { tts?.cancel(); hush(); setRun(r => r + 1); };
 
   if (phase === 'cover') return <Cover onRead={start} onCreate={onCreate} toggle={<Toggle voice={voice} setVoice={setVoice} />} />;
 
@@ -122,7 +122,7 @@ function Book({ onCreate }: { onCreate: () => void }) {
 
 /** Big sound button, top right (iPad thumb reach): clearly ON (yellow, sound waves) or OFF (grey, crossed). */
 function Toggle({ voice, setVoice }: { voice: boolean; setVoice: (v: boolean) => void }) {
-  return <Volume on={voice} set={v => { setVoice(v); if (!v) tts?.cancel(); }} />;
+  return <Volume on={voice} set={v => { setVoice(v); if (!v) { tts?.cancel(); hush(); } }} />;
 }
 export function Volume({ on, set }: { on: boolean; set: (v: boolean) => void }) {
   return (

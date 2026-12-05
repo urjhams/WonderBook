@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "check:art": "node scripts/check-art.mjs",
     "preview": "vite preview",
+    "voice:bake": "node --env-file=.env scripts/bake-voice.mjs",
     "agent:create": "node --env-file=.env scripts/create-agent.mjs",
     "agent:update": "node --env-file=.env scripts/create-agent.mjs --update"
   },
