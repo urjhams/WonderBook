@@ -1,0 +1,26 @@
+{
+  "name": "dimi-missing-moon",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "server": "node --env-file-if-exists=.env server/index.mjs",
+    "build": "tsc --noEmit && vite build",
+    "check:art": "node scripts/check-art.mjs",
+    "preview": "vite preview",
+    "agent:create": "node --env-file=.env scripts/create-agent.mjs",
+    "agent:update": "node --env-file=.env scripts/create-agent.mjs --update"
+  },
+  "dependencies": {
+    "@elevenlabs/react": "^1.25.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

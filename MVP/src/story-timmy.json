@@ -1,0 +1,316 @@
+{
+ "title": "Timmy and the Lost Rainbow",
+ "hero": "timmy",
+ "scenes": [
+  {
+   "id": "village",
+   "gray": true,
+   "background": "t/bg-sunny-countryside.png",
+   "dimi": "t/bear-surprised.png",
+   "scenery": "t/little-house.png",
+   "narration": "Once upon a time, in a little village between two rolling hills, there lived a curious little bear named Timmy. One morning, Timmy stepped outside and discovered something very strange. All the colors were gone!",
+   "lines": [
+    {
+     "text": "Oh no! My scarf isn't red anymore! My boots aren't blue, and even the flowers have lost their colors!",
+     "speaker": "timmy"
+    },
+    {
+     "text": "The rainbow must be missing. Will you help me find it?",
+     "speaker": "timmy"
+    }
+   ],
+   "question": "How should we look for the rainbow?",
+   "outcome": "",
+   "options": [
+    {
+     "id": "t/butterfly.svg",
+     "label": "Follow a butterfly",
+     "hero": "t/bear-walking.png",
+     "reaction": "Ooh! A little butterfly! And look, it still has a tiny bit of color. Let's follow it!",
+     "outcome": "The little butterfly led Timmy through the village and toward a mysterious cave across a wide river.",
+     "recap": "Today, Timmy followed a magical butterfly to a mysterious cave."
+    },
+    {
+     "id": "t/map.svg",
+     "label": "Use a treasure map",
+     "hero": "t/bear-walking.png",
+     "reaction": "A treasure map! I love treasure hunts. Let's see where this takes us!",
+     "outcome": "The map showed Timmy a mysterious cave on the other side of a wide river.",
+     "recap": "Today, Timmy followed a treasure map to a mysterious cave."
+    },
+    {
+     "id": "t/telescope.png",
+     "label": "Look through a telescope",
+     "hero": "t/bear-thinking.png",
+     "reaction": "Let's look far, far away. Hmm... wait! I can see something colorful!",
+     "outcome": "Through his telescope, Timmy spotted a tiny rainbow-colored light coming from a cave across a wide river.",
+     "recap": "Today, Timmy looked through a telescope and spotted a mysterious cave."
+    },
+    {
+     "id": "t/little-bird.png",
+     "label": "Ask a little bird",
+     "hero": "t/bear-waving.png",
+     "reaction": "Hello, little bird! Have you seen our rainbow?",
+     "lines": [
+      {
+       "text": "Tweet, tweet! I saw something colorful near the old cave, just across the river!",
+       "speaker": "bird"
+      },
+      {
+       "text": "Thank you, little bird! Come on, let's go!",
+       "speaker": "timmy"
+      }
+     ],
+     "outcome": "And so, with the little bird's help, Timmy found his way toward the mysterious cave.",
+     "recap": "Today, Timmy asked a little bird the way to a mysterious cave."
+    }
+   ]
+  },
+  {
+   "id": "river",
+   "gray": true,
+   "background": "t/bg-river.svg",
+   "dimi": "t/bear-standing.png",
+   "narration": "Before long, Timmy reached a wide river. The mysterious cave was just on the other side.",
+   "lines": [
+    {
+     "text": "Oh dear! That's a very wide river. My little legs will never jump that far!",
+     "speaker": "timmy"
+    }
+   ],
+   "question": "How should we get across?",
+   "outcome": "",
+   "options": [
+    {
+     "id": "t/wooden-boat.png",
+     "label": "Wooden boat",
+     "hero": "t/bear-waving.png",
+     "reaction": "A boat! Captain Timmy is ready to sail! All aboard!",
+     "outcome": "Captain Timmy sailed all the way across the river in his little boat.",
+     "recap": "He sailed across a wide river in a little wooden boat"
+    },
+    {
+     "id": "t/wooden-bridge.png",
+     "label": "Wooden bridge",
+     "hero": "t/bear-walking.png",
+     "reaction": "A bridge! That's a wonderful idea. One step, two steps, three steps!",
+     "outcome": "Step by step, Timmy crossed the little wooden bridge and reached the other side.",
+     "recap": "He crossed a wide river over a little wooden bridge"
+    },
+    {
+     "id": "t/turtle.png",
+     "label": "Friendly turtle",
+     "hero": "t/bear-waving.png",
+     "reaction": "Hello, Mister Turtle! Would you help us cross the river?",
+     "lines": [
+      {
+       "text": "Of course, little bear. Hop onto my shell!",
+       "speaker": "turtle"
+      },
+      {
+       "text": "Thank you! This is the best river taxi ever!",
+       "speaker": "timmy"
+      }
+     ],
+     "outcome": "The friendly turtle carried Timmy safely across the river.",
+     "recap": "He crossed a wide river on the back of a friendly turtle"
+    },
+    {
+     "id": "t/stepping-stones.png",
+     "label": "Stepping stones",
+     "hero": "t/bear-jumping.png",
+     "reaction": "Magical stepping stones! Hop, hop, hop! Here we go!",
+     "outcome": "With a hop, a skip and one final jump, Timmy landed safely on the other side.",
+     "recap": "He hopped across a wide river on magical stepping stones"
+    }
+   ]
+  },
+  {
+   "id": "cave",
+   "background": "t/bg-cave-dark.svg",
+   "dimi": "t/bear-thinking.png",
+   "narration": "Timmy finally reached the mysterious cave. But inside, everything was dark.",
+   "lines": [
+    {
+     "text": "Hello? Is anybody there?",
+     "speaker": "timmy"
+    },
+    {
+     "text": "I can't see a thing!",
+     "speaker": "timmy"
+    }
+   ],
+   "question": "What could help us light up the cave?",
+   "outcome": "",
+   "outcomeBg": "t/bg-cave-lit.svg",
+   "options": [
+    {
+     "id": "t/flashlight.png",
+     "label": "Flashlight",
+     "reaction": "A flashlight! Click! Now we can see where we're going!",
+     "outcome": "The little flashlight guided Timmy deeper into the cave.",
+     "recap": "and used a flashlight to light up the darkness."
+    },
+    {
+     "id": "t/fireflies.svg",
+     "label": "Glowing fireflies",
+     "reaction": "Hello, little fireflies! Could you show us the way?",
+     "outcome": "The magical fireflies danced through the darkness, lighting up the path ahead.",
+     "recap": "and followed glowing fireflies through the darkness."
+    },
+    {
+     "id": "t/glowing-star.png",
+     "label": "A little star",
+     "reaction": "A star! Will you shine a little light for us?",
+     "lines": [
+      {
+       "text": "Of course, Timmy! That's what stars do best!",
+       "speaker": "star"
+      }
+     ],
+     "outcome": "The little star floated above Timmy, guiding him through the cave.",
+     "recap": "and used a little star to light up the darkness."
+    },
+    {
+     "id": "t/magic-wand.png",
+     "label": "Magic wand",
+     "reaction": "A magic wand! Let's try a spell. Abracadabra, let there be light!",
+     "outcome": "With a little magic, the dark cave became bright enough to explore.",
+     "recap": "and lit up the darkness with a magic wand."
+    }
+   ]
+  },
+  {
+   "id": "dragon",
+   "background": "t/bg-cave-lit.svg",
+   "dimi": "t/bear-standing.png",
+   "scenery": "t/friendly-dragon.png",
+   "extra": "t/rainbow.png",
+   "narration": "And there, deep inside the cave, sat a little dragon. He was holding the missing rainbow close to his chest.",
+   "lines": [
+    {
+     "text": "We found it! That's our rainbow!",
+     "speaker": "timmy"
+    },
+    {
+     "text": "Hello, little dragon. Why did you take the rainbow?",
+     "speaker": "timmy"
+    },
+    {
+     "text": "I was feeling lonely. Everything in my cave was so dark and boring. I just wanted something beautiful to make me smile.",
+     "speaker": "dragon"
+    },
+    {
+     "text": "Oh... I understand. But everyone outside misses their colors too.",
+     "speaker": "timmy"
+    },
+    {
+     "text": "Maybe we can make our new friend happy without keeping the rainbow here.",
+     "speaker": "timmy"
+    }
+   ],
+   "question": "What should we do?",
+   "outcome": "",
+   "options": [
+    {
+     "id": "t/painting.svg",
+     "label": "Paint a picture",
+     "reaction": "Let's make you a beautiful picture! You can keep it forever.",
+     "lines": [
+      {
+       "text": "Wow! You made this just for me? I love it!",
+       "speaker": "dragon"
+      }
+     ],
+     "outcome": "Timmy painted a beautiful picture, and the little dragon finally smiled.",
+     "recap": "Inside the cave, he met a lonely dragon and painted him a beautiful picture."
+    },
+    {
+     "id": "t/adhoc-song.png",
+     "label": "Sing a happy song",
+     "hero": "t/bear-laughing.png",
+     "reaction": "Let's sing together! La, la, la! Even dragons can dance!",
+     "lines": [
+      {
+       "text": "Hehehe! I haven't danced in such a long time!",
+       "speaker": "dragon"
+      }
+     ],
+     "outcome": "Together, they sang and danced until the little dragon forgot all about being lonely.",
+     "recap": "Inside the cave, he met a lonely dragon and sang him a happy song."
+    },
+    {
+     "id": "t/flowers.png",
+     "label": "Give magical flowers",
+     "reaction": "Look! These flowers can brighten up your little home.",
+     "lines": [
+      {
+       "text": "They're beautiful! Now my cave doesn't feel so gloomy anymore!",
+       "speaker": "dragon"
+      }
+     ],
+     "outcome": "The beautiful flowers brought a little color and happiness into the dragon's home.",
+     "recap": "Inside the cave, he met a lonely dragon and gave him magical flowers."
+    },
+    {
+     "id": "t/ball.svg",
+     "label": "Invite him to play",
+     "hero": "t/bear-jumping.png",
+     "reaction": "You don't need to stay here all alone. Would you like to come and play with us?",
+     "lines": [
+      {
+       "text": "Really? You want to be my friend?",
+       "speaker": "dragon"
+      },
+      {
+       "text": "Of course! Adventures are always better with friends!",
+       "speaker": "timmy"
+      }
+     ],
+     "outcome": "And just like that, the little dragon had found a new friend.",
+     "recap": "Inside the cave, he met a lonely dragon and invited him to play."
+    }
+   ]
+  }
+ ],
+ "ending": {
+  "background": "t/bg-sunny-countryside.png",
+  "dimi": "t/bear-jumping.png",
+  "scenery": "t/friendly-dragon.png",
+  "extra": "t/rainbow.png",
+  "pre": [
+   {
+    "text": "Thank you for making me happy, Timmy. I think it's time for the rainbow to go home.",
+    "speaker": "dragon"
+   },
+   {
+    "text": "Really? Hooray! We did it!",
+    "speaker": "timmy"
+   }
+  ],
+  "intro": [
+   {
+    "text": "The rainbow floated back into the sky, and something wonderful happened.",
+    "speaker": "narrator"
+   },
+   {
+    "text": "The trees became green, the sky became blue, and every little flower got its colors back.",
+    "speaker": "narrator"
+   },
+   {
+    "text": "Timmy's favorite scarf was red again, and his boots were bright blue. But the most wonderful thing of all was that Timmy had made a new friend.",
+    "speaker": "narrator"
+   },
+   {
+    "text": "We didn't just find the rainbow. We made someone's world a little brighter!",
+    "speaker": "timmy"
+   },
+   {
+    "text": "Thank you for imagining with me!",
+    "speaker": "timmy"
+   }
+  ],
+  "line": "Together, they returned the rainbow to the sky and brought all the colors back to the village. And that was the wonderful adventure you imagined together.",
+  "theEnd": "The end."
+ }
+}

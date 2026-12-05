@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"><rect width="800" height="500" fill="#23233a"/>
+<circle cx="640" cy="330" r="150" fill="#ff8ac4" opacity=".16"/><circle cx="640" cy="330" r="90" fill="#ffc61a" opacity=".2"/>
+<g stroke="#0b0b14" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-10 -10 H810 V70 Q700 130 600 80 T400 96 T200 70 T-10 120 Z" fill="#34344f"/>
+<path d="M150 82 l22 70 l24 -74 M470 96 l18 56 l22 -58 M640 86 l14 40 l18 -44" fill="#34344f"/>
+<path d="M-10 420 Q200 390 400 410 T810 400 V510 H-10 Z" fill="#3d3d5c"/>
+<path d="M60 430 q30 -40 70 -4 q20 22 -6 34 h-60 q-24 -8 -4 -30 Z M690 440 q26 -34 60 -2 q16 20 -6 30 h-50 q-22 -8 -4 -28 Z" fill="#4a4a6c"/></g></svg>
