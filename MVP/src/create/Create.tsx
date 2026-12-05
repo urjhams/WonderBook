@@ -249,7 +249,7 @@ function Studio({ onExit }: { onExit: () => void }) {
   return (
     <main className={'reader create ' + styleClass(bookStyle)} style={styleVars(bookStyle)}>
       <nav className="corner">{replaying && <span className="beat">offline replay ·</span>}<span className="beat">page {page.beat} of {LAST}</span> <button onClick={() => { if (conv.status === 'connected') conv.endSession(); onExit(); }}>Leave</button></nav>
-      <div className="stage turn" key={page.beat}>
+      <div className="stage turn create-stage" key={page.beat}>
         {page.layers.map(l => <Actor key={l.key} layer={l} act={page.acts[l.slot]} onTap={() => {
           setBurst(b => ({ kind: l.slot === 'hero' ? 'hearts' : 'sparkles', n: (b?.n ?? 0) + 1 }));
           if (conv.status === 'connected') conv.sendContextualUpdate(`The child tapped the ${l.slot === 'hero' ? 'hero' : l.prompt.split(/[,.]/)[0]} on the page.`);
@@ -297,7 +297,7 @@ function CreateBook({ pages, photo, again }: { pages: Page[]; photo?: string; ag
       <div className="pages">
         {pages.map(p => (
           <figure className="page" key={p.beat}>
-            <div className="stage small">
+            <div className="stage small create-stage">
               {p.layers.filter(l => l.svg).map(l => <Drawing key={l.key} id={l.key} source={l.svg!} instant className={'layer ' + l.slot} />)}
               {p.effects.map(e => <EffectLayer key={e} kind={e} />)}
               {photo && p.beat === 1 && <img className="source-photo" src={photo} alt="the photo this hero came from" />}
