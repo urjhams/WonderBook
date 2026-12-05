@@ -27,6 +27,7 @@ ws.onmessage = m => {
     if (tool_name === 'draw') cur.draws.push(parameters);
     if (tool_name === 'show_choices') cur.choices = parameters.options;
     if (tool_name === 'end_story') cur.end = true;
+    if (tool_name === 'effect' || tool_name === 'animate') (cur.fx ??= []).push(tool_name + ':' + (parameters.kind || parameters.target + '/' + parameters.action));
     send({ type: 'client_tool_result', tool_call_id, result: 'ok', is_error: false }); settle();
   }
 };
@@ -44,6 +45,6 @@ for (const b of beats) {
   if (b.beat < 6 && b.choices?.length !== 4) issues.push(`beat ${b.beat}: choices ${b.choices?.length ?? 'missing'}`);
   if (b.beat === 6 && !b.end) issues.push('beat 6: no end_story');
 }
-for (const b of beats) console.log(`\n#${b.beat} > ${b.input}\n  says: ${b.lines.join(' ')}\n  draw: ${b.draws.map(d => d.slot + ':' + d.id + ' (' + d.image_prompt + ')').join(' | ')}\n  choices: ${(b.choices || []).map(c => c.label).join(' / ')}${b.end ? '\n  END' : ''}`);
+for (const b of beats) console.log(`\n#${b.beat} > ${b.input}\n  says: ${b.lines.join(' ')}\n  draw: ${b.draws.map(d => d.slot + ':' + d.id + ' (' + d.image_prompt + ')').join(' | ')}\n  fx: ${(b.fx || []).join(' ')}\n  choices: ${(b.choices || []).map(c => c.label).join(' / ')}${b.end ? '\n  END' : ''}`);
 console.log('\nISSUES:', issues.length ? issues.join('; ') : 'none');
 process.exit(0);

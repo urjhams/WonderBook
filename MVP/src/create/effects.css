@@ -1,0 +1,100 @@
+/* Pencil ambience + hero actions for Create mode (see effects.tsx). transform/opacity only. */
+.fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; mix-blend-mode: multiply; animation: fx-in 1s ease-out both; }
+.fx svg { width: 100%; height: 100%; display: block; }
+.fx g { transform-box: view-box; transform-origin: 0 0; }
+.fx > svg > g { stroke-opacity: .78; }
+.fx-rain > svg > g { stroke-opacity: .5; stroke-width: 1.6; }
+.fx-wind > svg > g { stroke-opacity: .55; }
+.fx-fireflies { mix-blend-mode: normal; }
+@keyframes fx-in { from { opacity: 0; } }
+
+.fx-fall, .fx-rise, .fx-sweep, .fx-wander, .fx-twinkle, .fx-pop { animation-iteration-count: infinite; animation-timing-function: linear; }
+/* --y = the particle's resting y in its own units, so every particle crosses the whole stage */
+@keyframes fx-fall {
+  from { transform: translate(0, calc(-1px * var(--y) - 40px)); }
+  to { transform: translate(var(--dx, 0px), calc(540px - 1px * var(--y))); }
+}
+.fx-fall { animation-name: fx-fall; }
+@keyframes fx-rise {
+  0% { transform: translate(0, 60px); opacity: 0; }
+  12% { opacity: 1; }
+  75% { opacity: .9; }
+  100% { transform: translate(0, calc(-1px * var(--y) * .85)); opacity: 0; }
+}
+.fx-rise { animation-name: fx-rise; animation-timing-function: ease-out; }
+.fx-sway { animation: fx-sway 3s ease-in-out infinite alternate; }
+@keyframes fx-sway { from { transform: translateX(-10px); } to { transform: translateX(10px); } }
+.fx-tumble { animation: fx-tumble 4s linear infinite; }
+@keyframes fx-tumble { 0% { transform: rotate(0) translateX(-8px); } 50% { transform: rotate(180deg) translateX(8px); } 100% { transform: rotate(360deg) translateX(-8px); } }
+.fx-twinkle { animation-name: fx-twinkle; animation-direction: alternate; animation-timing-function: ease-in-out; }
+@keyframes fx-twinkle { from { transform: scale(.55) rotate(-8deg); opacity: .35; } to { transform: scale(1.1) rotate(8deg); opacity: 1; } }
+.fx-pop { animation-name: fx-pop; animation-timing-function: ease-out; }
+@keyframes fx-pop { 0%, 15% { transform: scale(0) rotate(0); opacity: 0; } 45% { transform: scale(1.15) rotate(30deg); opacity: 1; } 100% { transform: scale(.2) rotate(80deg); opacity: 0; } }
+.fx-wander { animation-name: fx-wander; animation-timing-function: ease-in-out; animation-direction: alternate; }
+@keyframes fx-wander { 0% { transform: translate(0, 0); } 33% { transform: translate(var(--wx), calc(var(--wy) * -.5)); } 66% { transform: translate(calc(var(--wx) * -.6), var(--wy)); } 100% { transform: translate(calc(var(--wx) * .4), calc(var(--wy) * .3)); } }
+.fx-blink { animation: fx-blink 2s ease-in-out infinite alternate; }
+@keyframes fx-blink { from { opacity: .15; } to { opacity: 1; } }
+.fx-sweep { animation-name: fx-sweep; }
+@keyframes fx-sweep { 0% { transform: translate(-300px, 0); opacity: 0; } 15%, 80% { opacity: 1; } 100% { transform: translate(860px, -24px); opacity: 0; } }
+.fx-rotate { animation: fx-rotate 40s linear infinite; }
+@keyframes fx-rotate { to { transform: rotate(360deg); } }
+.fx-pulse { animation: fx-pulse 4s ease-in-out infinite alternate; }
+@keyframes fx-pulse { from { opacity: .7; transform: scale(.94); } to { opacity: 1; transform: scale(1.05); } }
+.fx-dusk { animation: fx-in 2.4s ease-in both; }
+
+/* ---- hero / object actions: put on the .layer; finite, ends at rest ---- */
+.act-hop, .act-bounce, .act-wiggle, .act-shake, .act-tremble, .act-float, .act-fly, .act-dance, .act-wave, .act-grow, .act-shrink, .act-tap { transform-origin: 50% 100%; }
+.act-hop { animation: act-hop .6s cubic-bezier(.3,.6,.5,1) 3; }
+@keyframes act-hop {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  12% { transform: translateY(0) scale(1.08, .9); }
+  45% { transform: translateY(-22%) scale(.95, 1.06); }
+  80% { transform: translateY(0) scale(1.06, .93); }
+}
+.act-bounce { animation: act-bounce .45s ease-in-out 5; }
+@keyframes act-bounce { 0%, 100% { transform: translateY(0) scale(1.08, .92); } 50% { transform: translateY(-9%) scale(.96, 1.05); } }
+.act-wiggle { animation: act-wiggle .32s ease-in-out 7; }
+@keyframes act-wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+.act-shake { animation: act-shake .5s ease-in-out 4; }
+@keyframes act-shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-5%) rotate(-2deg); } 40%, 80% { transform: translateX(5%) rotate(2deg); } }
+.act-tremble { animation: act-tremble .09s linear 26; }
+@keyframes act-tremble { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-1.4%) rotate(-.6deg); } 75% { transform: translateX(1.4%) rotate(.6deg); } }
+.act-spin { animation: act-spin 1.2s cubic-bezier(.5,0,.4,1) 2; transform-origin: 50% 55%; }
+@keyframes act-spin { 0% { transform: rotate(0) scale(1); } 50% { transform: rotate(180deg) scale(.92); } 100% { transform: rotate(360deg) scale(1); } }
+.act-float { animation: act-float 1.3s ease-in-out 2; }
+@keyframes act-float { 0%, 100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-9%) rotate(-2deg); } 70% { transform: translateY(-11%) rotate(2deg); } }
+.act-fly { animation: act-fly 2.8s ease-in-out 1; }
+@keyframes act-fly {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  20% { transform: translate(6%, -30%) rotate(-8deg); }
+  45% { transform: translate(22%, -38%) rotate(6deg); }
+  70% { transform: translate(8%, -26%) rotate(-5deg); }
+  88% { transform: translate(2%, -4%) rotate(2deg); }
+}
+.act-dance { animation: act-dance .55s ease-in-out 5; }
+@keyframes act-dance { 0%, 100% { transform: rotate(0) translateY(0); } 25% { transform: rotate(-10deg) translateY(-6%); } 50% { transform: rotate(0) translateY(0) scale(1.04, .96); } 75% { transform: rotate(10deg) translateY(-6%); } }
+.act-sleep { animation: act-sleep 1.5s ease-in-out 2; transform-origin: 50% 100%; }
+@keyframes act-sleep { 0%, 100% { transform: scale(1, 1) rotate(0); } 50% { transform: scale(1.03, .96) rotate(-2deg); } }
+/* three pencil "z" squiggles drift up from the sleeper's head */
+.act-sleep::after {
+  content: ''; position: absolute; right: -2%; top: 0; width: 26%; aspect-ratio: 1; pointer-events: none; mix-blend-mode: multiply;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%232b2724' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 80h14l-14 14h14'/%3E%3Cpath d='M38 52h18l-18 18h18'/%3E%3Cpath d='M68 16h24l-24 24h24'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  animation: act-zzz 3s ease-out 1 both;
+}
+@keyframes act-zzz { from { opacity: 0; transform: translate(-20%, 30%) scale(.6); } 25% { opacity: .85; } to { opacity: 0; transform: translate(10%, -30%) scale(1.1); } }
+.act-nod { animation: act-nod .6s ease-in-out 4; transform-origin: 50% 80%; }
+@keyframes act-nod { 0%, 100% { transform: rotate(0) translateY(0); } 40% { transform: rotate(4deg) translateY(2%); } }
+.act-wave { animation: act-wave .45s ease-in-out 5; }
+@keyframes act-wave { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-7deg); } 70% { transform: rotate(5deg); } }
+.act-grow { animation: act-grow 2.6s cubic-bezier(.3,1.4,.5,1) 1; }
+@keyframes act-grow { 0%, 100% { transform: scale(1); } 25%, 70% { transform: scale(1.28); } }
+.act-shrink { animation: act-shrink 2.6s ease-in-out 1; }
+@keyframes act-shrink { 0%, 100% { transform: scale(1); } 25%, 70% { transform: scale(.7); } }
+.act-tap { animation: act-tap .5s cubic-bezier(.3,1.6,.5,1) 1; }
+@keyframes act-tap { 0%, 100% { transform: scale(1, 1); } 20% { transform: scale(1.14, .84); } 50% { transform: scale(.92, 1.1) translateY(-4%); } 75% { transform: scale(1.03, .97); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx, .fx *, .act-hop, .act-bounce, .act-wiggle, .act-shake, .act-tremble, .act-spin, .act-float, .act-fly, .act-dance,
+  .act-sleep, .act-sleep::after, .act-nod, .act-wave, .act-grow, .act-shrink, .act-tap { animation: none !important; }
+  .act-sleep::after { opacity: .8; }
+}

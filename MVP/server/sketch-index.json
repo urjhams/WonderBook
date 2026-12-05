@@ -574,5 +574,149 @@
   "url": "/art/moon-free.svg",
   "kind": "object",
   "words": "moon free moonlight glowing moon"
+ },
+ {
+  "id": "rain-cloud",
+  "url": "/sketch/rain-cloud.svg",
+  "kind": "object",
+  "words": "rain cloud rain raining drizzle storm cloud grey cloud with rain drops falling"
+ },
+ {
+  "id": "puddle",
+  "url": "/sketch/puddle.svg",
+  "kind": "object",
+  "words": "puddle puddles splash puddle with ripples and a little splash"
+ },
+ {
+  "id": "snowman",
+  "url": "/sketch/snowman.svg",
+  "kind": "object",
+  "words": "snowman snowman snowman with scarf and carrot nose"
+ },
+ {
+  "id": "sled",
+  "url": "/sketch/sled.svg",
+  "kind": "object",
+  "words": "sled sledge sleigh wooden sled"
+ },
+ {
+  "id": "rain-boots",
+  "url": "/sketch/rain-boots.svg",
+  "kind": "object",
+  "words": "rain boots boots wellies pair of rubber boots"
+ },
+ {
+  "id": "raincoat",
+  "url": "/sketch/raincoat.svg",
+  "kind": "object",
+  "words": "raincoat coat little raincoat on a hook"
+ },
+ {
+  "id": "swing",
+  "url": "/sketch/swing.svg",
+  "kind": "object",
+  "words": "swing swing swings tree swing"
+ },
+ {
+  "id": "slide",
+  "url": "/sketch/slide.svg",
+  "kind": "object",
+  "words": "slide slide playground small playground slide"
+ },
+ {
+  "id": "nest",
+  "url": "/sketch/nest.svg",
+  "kind": "object",
+  "words": "nest nest bird nest with eggs"
+ },
+ {
+  "id": "egg",
+  "url": "/sketch/egg.svg",
+  "kind": "object",
+  "words": "egg eggs big speckled egg"
+ },
+ {
+  "id": "bed",
+  "url": "/sketch/bed.svg",
+  "kind": "object",
+  "words": "bed bed bedtime small bed with pillow and blanket"
+ },
+ {
+  "id": "tent",
+  "url": "/sketch/tent.svg",
+  "kind": "object",
+  "words": "tent camping camp little camping tent"
+ },
+ {
+  "id": "snail",
+  "url": "/sketch/snail.svg",
+  "kind": "object",
+  "words": "snail snails friendly snail"
+ },
+ {
+  "id": "frog",
+  "url": "/sketch/frog.svg",
+  "kind": "object",
+  "words": "frog frogs toad friendly frog"
+ },
+ {
+  "id": "bee",
+  "url": "/sketch/bee.svg",
+  "kind": "object",
+  "words": "bee bees bumblebee friendly bee"
+ },
+ {
+  "id": "ladybug",
+  "url": "/sketch/ladybug.svg",
+  "kind": "object",
+  "words": "ladybug ladybird beetle bug ladybug"
+ },
+ {
+  "id": "squirrel",
+  "url": "/sketch/squirrel.svg",
+  "kind": "object",
+  "words": "squirrel squirrels acorn squirrel with acorn"
+ },
+ {
+  "id": "hedgehog",
+  "url": "/sketch/hedgehog.svg",
+  "kind": "object",
+  "words": "hedgehog hedgehogs little hedgehog"
+ },
+ {
+  "id": "balloon-bunch",
+  "url": "/sketch/balloon-bunch.svg",
+  "kind": "object",
+  "words": "balloon bunch balloons party bunch of three balloons"
+ },
+ {
+  "id": "paper-boat",
+  "url": "/sketch/paper-boat.svg",
+  "kind": "object",
+  "words": "paper boat paper boat folded paper boat"
+ },
+ {
+  "id": "shooting-star",
+  "url": "/sketch/shooting-star.svg",
+  "kind": "object",
+  "words": "shooting star wish comet shooting star with trail"
+ },
+ {
+  "id": "moon-crescent",
+  "url": "/sketch/moon-crescent.svg",
+  "kind": "object",
+  "words": "moon crescent moon crescent smiling crescent moon"
+ },
+ {
+  "id": "flashlight-beam",
+  "url": "/sketch/flashlight-beam.svg",
+  "kind": "object",
+  "words": "flashlight beam flashlight torch beam hand holding a torch with beam"
+ },
+ {
+  "id": "treasure-chest",
+  "url": "/sketch/treasure-chest.svg",
+  "kind": "object",
+  "words": "treasure chest treasure chest gold coins treasure chest with coins"
  }
 ]

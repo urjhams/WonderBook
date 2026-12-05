@@ -6,6 +6,9 @@ import { fetchArt } from './art';
 import { DEMO } from './demo';
 import { DrawPad } from './DrawPad';
 import { BackButton } from '../Corner';
+import { EffectLayer, actionClass, cuesFromText, EFFECTS, ACTIONS, type Effect, type Action } from './effects';
+import { tracePhoto, traceImage } from '../vectorise';
+import { styleOf, isDrawing, PENCIL, type BookStyle } from './style';
 import { estimateMs, words } from '../narrate';
 
 type Slot = 'hero' | 'setting' | 'left' | 'right' | 'sky' | 'ground';
@@ -13,10 +16,13 @@ const SLOTS: Slot[] = ['hero', 'setting', 'left', 'right', 'sky', 'ground'];
 const ARC = ['the beginning', 'the problem', 'trying', 'trying again', 'the solution', 'the ending'];
 const LAST = 6;
 type Layer = { key: string; slot: Slot; prompt: string; svg: string | null; duration: number };
-type Page = { beat: number; input: string; text: string; layers: Layer[] };
+type Act = { action: Action; n: number };
+type Page = { beat: number; input: string; text: string; layers: Layer[]; effects: Effect[]; acts: Partial<Record<Slot, Act>> };
+// sketching takes 1-10 s, not the whole reading time
+const DRAW_MS: Record<Slot, number> = { setting: 4500, hero: 2600, left: 2000, right: 2000, sky: 1800, ground: 1800 };
 type Card = { label: string; prompt: string; svg: string | null };
 type Mode = 'text' | 'voice';
-type RecBeat = { input: string; text: string; draws: Record<string, unknown>[]; choices: Record<string, unknown>[] | null; end: boolean; audio?: string };
+type RecBeat = { input: string; text: string; draws: Record<string, unknown>[]; fx?: Record<string, unknown>[]; choices: Record<string, unknown>[] | null; end: boolean; audio?: string };
 type Rehearsal = { seed: string; beats: RecBeat[] };
 
 export function Create({ onExit }: { onExit: () => void }) {
@@ -39,6 +45,10 @@ function Studio({ onExit }: { onExit: () => void }) {
   const fixed = useRef<{ hero?: Layer; setting?: Layer }>({});
   const startedAt = useRef(0);
   const [replaying, setReplaying] = useState(false);
+  const [photo, setPhoto] = useState<{ url: string; svg: string | null; kind?: 'drawing' | 'photo' } | null>(null); // in memory only, never uploaded
+  const [bookStyle, setBookStyle] = useState<BookStyle>(PENCIL);
+  const [drawingIsHero, setDrawingIsHero] = useState(false); // a drawing seed is a style by default; opt in to make it the hero
+  const [burst, setBurst] = useState<{ kind: Effect; n: number } | null>(null);
   const [playing, setPlaying] = useState(false); // replay audio
   const replayRef = useRef(false);
   const pickRef = useRef<((label: string) => void) | null>(null);
@@ -59,7 +69,7 @@ function Studio({ onExit }: { onExit: () => void }) {
         recBeat()?.draws.push({ id, image_prompt, slot });
         const s = (SLOTS.includes(slot as Slot) ? slot : 'right') as Slot;
         if ((s === 'hero' || s === 'setting') && fixed.current[s]) return `${s} already drawn; reuse it`;
-        const layer: Layer = { key: `${beat()}-${String(id || s)}-${s}`, slot: s, prompt: String(image_prompt || id), svg: null, duration: 4200 };
+        const layer: Layer = { key: `${beat()}-${String(id || s)}-${s}`, slot: s, prompt: String(image_prompt || id), svg: null, duration: DRAW_MS[s] };
         if (s === 'hero' || s === 'setting') fixed.current[s] = layer;
         putLayer(layer);
         fetchArt({ id: String(id || ''), image_prompt: layer.prompt, slot: s }).then(svg => setSvg(layer.key, svg), e => setError(String(e)));
@@ -74,11 +84,26 @@ function Studio({ onExit }: { onExit: () => void }) {
         cs.forEach((c, i) => fetchArt({ image_prompt: c.prompt, slot: 'right' }).then(svg => setCards(cur => cur && cur.map((x, j) => (j === i && x.label === c.label ? { ...x, svg } : x))), () => {}));
         return 'shown';
       },
+      effect: ({ kind }: Record<string, unknown>) => {
+        if (!EFFECTS.includes(kind as Effect)) return 'unknown effect';
+        (recBeat()?.fx ?? (recBeat() && (recBeat().fx = [])))?.push({ tool: 'effect', kind });
+        addEffect(kind as Effect); return 'shown';
+      },
+      animate: ({ target, action }: Record<string, unknown>) => {
+        if (!ACTIONS.includes(action as Action)) return 'unknown action';
+        (recBeat()?.fx ?? (recBeat() && (recBeat().fx = [])))?.push({ tool: 'animate', target, action });
+        act((SLOTS.includes(target as Slot) ? target : 'hero') as Slot, action as Action); return 'moving';
+      },
       // the arc is the app's job: an early end_story is ignored, the story always ends on beat 6
       end_story: () => { if (beat() < LAST) return 'Not yet: the story ends on beat ' + LAST + '. Wait for the next choice.'; if (recBeat()) recBeat().end = true; setEnded(true); setCards(null); return 'ended'; },
   };
+  const addEffect = (e: Effect) => patchPage(p => (p.effects.includes(e) ? p : { ...p, effects: [...p.effects, e].slice(-2) }));
+  const act = (slot: Slot, action: Action) => patchPage(p => ({ ...p, acts: { ...p.acts, [slot]: { action, n: (p.acts[slot]?.n ?? 0) + 1 } } }));
   const agentText = (text: string) => {
     if (!text || /^[\s_.\-–—…*]*$/.test(text)) return; // "silent" filler after tool results
+    // fallback cues from the words themselves, in case the agent skips effect/animate
+    const cue = cuesFromText(text);
+    setTimeout(() => { cue.effects.forEach(addEffect); if (cue.action) act('hero', cue.action); }, 900);
     const b = recBeat(); if (b && !b.text.includes(text.slice(0, 60))) b.text = (b.text + ' ' + text).trim();
     patchPage(p => (p.text.includes(text.slice(0, 60)) ? p : { ...p, text: (p.text + ' ' + text).trim() })); // agent repeating itself
   };
@@ -106,8 +131,8 @@ function Studio({ onExit }: { onExit: () => void }) {
 
   function newPage(input: string, send = true) {
     const b = pagesRef.current.length + 1;
-    const carry = [fixed.current.setting, fixed.current.hero].filter(Boolean).map(l => ({ ...l!, duration: 0 }));
-    setPages(ps => [...ps, { beat: b, input, text: '', layers: carry }]);
+    const carry = [fixed.current.setting, fixed.current.hero].filter(Boolean).map(l => ({ ...l!, duration: b === 1 ? l!.duration : 0 }));
+    setPages(ps => [...ps, { beat: b, input, text: '', layers: carry, effects: [], acts: {} }]);
     setCards(null); setOwnIdea(false); setIdea('');
     rec.current.beats.push({ input, text: '', draws: [], choices: null, end: false });
     if (replayRef.current) { pickRef.current?.(input); return; }
@@ -125,6 +150,7 @@ function Studio({ onExit }: { onExit: () => void }) {
       const b = beats[i];
       if (i === 0) newPage(b.input);
       b.draws.forEach(d => tools.draw(d));
+      b.fx?.forEach(f => (f.tool === 'effect' ? tools.effect(f) : tools.animate(f)));
       agentText(b.text);
       setPlaying(true);
       await new Promise<void>(done => {
@@ -138,7 +164,7 @@ function Studio({ onExit }: { onExit: () => void }) {
       await new Promise<void>(go => { pickRef.current = () => { pickRef.current = null; go(); }; });
       // any tap follows the rehearsed path
       const nb = pagesRef.current.length + 1, carry = [fixed.current.setting, fixed.current.hero].filter(Boolean).map(l => ({ ...l!, duration: 0 }));
-      setPages(ps => (ps.length >= nb ? ps.map((p, j) => (j === nb - 1 ? { ...p, input: next } : p)) : [...ps, { beat: nb, input: next, text: '', layers: carry }]));
+      setPages(ps => (ps.length >= nb ? ps.map((p, j) => (j === nb - 1 ? { ...p, input: next } : p)) : [...ps, { beat: nb, input: next, text: '', layers: carry, effects: [], acts: {} }]));
       await new Promise(r => setTimeout(r, 60)); // let the new page render before drawing into it
     }
   }
@@ -152,6 +178,10 @@ function Studio({ onExit }: { onExit: () => void }) {
   async function start(mode: Mode, seed: string) {
     setError('');
     rec.current = { seed, beats: [] };
+    if (photo?.svg && (photo.kind === 'photo' || drawingIsHero)) {
+      fixed.current.hero = { key: 'photo-hero', slot: 'hero', prompt: 'photo', svg: photo.svg, duration: DRAW_MS.hero };
+      seed = (seed || 'the toy in our photo') + ' (the hero is already drawn from our photo, so do not draw the hero)';
+    }
     if (!navigator.onLine) return replay(seed).catch(e => setError(String(e)));
     try {
       if (mode === 'text') {
@@ -182,7 +212,7 @@ function Studio({ onExit }: { onExit: () => void }) {
   }, [page?.text]);
   useEffect(() => { if (ended && conv.status === 'connected' && !conv.isSpeaking) { const t = setTimeout(() => conv.endSession(), 4000); return () => clearTimeout(t); } }, [ended, conv.isSpeaking, conv.status]);
 
-  if (book) return <CreateBook pages={pages} again={onExit} />;
+  if (book) return <div className={styleClass(bookStyle)} style={styleVars(bookStyle)}><CreateBook pages={pages} photo={photo?.url} again={onExit} /></div>;
 
   if (!pages.length && step === 'draw') return <DrawPad onBack={() => setStep('choose')} onDone={svg => { setHeroSvg(svg); setStep('describe'); }} />;
 
@@ -217,7 +247,7 @@ function Studio({ onExit }: { onExit: () => void }) {
   );
 
   if (!pages.length) return (
-    <main className="cover create-seed choose">
+    <main className={'cover create-seed choose ' + styleClass(bookStyle)} style={styleVars(bookStyle)}>
       <BackButton onClick={onExit} />
       <h1>Make up your own</h1>
       <div className="modes">
@@ -243,16 +273,20 @@ function Studio({ onExit }: { onExit: () => void }) {
   );
 
   return (
-    <main className="reader create">
-      <nav className="corner">{replaying && <span className="beat">offline replay ·</span>}<span className="beat">page {page.beat} of {LAST}</span> </nav>
+    <main className={'reader create ' + styleClass(bookStyle)} style={styleVars(bookStyle)}>
+      <nav className="corner">{replaying && <span className="beat">offline replay ·</span>}<span className="beat">page {page.beat} of {LAST}</span></nav>
       <BackButton label="Leave" onClick={() => { if (conv.status === 'connected') conv.endSession(); onExit(); }} />
-      <div className="stage turn" key={page.beat}>
-        {page.layers.map(l => l.svg
-          ? <Drawing key={l.key} id={l.key} source={l.svg} duration={l.duration && Math.max(l.duration, estimateMs(page.text || 'a b c d e f g h'))} instant={!l.duration} className={'layer ' + l.slot} />
-          : <div key={l.key} className={'layer ' + l.slot}><Thinking /></div>)}
+      <div className="stage turn create-stage" key={page.beat}>
+        {page.layers.map(l => <Actor key={l.key} layer={l} act={page.acts[l.slot]} onTap={() => {
+          setBurst(b => ({ kind: l.slot === 'hero' ? 'hearts' : 'sparkles', n: (b?.n ?? 0) + 1 }));
+          if (conv.status === 'connected') conv.sendContextualUpdate(`The child tapped the ${l.slot === 'hero' ? 'hero' : l.prompt.split(/[,.]/)[0]} on the page.`);
+        }} />)}
+        {page.effects.map(e => <EffectLayer key={e} kind={e} />)}
+        {burst && <Burst key={burst.n} kind={burst.kind} />}
+        {photo && page.beat === 1 && <img className="source-photo" src={photo.url} alt="the photo this hero came from" />}
       </div>
       <p className="caption narrator" aria-live="polite">
-        {page.text ? words(page.text).map((w, i) => <span key={i} className={i === word ? 'now' : i < word ? 'said' : 'todo'}>{w} </span>) : <span className="todo">…</span>}
+        {page.text ? words(page.text).map((w, i) => <span key={i} className={i === word ? 'now' : i < word ? 'said' : 'todo'}>{w} </span>) : <span className="pencil-wait"><Thinking /><span className="todo">the storyteller is thinking…</span></span>}
       </p>
       {cards && !ended && !conv.isSpeaking && !playing && (
         <div className="cards five" role="group" aria-label="What happens next?">
@@ -274,7 +308,7 @@ function Studio({ onExit }: { onExit: () => void }) {
       {ended && <button className="big" onClick={() => {
         if (conv.status === 'connected') conv.endSession();
         // only the team's demo seed is rehearsed: family ideas are never stored
-        if (!replayRef.current && rec.current.seed === DEMO.seed) fetch('/api/rehearsal', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(rec.current) }).catch(() => {});
+        if (!replayRef.current && !photo && rec.current.seed === DEMO.seed) fetch('/api/rehearsal', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(rec.current) }).catch(() => {});
         setBook(true);
       }}>The end — see our book</button>}
       {error && <p className="error">{error}</p>}
@@ -283,15 +317,17 @@ function Studio({ onExit }: { onExit: () => void }) {
   );
 }
 
-function CreateBook({ pages, again }: { pages: Page[]; again: () => void }) {
+function CreateBook({ pages, photo, again }: { pages: Page[]; photo?: string; again: () => void }) {
   return (
     <main className="bookview">
       <h1>Our story</h1>
       <div className="pages">
         {pages.map(p => (
           <figure className="page" key={p.beat}>
-            <div className="stage small">
+            <div className="stage small create-stage">
               {p.layers.filter(l => l.svg).map(l => <Drawing key={l.key} id={l.key} source={l.svg!} instant className={'layer ' + l.slot} />)}
+              {p.effects.map(e => <EffectLayer key={e} kind={e} />)}
+              {photo && p.beat === 1 && <img className="source-photo" src={photo} alt="the photo this hero came from" />}
             </div>
             <figcaption>{p.text}<br /><small><em>{p.input.replace(/^The child picked: /, '★ ')}</em></small></figcaption>
           </figure>
@@ -315,3 +351,34 @@ function Counter({ live = false }: { live?: boolean }) {
   const sec = Math.round(s.agentSeconds + extra);
   return <small className="counter">live images {s.liveImages} · agent {Math.floor(sec / 60)}:{String(sec % 60).padStart(2, '0')}</small>;
 }
+
+/** One drawing on the stage: draws itself, plays story actions, reacts when tapped. */
+function Actor({ layer, act, onTap }: { layer: Layer; act?: Act; onTap: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const play = (cls: string) => {
+    const el = ref.current; if (!el) return;
+    el.classList.remove(...[...el.classList].filter(c => c.startsWith('act-')));
+    void el.offsetWidth; // restart the CSS animation
+    el.classList.add(cls);
+  };
+  useEffect(() => { if (act) play(actionClass(act.action)); }, [act?.n]);
+  const tappable = layer.slot !== 'setting' && !!layer.svg;
+  const tap = () => { if (!tappable) return; play(actionClass('tap')); onTap(); };
+  return (
+    <div ref={ref} className={'layer ' + layer.slot + (tappable ? ' tappable' : '')} role={tappable ? 'button' : undefined} tabIndex={tappable ? 0 : undefined}
+      aria-label={tappable ? (layer.slot === 'hero' ? 'the hero' : layer.prompt.split(/[,.]/)[0]) : undefined}
+      onClick={tap} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(); } }}>
+      {layer.svg ? <Drawing id={layer.key} source={layer.svg} duration={layer.duration} instant={!layer.duration} /> : <Thinking />}
+    </div>
+  );
+}
+
+/** Short hearts/sparkles burst after a tap. */
+function Burst({ kind }: { kind: Effect }) {
+  const [on, setOn] = useState(true);
+  useEffect(() => { const t = setTimeout(() => setOn(false), 2200); return () => clearTimeout(t); }, []);
+  return on ? <EffectLayer kind={kind} /> : null;
+}
+
+const styleClass = (s: BookStyle) => 'styled style-' + s.name;
+const styleVars = (s: BookStyle) => ({ '--ink-w': String(s.width) } as React.CSSProperties);
