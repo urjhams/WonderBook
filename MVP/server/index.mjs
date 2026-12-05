@@ -123,6 +123,14 @@ const routes = {
     if (!f) throw new HttpError(404, { detail: { message: 'no rehearsal for this seed' } });
     return JSON.parse(f);
   },
+  // Typed (text-only) stories: speak each storyteller line in the agent's own voice. Nothing is written to disk.
+  'POST /api/say': async req => {
+    const { text } = await body(req);
+    if (typeof text !== 'string' || !text.trim() || text.length > 1200) throw new HttpError(400, { detail: { message: 'text: 1-1200 chars' } });
+    const tts = JSON.parse(await readFile(new URL('../agent/storyteller.json', import.meta.url), 'utf8')).agent.conversation_config.tts;
+    const r = await el('/v1/text-to-speech/' + tts.voice_id + '/with-timestamps?output_format=mp3_44100_128', { method: 'POST', body: JSON.stringify({ text: text.trim(), model_id: tts.model_id || 'eleven_v4_turbo' }) });
+    return { audio: r.audio_base64 };
+  },
   'POST /api/music': async req => {
     const { idea } = await body(req);
     if (typeof idea !== 'string' || !idea.trim() || idea.length > 400) throw new HttpError(400, { detail: { message: 'idea: 1-400 chars' } });

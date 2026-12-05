@@ -52,6 +52,25 @@ function Studio({ onExit }: { onExit: () => void }) {
   const [burst, setBurst] = useState<{ kind: Effect; n: number } | null>(null);
   const [playing, setPlaying] = useState(false); // replay audio
   const replayRef = useRef(false);
+  // typed stories run text-only: each storyteller line is spoken with ElevenLabs TTS (same voice as voice mode)
+  const modeRef = useRef<Mode | null>(null);
+  const speech = useRef<{ chain: Promise<void>; audio: HTMLAudioElement | null; pending: number; stopped: boolean }>({ chain: Promise.resolve(), audio: null, pending: 0, stopped: false });
+  const speak = (text: string) => {
+    const q = speech.current; q.pending++; setPlaying(true);
+    const audio = fetch('/api/say', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text }) })
+      .then(r => (r.ok ? r.json() : null)).then(d => d?.audio as string | undefined).catch(() => undefined); // fetch now, play in order
+    q.chain = q.chain.then(async () => {
+      const b64 = await audio;
+      if (b64 && !q.stopped) await new Promise<void>(done => {
+        const a = new Audio('data:audio/mpeg;base64,' + b64); q.audio = a;
+        a.onended = a.onerror = a.onpause = () => done();
+        a.play().catch(() => done());
+      });
+      q.audio = null;
+      if (--q.pending === 0) setPlaying(false);
+    });
+  };
+  const hushSpeech = () => { const q = speech.current; q.stopped = true; q.audio?.pause(); };
   const pickRef = useRef<((label: string) => void) | null>(null);
   const rec = useRef<Rehearsal>({ seed: '', beats: [] });
   const recBeat = () => rec.current.beats[rec.current.beats.length - 1];
@@ -105,6 +124,7 @@ function Studio({ onExit }: { onExit: () => void }) {
     // fallback cues from the words themselves, in case the agent skips effect/animate
     const cue = cuesFromText(text);
     setTimeout(() => { cue.effects.forEach(addEffect); if (cue.action) act('hero', cue.action); }, 900);
+    if (modeRef.current === 'text' && !replayRef.current && !pagesRef.current.at(-1)?.text.includes(text.slice(0, 60))) speak(text);
     const b = recBeat(); if (b && !b.text.includes(text.slice(0, 60))) b.text = (b.text + ' ' + text).trim();
     patchPage(p => (p.text.includes(text.slice(0, 60)) ? p : { ...p, text: (p.text + ' ' + text).trim() })); // agent repeating itself
   };
@@ -178,6 +198,7 @@ function Studio({ onExit }: { onExit: () => void }) {
   }
 
   async function start(mode: Mode, seed: string) {
+    modeRef.current = mode; speech.current.stopped = false;
     setError('');
     rec.current = { seed, beats: [] };
     if (photo?.svg && (photo.kind === 'photo' || drawingIsHero)) {
@@ -203,7 +224,7 @@ function Studio({ onExit }: { onExit: () => void }) {
   }
   useEffect(() => () => { if (conv.status === 'connected') conv.endSession(); }, []); // leave = hang up
   const mounted = useRef(true);
-  useEffect(() => () => { mounted.current = false; setStoryMusic(null); }, []); // back to the default lullaby
+  useEffect(() => () => { mounted.current = false; setStoryMusic(null); hushSpeech(); }, []); // back to the default lullaby
 
   const page = pages[pages.length - 1];
   // caption word highlight, timed to the text length (voice audio and text mode alike)
