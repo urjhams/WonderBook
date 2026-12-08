@@ -17,8 +17,8 @@ npm run server                           # API on :8787
 npm run dev                              # app on http://localhost:5173
 ```
 
-## Live: https://wunderbuch-story.dimi-missing-moon.workers.dev
-Cloudflare Worker on the free `workers.dev` address (`MVP/wrangler.jsonc`, `MVP/worker/index.mjs`): serves the Vite build and the `/api` routes. (The old `story.fdddf.com` domain is gone; we don't control that zone.) First deploy:
+## Live: https://story.fdddf.com (backup: https://wunderbuch-story.dimi-missing-moon.workers.dev)
+Cloudflare Worker on the free `workers.dev` address (`MVP/wrangler.jsonc`, `MVP/worker/index.mjs`): serves the Vite build and the `/api` routes. This branch deploys the backup; `main` deploys `story.fdddf.com`. First deploy:
 ```sh
 cd MVP
 npx wrangler login                              # once per machine
