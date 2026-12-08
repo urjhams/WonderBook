@@ -1,4 +1,4 @@
-// Cloudflare Worker for story.fdddf.com: serves the Vite build (dist/) and the /api routes of server/index.mjs.
+// Cloudflare Worker for the workers.dev demo: serves the Vite build (dist/) and the /api routes of server/index.mjs.
 // ELEVENLABS_API_KEY and STORYTELLER_AGENT_ID are Worker secrets; the browser never sees them.
 // Differences from the Node server: sketch images only (no Image API), generated music and rehearsals live in the
 // Workers Cache API instead of server/cache/, stats are per isolate.

@@ -17,14 +17,16 @@ npm run server                           # API on :8787
 npm run dev                              # app on http://localhost:5173
 ```
 
-## Live: https://story.fdddf.com
-Cloudflare Worker (`MVP/wrangler.jsonc`, `MVP/worker/index.mjs`): serves the Vite build and the `/api` routes. Secrets, set once:
+## Live: https://story.fdddf.com (backup: https://wunderbuch-story.dimi-missing-moon.workers.dev)
+Cloudflare Worker on the free `workers.dev` address (`MVP/wrangler.jsonc`, `MVP/worker/index.mjs`): serves the Vite build and the `/api` routes. This branch deploys the backup; `main` deploys `story.fdddf.com`. First deploy:
 ```sh
 cd MVP
-npx wrangler secret put ELEVENLABS_API_KEY
-npx wrangler secret put STORYTELLER_AGENT_ID   # optional, defaults to agent/agent-id.json
-npm run deploy
+npx wrangler login                              # once per machine
+npm run deploy                                  # creates the Worker, prints the URL
+npx wrangler secret put ELEVENLABS_API_KEY      # paste the key from MVP/.env
+npx wrangler secret put STORYTELLER_AGENT_ID    # optional, defaults to agent/agent-id.json
 ```
+Check: `curl https://<url>/api/health` should show `"elevenlabs":true`.
 The Worker uses library sketches (no Image API) and caches generated music in the Workers Cache API.
 
 ## Run the prototype (MVP2)
