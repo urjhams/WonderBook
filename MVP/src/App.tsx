@@ -21,6 +21,7 @@ function Art({ id, duration, delay = 0, className, instant }: { id: string; dura
   return <div className={'pic ' + (className ?? '')} data-id={id.slice(2).replace(/\..*/, '')}><img src={import.meta.env.BASE_URL + 'timmy/' + id.slice(2)} alt="" style={instant ? { animation: 'none' } : { animationDelay: delay + 'ms' }} /></div>;
 }
 
+const FROM = Number(new URLSearchParams(location.search).get('from')) || 0;
 type Slot = 'bg' | 'dimi' | 'prop' | 'sky' | 'extra';
 type Layer = { key: string; id: string; slot: Slot; duration: number; delay?: number };
 type Phase = 'cover' | 'story' | 'choose' | 'book';
@@ -29,7 +30,7 @@ type Caption = Line & { word: number };
 export default function App() {
   const [create, setCreate] = useState(new URLSearchParams(location.search).has('create'));
   if (new URLSearchParams(location.search).has('lab')) return <Lab />;
-  const [world, setWorld] = useState<'dimi' | 'timmy'>(location.hash === '#timmy' ? 'timmy' : 'dimi');
+  const [world, setWorld] = useState<'dimi' | 'timmy'>(location.hash.startsWith('#timmy') ? 'timmy' : 'dimi');
   if (world === 'timmy') return <TimmyWorld onBack={() => setWorld('dimi')} />;
   if (create) return <><Create onExit={() => setCreate(false)} /><Music /></>;
   return <><Book onCreate={() => setCreate(true)} /><Music /><WorldButton to="timmy" onClick={() => { tts?.cancel(); setWorld('timmy'); }} /></>;
@@ -41,7 +42,7 @@ const TIMMY_URL = (import.meta.env.VITE_TIMMY_URL as string | undefined) || `${l
 const TIMMY_COLORS = ['#e02b3c', '#ffc61a', '#1a63ee', '#7fcf3f'];
 let timmyIntroPlayed = false;
 function TimmyWorld({ onBack }: { onBack: () => void }) {
-  const [mode, setMode] = useState<'adventure' | 'free' | 'create' | null>(null);
+  const [mode, setMode] = useState<'adventure' | 'free' | 'create' | null>(location.hash === '#timmy-story' ? 'adventure' : null);
   const [voice, setVoice] = useState(true);
   const [intro] = useState(!timmyIntroPlayed); timmyIntroPlayed = true;
   // the whole app wears Timmy's theme while we are in his world
@@ -107,6 +108,7 @@ function Book({ onCreate, story = dimiStory, onHome }: { onCreate?: () => void; 
       const chosen: Option[] = [];
       setChoices([]); setRecap([]);
       for (const [i, s] of story.scenes.entries()) {
+        if (i < FROM) { chosen.push(s.options[0]); setChoices([...chosen]); continue; } // ?from=N: jump straight to scene N (demo shortcut)
         setScene(i); setPhase('story');
         const D = estimateMs(s.narration);
         set([
@@ -154,7 +156,7 @@ function Book({ onCreate, story = dimiStory, onHome }: { onCreate?: () => void; 
     return () => ctl.abort();
   }, [run]);
   // a story opened from another screen (Timmy's home) starts straight away
-  useEffect(() => { if (onHome) setRun(r => r + 1); return () => { tts?.cancel(); }; }, []);
+  useEffect(() => { if (onHome || location.hash === '#dimi-story') setRun(r => r + 1); return () => { tts?.cancel(); }; }, []);
 
   const start = () => { tts?.cancel(); setRun(r => r + 1); };
   const home = () => { tts?.cancel(); setRun(0); setCaption(null); setLayers([]); setPhase('cover'); onHome?.(); };
