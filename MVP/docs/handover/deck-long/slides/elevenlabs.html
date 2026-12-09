@@ -1,0 +1,33 @@
+<section id="elevenlabs" class="night" data-transition="fade">
+<p class="eyebrow">HOW CREATE WORKS</p>
+<h2>How the ElevenLabs storyteller fits together</h2>
+<div class="flow">
+<div class="fcol">
+<p class="fh">1 · THE CHILD</p>
+<div class="fbox" style="--i:0"><h3>Says an idea</h3><p class="small">By voice or typed: “a shy dinosaur who is afraid of the dark”</p></div>
+<div class="fbox" style="--i:0"><h3>Draws a hero</h3><p class="small">Optional. The drawing stays on the iPad.</p></div>
+</div>
+<x-connector head="end"></x-connector>
+<div class="fcol">
+<p class="fh">2 · OUR SERVER</p>
+<div class="fbox" style="--i:1"><h3>Key keeper</h3><p class="small">Holds the ElevenLabs key and gives the app a short-lived pass</p></div>
+<div class="fbox" style="--i:1"><h3>Saved rehearsal</h3><p class="small">One full run with audio, replayed if the network drops</p></div>
+</div>
+<x-connector head="end"></x-connector>
+<div class="fcol">
+<p class="fh">3 · ELEVENLABS</p>
+<div class="fbox core" style="--i:2"><h3>Storyteller agent</h3><p class="small">Listens, decides what happens next, answers in its own voice</p></div>
+<div class="fbox core" style="--i:2"><h3>Three tools</h3><p class="small">Draw a picture, show choice cards, end the story</p></div>
+<div class="fbox later" style="--i:2"><h3>Later</h3><p class="small">Live pictures, character voices, parent read-along</p></div>
+</div>
+<x-connector head="end"></x-connector>
+<div class="fcol">
+<p class="fh">4 · ON THE PAGE</p>
+<div class="fbox" style="--i:3"><h3>A voice that answers</h3><p class="small">Words light up as it speaks</p></div>
+<div class="fbox" style="--i:3"><h3>Pictures appear</h3><p class="small">The closest of 68 pencil sketches, drawn stroke by stroke</p></div>
+<div class="fbox" style="--i:3"><h3>A story in six beats</h3><p class="small">The app keeps the plot and ends it well</p></div>
+</div>
+</div>
+<div class="legend" style="--i:4"><div class="key"><div class="sw"></div><p class="small">Working today</p></div><div class="key"><div class="sw core"></div><p class="small">ElevenLabs agent</p></div><div class="key"><div class="sw later"></div><p class="small">Not built yet</p></div></div>
+<aside>Reading it left to right: the child gives an idea, our server hands the app a short-lived pass so the key never reaches the iPad, then the app talks to the ElevenLabs agent directly. Voice goes over WebRTC, typed text over WebSocket. The agent’s language model is Claude Haiku, chosen after another model repeated itself mid-story. Its three tools are draw, show_choices and end_story, and the app carries them out. The app tells the agent which of six beats we are in and closes on the sixth. Reading Dimi’s and Timmy’s stories uses the device’s own voice today.</aside>
+</section>
