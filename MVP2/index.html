@@ -302,7 +302,29 @@ body.stage #styleName,body.stage #controls [data-a=curtain],body.stage #kbd,body
 #rtLabel{position:fixed;left:16px;bottom:18px;z-index:6;display:none;background:rgba(255,250,240,.92);border:1.5px solid var(--ink);border-radius:18px;padding:5px 12px;font:13px/1.3 system-ui,sans-serif;color:var(--ink)}
 #rtLabel.on{display:block} #rtLabel b{color:#fff;background:var(--red);border-radius:9px;padding:1px 7px;margin-right:6px;font-size:11px;letter-spacing:.1em}
 body.live #mic{display:none} body.live #say{display:block}
+/* ---------- picture-book style (default): Sevde's illustration library ---------- */
+#bookBg,#bookDecor{display:none}
+#stage[data-style=book] #bookBg,#stage[data-style=book] #bookDecor{display:inline}
+#stage[data-style=book] > :not(defs):not(#bookBg):not(#bookDecor):not(#entities):not(#dark):not(#glow):not(#mglow):not(#moonglow):not(#nightsky):not(#rain):not(#snow):not(#wind):not(#flash){display:none}
+#bgA,#bgB{transition:opacity 1.4s ease}
+#stage[data-style=book] #moon{display:none}
+#stage[data-style=book][data-bgnight] #dark,#stage[data-style=book][data-bgnight] #nightsky{opacity:0!important}
+#stage[data-style=book][data-time=night]:not([data-bgnight]) #dark{opacity:.5}
+#bkRiver,#bkSchool{opacity:0;transition:opacity 1.6s,filter 1.6s}
+#stage[data-style=book][data-river] #bkRiver{opacity:1}
+#stage[data-style=book][data-river=frozen] #bkRiver{filter:saturate(.15) brightness(1.55)}
+#stage[data-style=book][data-river=dry] #bkRiver{opacity:.25;filter:sepia(1)}
+#stage[data-style=book][data-school] #bkSchool{opacity:1}
+#stage[data-style=book][data-bgschool] #bkSchool{opacity:0}
+#stage[data-style=book] #rain line{stroke:#2b5fa8;stroke-width:4;opacity:.75}
+#stage[data-style=book] #snow circle{stroke:#151515;stroke-width:2}
+#stage[data-style=book] #wind path{stroke:#151515;stroke-width:3.5;opacity:.6}
+#stage[data-style=book] .tag{fill:#fff;stroke:#151515}
+body[data-style=book] #paper{display:none}
+.art image.bk{transition:opacity .4s}
 </style>
+<script>if(/go-(adventure|free|moon)/.test(location.hash))document.documentElement.classList.add('embedded')</script>
+<style>.embedded #start{display:none!important}</style>
 </head>
 <body>
 
@@ -326,6 +348,7 @@ body.live #mic{display:none} body.live #say{display:block}
     <filter id="mottleF" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004 .018" numOctaves="4" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.6 0 0 0 -1.25"/></filter>
     <radialGradient id="glowG"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".5" stop-color="#b98a3a"/><stop offset="1" stop-color="#000"/></radialGradient>
   </defs>
+  <g id="bookBg"><image id="bgA" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/><image id="bgB" width="1600" height="900" preserveAspectRatio="xMidYMid slice" opacity="0"/></g>
   <rect id="sky" width="1600" height="900"/>
   <g id="celestial"><g id="sun"><g id="rays"></g><circle cx="1290" cy="150" r="240" fill="url(#sunG)"/><circle cx="1290" cy="150" r="42" fill="#fffbe6"/></g></g>
   <g id="clouds"><g class="cloud" id="cl1"></g><g class="cloud" id="cl2"></g><g class="cloud" id="cl3"></g></g>
@@ -375,6 +398,7 @@ body.live #mic{display:none} body.live #say{display:block}
   </g>
   <g class="env forest" id="forestNear"></g>
   <g id="canopy" filter="url(#wobble)"></g>
+  <g id="bookDecor"><image id="bkRiver"/><image id="bkSchool"/></g>
   <g id="entities"></g>
   <path id="fg" fill="none" stroke="#17542f" stroke-width="6" stroke-linecap="round"/>
   <rect id="mottle" width="1600" height="900" filter="url(#mottleF)" opacity=".3"/><rect id="chalk" width="1600" height="900" filter="url(#chalkF)" opacity=".45"/>
@@ -450,7 +474,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const an=w=>(/^[aeiou]/i.test(w)?'an ':'a ')+w;
 const INK='#3b2f2a';
-let STYLE='gh'; const STYLES=[['gh','Ghibli-inspired painted'],['geo','Geometric outline'],['cut','Flat cut-out'],['vec','Flat grain'],['bold','Bold crayon'],['doodle','Doodle line']];
+let STYLE='book'; const STYLES=[['book','Picture book'],['gh','Ghibli-inspired painted'],['geo','Geometric outline'],['cut','Flat cut-out'],['vec','Flat grain'],['bold','Bold crayon'],['doodle','Doodle line']];
 
 /* ---------------------------------------------------------------- assets */
 const DRAWN_CHAR={
@@ -599,9 +623,9 @@ function buildExtras(){
   h='';for(let i=0;i<70;i++){const y=rnd(615,890);h+=dash(rnd(0,1600),y,(y-560)/330*22+6,'#151515')}$('#dashes').innerHTML=h;
 }
 function setStyle(n){
-  STYLE=STYLES.some(x=>x[0]===n)?n:'gh'; stage.dataset.style=STYLE; document.body.dataset.style=STYLE; try{localStorage.setItem('andthen-style',STYLE)}catch(_){}
+  STYLE=STYLES.some(x=>x[0]===n)?n:'book'; stage.dataset.style=STYLE; document.body.dataset.style=STYLE; try{localStorage.setItem('andthen-style',STYLE)}catch(_){}
   buildTrees(); for(const el of els.values()) el.remove(); els.clear(); render();
-  const i=STYLES.findIndex(x=>x[0]===STYLE); $('#styleName').innerHTML=`<b>Style ${i+1}/${STYLES.length}</b>${STYLES[i][1]} ›`;
+  BGCUR=null; const i=STYLES.findIndex(x=>x[0]===STYLE); $('#styleName').innerHTML=`<b>Style ${i+1}/${STYLES.length}</b>${STYLES[i][1]} ›`;
 }
 function bird(c){const dk=shade(c,.78);return `<path d="M-8,-2 v-18 M8,-2 v-18" fill="none"/><path d="M-30,-44 L-58,-56 L-52,-34 Z" fill="${c}"/><ellipse cx="0" cy="-50" rx="36" ry="31" fill="${c}"/><ellipse cx="6" cy="-42" rx="18" ry="16" fill="#fff4e2" class="ns"/><path d="M-8,-56 C-34,-64 -42,-36 -20,-32 Z" fill="${dk}"/><path d="M32,-60 L56,-53 L32,-46 Z" fill="#f2c14e"/><circle cx="17" cy="-62" r="4.2" fill="${INK}" class="ns"/>`}
 function treeArt(){return STYLE==='geo'?treeGeo():STYLE==='cut'?treeCut():STYLE==='vec'?treeVec():STYLE==='bold'?treeBold():STYLE==='doodle'?treeDoodle():treeGh()}
@@ -633,8 +657,128 @@ function objArt(e){
 function sticker(emo){return `<ellipse cx="0" cy="-2" rx="42" ry="9" fill="${INK}" opacity=".16" class="ns"/><text x="0" y="-8" font-size="96" text-anchor="middle" class="ns">${emo}</text>`}   // emoji stand-in: no white disc, no outline
 function sign(label){const w=Math.max(110,label.length*16+44);return `<path d="M0,-40 V0" fill="none"/><rect x="${-w/2+4}" y="-108" width="${w}" height="72" rx="10" fill="${INK}" opacity=".14" class="ns"/><rect x="${-w/2}" y="-112" width="${w}" height="72" rx="10" fill="#fffaf0"/><text x="0" y="-64" font-size="36" font-weight="700" text-anchor="middle" fill="${INK}" style="font-family:var(--hand)">${esc(label)}</text>`}
 function artFor(e){
+  if(STYLE==='book'){ const b=bookArt(e); if(b) return b; }
+  return artOld(e);
+}
+function artOld(e){
   if(e.type==='character'){const d=DRAWN_CHAR[e.kind]; if(d){const o={...d,color:e.color||d.color,scarf:e.scarf,kind:e.kind,custom:e.color}; return d.bird?bird(o.color):STYLE==='geo'?critterGeo(o):STYLE==='cut'?critterCut(o):STYLE==='vec'?critterVec(o):STYLE==='bold'?critterFlat(o,BOLDC):STYLE==='doodle'?critterFlat(o,DOODC):critter(o);} return sticker(e.emoji||'❔');}
   return objArt(e);
+}
+
+/* ---------------------------------------------------------------- PICTURE BOOK: Sevde's illustration library (illustrations/manifest.json)
+   Only "approved" PNGs. Each has an anchor (fraction, bottom-centre = {.5,1}) and a scale (height relative to the bear = 1).
+   The hero is always the bear; his pose follows what is happening. Unknown things go to POST /api/illustrations/find. */
+const BEAR_H=210;                       // stage units for scale 1.0 (the bear standing)
+const LIB={by:{}, all:[], ready:false, extra:{}, jobs:{}};
+const KIND_MAP={  // game kind -> manifest specId
+  mouse:'mouse',rabbit:'rabbit',fox:'fox',cat:'cat',dog:'dog',frog:'frog',bird:'little-bird',bear:'bear-standing',pig:null,
+  umbrella:'umbrella',boat:'wooden-boat',bridge:'wooden-bridge',balloon:'balloon',log:'log',tree:'oak-tree',
+  dragon:'friendly-dragon',owl:'owl',turtle:'turtle',butterfly:'butterfly',whale:'whale',squirrel:'squirrel',hedgehog:'hedgehog',
+  rocket:'rocket',car:'car',bus:'car',train:'train',bike:'bicycle',plane:'little-airplane',helicopter:'little-airplane',ship:'sailboat',
+  kite:'kite',ladder:'ladder',rope:'rope',key:'key',door:'door',cake:'birthday-cake',apple:'apple',book:'book',hat:'hat',
+  star:'glowing-star',rainbow:'rainbow',flower:'flowers',mushroom:'mushroom',house:'little-house',castle:'castle',tent:'campsite',
+  drum:'musical-instrument',guitar:'musical-instrument',trumpet:'musical-instrument',ball:'toy',treasure:'treasure-chest',
+  lantern:'candle',flashlight:'flashlight',torch:'flashlight',lamp:'flashlight',candle:'candle',wand:'magic-wand',present:'gift-box',
+  telescope:'telescope',bubble:'magical-sparkles',leaf:'fallen-leaves',rock:'rock',bed:'bed',chair:'chair',backpack:'backpack',
+  scarf:'scarf',cloud:'friendly-cloud',sandwich:'sandwich',bread:'sandwich',wings:'magical-wings',carpet:'flying-carpet',
+  submarine:'submarine',slide:'playground',swing:'playground',trampoline:'playground',straw:'cup',pillow:'pillow',basket:'basket',
+  egg:'mysterious-egg',fire:'campsite',sparkler:'magical-sparkles',fireworks:'magical-sparkles',cheese:null,mooncloud:null
+};
+const POSE={standing:'bear-standing',walking:'bear-walking',running:'bear-running',jumping:'bear-jumping',sitting:'bear-sitting',
+  sleeping:'bear-sleeping',waving:'bear-waving',surprised:'bear-surprised',laughing:'bear-laughing',sad:'bear-sad',thinking:'bear-thinking',
+  umbrella:'bear-holding-an-umbrella',flying:'bear-flying',carrying:'bear-carrying-an-object',swimming:'bear-swimming',climbing:'bear-climbing'};
+let HP={pose:null,until:0};
+const isBear=e=>!!e&&(e.hero||(e.type==='character'&&/^(timmy|dimi)$/i.test(e.name||'')));   // Timmy is the bear now
+const bearEnt=()=>hero()||state.entities.find(isBear);
+function heroPoseFor(e){
+  if(HP.pose&&performance.now()<HP.until) return HP.pose;
+  if(state.objective?.done) return 'waving';
+  if(state.entities.some(x=>x.kind==='zzz')) return 'sleeping';
+  if(state.entities.some(x=>x.heldBy===e.id&&x.kind==='umbrella')) return 'umbrella';
+  if(e.y<700) return 'flying';
+  if(state.obstacle?.open) return 'sad';
+  if(state.mode==='moon'&&state.moonStory?.awaiting!=null) return 'thinking';
+  if(state.entities.some(x=>x.heldBy===e.id)) return 'carrying';
+  return 'standing';
+}
+function pose(p,ms){ if(STYLE!=='book') return; HP={pose:p,until:performance.now()+ms}; setTimeout(()=>{ if(performance.now()>=HP.until) render(); },ms+30); }
+async function loadLibrary(){
+  try{ const m=await (await fetch('illustrations/manifest.json',{cache:'no-store'})).json();
+    for(const a of m.assets||[]) if(a.status==='approved'&&a.file){ LIB.by[a.specId]=a; LIB.all.push(a); }
+    LIB.ready=LIB.all.length>0;
+  }catch(err){ console.warn('[book] no illustration library, keeping the drawn art',err); }
+  if(LIB.ready){ // preload: bear + backgrounds first, the rest quietly one by one
+    const first=LIB.all.filter(a=>a.category==='bear'||a.category==='background'), rest=LIB.all.filter(a=>!first.includes(a));
+    first.forEach(a=>{ new Image().src=a.file; });
+    (async()=>{ for(const a of rest){ await new Promise(r=>{ const i=new Image(); i.onload=i.onerror=r; i.src=a.file; }); } })();
+    if(STYLE==='book') setStyle('book');
+  }
+}
+function libTag(word,isChar){ if(!LIB.ready||!word) return null; const w=String(word).toLowerCase(), ok=a=>a.category!=='background'&&a.category!=='bear'&&(!isChar||a.category==='animals');
+  return LIB.all.find(a=>ok(a)&&(a.specId===w||a.name===w))
+      ||LIB.all.find(a=>ok(a)&&(a.tags||[]).slice(0,4).includes(w)); }   // a princess is never drawn as a castle
+function assetFor(e){
+  if(!LIB.ready) return null;
+  if(isBear(e)) return LIB.by[POSE[heroPoseFor(e)]]||LIB.by['bear-standing'];
+  const key=e.label||e.kind;
+  if(LIB.extra[key]) return LIB.extra[key];
+  if(e.kind in KIND_MAP){ const id=KIND_MAP[e.kind]; if(id===null) return null; if(LIB.by[id]) return LIB.by[id]; }
+  const ch=e.type==='character'; return libTag(e.kind,ch)||libTag(key,ch);
+}
+function bookImg(a,e){
+  let h=a.scale*BEAR_H;
+  const bear=isBear(e);
+  if(!bear){ h*=(e.scale||1)/(DRAWN_CHAR[e.kind]?.scale||1); if(e.blocker) h=150; if(e.heldBy) h*=.55; }
+  else if(/flying|swimming/.test(a.specId)) h*=.82;
+  let w=h*a.width/a.height; const MAXW=bear?320:380; if(w>MAXW){ h*=MAXW/w; w=MAXW; }
+  let y=-a.anchor.y*h; if(a.anchor.y<.9&&!e.heldBy) y-=230;           // sky things (cloud, rainbow, stars) float above their spot
+  return `<image class="bk${bear?' hero':''}" data-p="${a.specId}" href="${a.file}" x="${(-a.anchor.x*w).toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/>`;
+}
+function bookArt(e){
+  if(!LIB.ready) return null;
+  const a=assetFor(e); if(a) return bookImg(a,e);
+  if(e.kind==='mooncloud') return null;                 // the moon-holding cloud keeps its own drawing
+  return 'PENDING';                                      // render() shows the sketch animation and asks the library
+}
+// something the library doesn't have: ask the server (approved asset by tags, or a new drawing in the background)
+function bookFind(e){
+  const key=e.label||e.kind; if(LIB.jobs[key]) return LIB.jobs[key];
+  const words=e.label||e.kind;
+  return LIB.jobs[key]=(async()=>{
+    const r=await fetch('/api/illustrations/find',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:words,generate:true})});
+    if(!r.ok) throw new Error('find '+r.status); let d=await r.json();
+    if(d.status==='found') return d.asset;
+    if(d.status==='missing'||!d.id) throw new Error('missing');
+    for(let i=0;i<45;i++){ await sleep(2000); const j=await (await fetch('/api/illustrations/job?id='+encodeURIComponent(d.id))).json();
+      if(j.status==='done'&&j.asset) return j.asset; if(j.status==='error') throw new Error(j.error||'job failed'); }
+    throw new Error('timed out');
+  })().then(a=>{ LIB.extra[key]=a; console.log('[book] drew',key,'->',a.specId||a.file); return a; });
+}
+function bookResolve(e,el){
+  const art=el.querySelector('.art'); art.classList.add('imagining');
+  bookFind(e).then(a=>{ const x=ent(e.id)||e; el.querySelector('.real').innerHTML=bookImg(a,x); art.removeAttribute('filter'); art.classList.remove('imagining'); })
+    .catch(err=>{ console.warn('[book] keeping the stand-in for',e.label||e.kind,err.message); el.querySelector('.real').innerHTML=artOld(e); art.setAttribute('filter','url(#wobble)'); art.classList.remove('imagining'); });
+}
+// backgrounds: one full picture per place/time/weather, cross-faded
+const BG={meadow:'bg-sunny-countryside',farm:'bg-sunny-countryside',forest:'bg-woodland-path',mountain:'bg-mountain-landscape',seaside:'bg-seaside',
+  rain:'bg-rainy-countryside',snow:'bg-snowy-landscape',night:'bg-nighttime-countryside',school:'bg-school-exterior'};
+function bgFor(){ const v=state.env, moonStory=state.mode==='moon';
+  if(state.objective?.done&&state.mode==='adventure') return 'school';
+  if(v.weather==='snow'||v.river==='frozen'&&v.weather==='snow') return 'snow';
+  if(moonStory) return v.moon==='back'?'night':(v.place==='mountain'?'mountain':'forest');   // missing moon: no moon in the picture (night from the overlay); moon back: the night picture with its moon    // the moon is missing: no moon in the picture, night comes from the overlay
+  if(v.time==='night'&&(v.place==='meadow'||v.place==='farm')) return 'night';
+  if((v.weather==='rain'||v.weather==='storm')&&(v.place==='meadow'||v.place==='farm')) return 'rain';
+  return v.place in BG?v.place:'meadow'; }
+let BGCUR=null;
+function bookScene(){
+  if(STYLE!=='book'||!LIB.ready) return;
+  const k=bgFor(), a=LIB.by[BG[k]]; stage.toggleAttribute('data-bgnight',k==='night'); stage.toggleAttribute('data-bgschool',k==='school');
+  if(a&&a.file!==BGCUR){ const A=$('#bgA'),B=$('#bgB'), show=+A.getAttribute('opacity')===0?A:B, hide=show===A?B:A;
+    if(!BGCUR){ A.setAttribute('href',a.file); A.setAttribute('opacity',1); B.setAttribute('opacity',0); }
+    else{ show.setAttribute('href',a.file); requestAnimationFrame(()=>{ show.setAttribute('opacity',1); hide.setAttribute('opacity',0); }); }
+    BGCUR=a.file; }
+  const place=(id,a,cx,bottom,h)=>{ const im=$(id); if(!a) return; const w=h*a.width/a.height; im.setAttribute('href',a.file); im.setAttribute('x',cx-w/2); im.setAttribute('y',bottom-h); im.setAttribute('width',w); im.setAttribute('height',h); };
+  place('#bkRiver',LIB.by['river'],860,880,250); place('#bkSchool',LIB.by['school'],1400,640,190);
 }
 
 /* ---------------------------------------------------------------- world */
@@ -680,14 +824,21 @@ function render(){
     seen.add(e.id);let el=els.get(e.id);
     if(!el){
       el=document.createElementNS('http://www.w3.org/2000/svg','g');el.setAttribute('class','ent');
-      el.innerHTML=`<g class="pop in"><g class="bob" style="animation-delay:-${rnd(0,3).toFixed(2)}s"><g class="art${e.asset==='generated'?' imagining':''}" filter="url(#wobble)"><g class="real">${artFor(e)}</g>${e.asset==='generated'?'<ellipse class="shadowblob ns" cx="0" cy="-70" rx="54" ry="62"/>':''}</g></g></g><text class="tag" y="34"></text>`;
+      const art=artFor(e), png=art.startsWith('<image'), pend=art==='PENDING', gen=e.asset==='generated'||pend;
+      el.innerHTML=`<g class="pop in"><g class="bob" style="animation-delay:-${rnd(0,3).toFixed(2)}s"><g class="art${gen&&!png?' imagining':''}"${png||pend?'':' filter="url(#wobble)"'}><g class="real">${pend?'':art}</g>${gen?'<ellipse class="shadowblob ns" cx="0" cy="-70" rx="54" ry="62"/>':''}</g></g></g><text class="tag" y="34"></text>`;
       layer.appendChild(el);els.set(e.id,el);
       requestAnimationFrame(()=>requestAnimationFrame(()=>el.firstChild.classList.remove('in')));
-      if(e.asset==='generated') setTimeout(()=>el.querySelector('.art').classList.remove('imagining'),e.emoji?1100:1900);
+      if(pend) bookResolve(e,el);
+      else if(gen&&!png) setTimeout(()=>el.querySelector('.art').classList.remove('imagining'),e.emoji?1100:1900);
     }
     let x=e.x,y=e.y,s=e.scale||1;
     if(e.heldBy){const h=ent(e.heldBy);if(h){const hs=h.scale||1;
-      if(e.kind==='umbrella'){x=h.x+18*hs;y=h.y-92*hs;} else if(e.kind==='balloon'){x=h.x+44*hs;y=h.y-50*hs;} else {x=h.x+58*hs;y=h.y-34*hs;s=.5;}}}
+      if(STYLE==='book'&&LIB.ready){ if(e.kind==='balloon'){x=h.x+70*hs;y=h.y-120*hs;} else if(e.kind==='umbrella'){x=h.x+30*hs;y=h.y-150*hs;} else {x=h.x+72*hs;y=h.y-70*hs;} }
+      else if(e.kind==='umbrella'){x=h.x+18*hs;y=h.y-92*hs;} else if(e.kind==='balloon'){x=h.x+44*hs;y=h.y-50*hs;} else {x=h.x+58*hs;y=h.y-34*hs;s=.5;}}}
+    if(STYLE==='book'&&LIB.ready){ // the bear's pose follows the story; the umbrella pose already holds the umbrella
+      if(isBear(e)){ const im=el.querySelector('image.bk'), a=assetFor(e); if(im&&a&&im.dataset.p!==a.specId){ const t=document.createElementNS('http://www.w3.org/2000/svg','g'); t.innerHTML=bookImg(a,e); im.replaceWith(t.firstChild); } }
+      el.style.display=(e.kind==='umbrella'&&e.heldBy&&isBear(ent(e.heldBy))&&heroPoseFor(ent(e.heldBy))==='umbrella')?'none':''; }
+    if(STYLE==='book'&&LIB.ready&&el.querySelector('image.bk')) s=1;   // PNG sizes already include the entity's scale
     el.style.transform=`translate(${x}px,${y}px)`;el.firstChild.style.transform=`scale(${s})`;el.dataset.z=y+(e.heldBy?1:0);
     el.querySelector('.tag').textContent=e.type==='character'&&e.name?e.name:'';
   }
@@ -698,7 +849,7 @@ function render(){
   if(TM&&TM.armed&&TM.p==null){TM.p=performance.now()-TM.t0;showTiming();}
   const h=hero()||chars()[0]; if(h) $('#glow').style.transform=`translate(${h.x}px,${h.y-70}px)`;
   const ob=$('#objective'); ob.textContent=state.objective?'⚑ '+state.objective.text:''; ob.classList.toggle('on',!!state.objective); ob.classList.toggle('done',!!state.objective?.done);
-  Sound.sync(); renderWorld(); renderOps(); renderChoices();
+  bookScene(); Sound.sync(); renderWorld(); renderOps(); renderChoices();
 }
 function slot(focusX,extra=[]){
   const taken=state.entities.concat(extra).filter(e=>!e.heldBy).map(e=>e.x);
@@ -957,6 +1108,11 @@ function adventureBeat(text,evs){
 /* ---------------------------------------------------------------- apply events to the world */
 async function apply(e){
   const wait=ms=>sleep(FAST?Math.min(ms,120):ms);
+  if(STYLE==='book'){ const h=bearEnt(); if(h){
+    if(e.type==='move_character'&&e.id===h.id) pose(e.y&&e.y<700?'flying':'walking',FAST?150:1400);
+    else if(e.type==='animate'&&e.id===h.id) pose('jumping',FAST?150:1500);
+    else if((e.type==='spawn_character'||e.type==='spawn_object')&&!isBear(e.ent)&&!e.ent.heldBy) pose('surprised',FAST?150:1100);
+    else if(e.type==='resolve_obstacle') pose('laughing',FAST?150:1600); } }
   switch(e.type){
     case 'spawn_character':case 'spawn_object': state.entities.push(e.ent); render(); Sound.pop(); await wait(e.ent.asset==='generated'?900:420); break;
     case 'name_character': {const c=ent(e.id); if(c) c.name=e.name; render(); break;}
@@ -1319,7 +1475,7 @@ function showEnd(){
 }
 $$('.mode').forEach(b=>b.onclick=()=>begin(b.dataset.mode));
 $('#demo').onclick=()=>begin('adventure',true);
-$('#again').onclick=()=>{location.hash='';location.reload();};
+$('#again').onclick=()=>{ if(!document.documentElement.classList.contains('embedded')) location.hash=''; location.reload(); };
 $('#say').addEventListener('keydown',e=>{ if(e.key==='Enter'){const v=e.target.value;e.target.value='';hear(v);} });
 $('#say').placeholder='Type what happens next, then Enter';
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(!b) return; const a=b.dataset.a;
@@ -1402,9 +1558,11 @@ $('#t-scope').onclick=e=>{
     navigator.clipboard?.writeText(txt); e.target.textContent='Copied'; setTimeout(()=>e.target.textContent='Copy decisions',1400); }
 };
 if(new URLSearchParams(location.search).get('stage')) document.body.classList.add('stage');
-renderScope(); buildExtras(); setStyle(new URLSearchParams(location.search).get('style')||localStorage.getItem('andthen-style')||'gh'); status();
+renderScope(); buildExtras(); setStyle(new URLSearchParams(location.search).get('style')||'book'); status(); loadLibrary();
 
 // #demo plays the example; #fast-demo is the same without waiting (used for testing)
+if(/go-(adventure|free|moon)/.test(location.hash)){ document.body.classList.add('embedded'); setStyle('book'); const e=document.getElementById('styleName'); if(e) e.style.display='none'; }
+if(/go-(adventure|free|moon)/.test(location.hash)) begin(location.hash.match(/go-(adventure|free|moon)/)[1]); /* opened straight into a mode from Wunderbuch */
 if(/demo/.test(location.hash)){ FAST=/fast/.test(location.hash); if(FAST) document.documentElement.classList.add('fast'); begin(/moon/.test(location.hash)?'moon':/free/.test(location.hash)?'free':'adventure',true); if(/curtain/.test(location.hash)) $('#curtain').classList.add('open'); }
 </script>
 </body>
